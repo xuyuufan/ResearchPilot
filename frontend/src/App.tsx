@@ -260,7 +260,15 @@ export default function App() {
     });
   };
 
-  const handleChangeMode = (mode: RunMode) =>
+  // Switching mode or resetting clears the whole session on the server,
+  // so ask the user first if they have already gone past Stage 1.
+  const confirmDiscardProgress = (): boolean => {
+    if (!snapshot || snapshot.current_stage <= 1) return true;
+    return window.confirm("This will clear your current progress and start over. Continue?");
+  };
+
+  const handleChangeMode = (mode: RunMode) => {
+    if (!confirmDiscardProgress()) return;
     runAction(async (sid) => {
       const next = await setMode(sid, mode);
       setSnapshot(next);
@@ -268,8 +276,10 @@ export default function App() {
       setPreviewNotice(null);
       setUploadErrors({});
     });
+  };
 
-  const handleReset = () =>
+  const handleReset = () => {
+    if (!confirmDiscardProgress()) return;
     runAction(async (sid) => {
       const next = await resetSession(sid, null);
       setSnapshot(next);
@@ -277,6 +287,7 @@ export default function App() {
       setPreviewNotice(null);
       setUploadErrors({});
     });
+  };
 
   const handleUploadPdf = async (paperId: string, file: File) => {
     if (!snapshot) return;
