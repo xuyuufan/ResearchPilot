@@ -1,4 +1,4 @@
-# ResearchPilot 开发与 UI 改版交接指南（Handover Guide）
+# ResearchPilot 开发与 UI 改版交接指南（Handover Guide）--许宇帆
 
 > **致负责 UI 改版的组员**：本仓库当前后端核心引擎、FastAPI 21 个接口、SSE 实时思考流、离线缓存 Demo 与 115 条自动化测试均已完整就绪且稳定运行。你只需要专注重构 `frontend/src/` 的界面设计与交互，不需要改后端业务代码即可直接联调、开发热更新并看到真实效果。
 
