@@ -1,0 +1,13 @@
+Design a reproducible comparative experiment for this idea and return one json object. Include realistic baselines, datasets, metrics, matched conditions, ablations, and a small smoke test with measurable success and failure signals. Use only supplied paper IDs for evidence and baselines. Carry forward evidence locations rather than inferring pages. Do not include repository URLs or assert novelty.
+
+Idea
+{idea_json}
+
+Direction synthesis
+{synthesis_json}
+
+Prior-art assessment
+{prior_art_json}
+
+Example json output
+{"recommended_baselines":[{"name":"Fixed-k dense retrieval","paper_id":null,"rationale":"Controls the retrieval strategy while holding the generator fixed."}],"datasets":[{"name":"HotpotQA","task_or_domain":"Multi-hop question answering","reason":"Contains annotated supporting facts."}],"metrics":[{"name":"Answer F1","target_property":"Answer agreement","higher_is_better":true},{"name":"Retrieval calls per question","target_property":"Retrieval cost","higher_is_better":false}],"comparison_experiment":"Use the same generator, corpus, and held-out examples for both systems. Compare F1 at matched mean retrieval calls.","ablations":[{"variant_name":"Uncalibrated gate","component_modified":"Calibration","expected_effect":"Routing errors increase at the same retrieval budget."}],"smoke_test":{"objective":"Check the paired routing protocol.","minimal_dataset_slice":"20 validation questions with supporting fact labels.","estimated_runtime":"15 minutes on a local index","steps":["Run the fixed-k control.","Run the calibrated router with the same corpus.","Compare predictions and retrieval logs."],"success_signal":"Both variants emit all 20 predictions and an auditable retrieval log.","failure_signal":"Any prediction is missing or measured costs are incomparable."},"failure_signals":["F1 falls at equal retrieval cost."],"estimated_difficulty":"medium","difficulty_rationale":"Calibration and paired evaluation require a stable corpus and split.","supporting_evidence":[{"paper_id":"arxiv:2403.14403","section":null,"page_numbers":[],"quote_or_claim":"The paper compares retrieval strategies based on question complexity."}]}

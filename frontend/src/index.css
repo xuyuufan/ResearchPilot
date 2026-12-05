@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="paper"] {
+  --rp-bg-top: #f7f3ea;
+  --rp-bg-bottom: #ece4d3;
+  --rp-mist: rgba(45, 106, 79, 0.08);
+  --rp-sunbeam: rgba(217, 155, 67, 0.11);
+  --rp-surface: rgba(255, 253, 248, 0.88);
+  --rp-surface-solid: #fffdf8;
+  --rp-surface-muted: rgba(240, 233, 219, 0.72);
+  --rp-spine-bg: rgba(242, 236, 223, 0.78);
+  --rp-border: rgba(120, 104, 82, 0.22);
+  --rp-border-strong: rgba(45, 106, 79, 0.42);
+  --rp-ink: #1e1c18;
+  --rp-muted: #655d51;
+  --rp-accent: #1b5e46;
+  --rp-accent-hover: #144936;
+  --rp-accent-fg: #ffffff;
+  --rp-accent-soft: rgba(27, 94, 70, 0.11);
+  --rp-green-bg: #e6f4ec;
+  --rp-green-fg: #14532d;
+  --rp-green-bd: #9fd8b7;
+  --rp-amber-bg: #fef3c7;
+  --rp-amber-fg: #92400e;
+  --rp-amber-bd: #fcd34d;
+  --rp-red-bg: #fee2e2;
+  --rp-red-fg: #991b1b;
+  --rp-red-bd: #fca5a5;
+  --rp-shadow: 0 12px 34px rgba(42, 35, 24, 0.08);
+}
+
+[data-theme="midnight"] {
+  --rp-bg-top: #07100d;
+  --rp-bg-bottom: #0d1a15;
+  --rp-mist: rgba(52, 211, 153, 0.10);
+  --rp-sunbeam: rgba(56, 189, 248, 0.06);
+  --rp-surface: rgba(16, 29, 25, 0.84);
+  --rp-surface-solid: #101d19;
+  --rp-surface-muted: rgba(24, 41, 35, 0.82);
+  --rp-spine-bg: rgba(11, 22, 19, 0.82);
+  --rp-border: rgba(167, 243, 208, 0.16);
+  --rp-border-strong: rgba(52, 211, 153, 0.48);
+  --rp-ink: #ecfdf5;
+  --rp-muted: #93afa4;
+  --rp-accent: #34d399;
+  --rp-accent-hover: #6ee7b7;
+  --rp-accent-fg: #042218;
+  --rp-accent-soft: rgba(52, 211, 153, 0.14);
+  --rp-green-bg: rgba(52, 211, 153, 0.15);
+  --rp-green-fg: #6ee7b7;
+  --rp-green-bd: rgba(52, 211, 153, 0.36);
+  --rp-amber-bg: rgba(251, 191, 36, 0.14);
+  --rp-amber-fg: #fcd34d;
+  --rp-amber-bd: rgba(251, 191, 36, 0.36);
+  --rp-red-bg: rgba(248, 113, 113, 0.15);
+  --rp-red-fg: #fca5a5;
+  --rp-red-bd: rgba(248, 113, 113, 0.36);
+  --rp-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.rp-atmosphere {
+  min-height: 100vh;
+  color: var(--rp-ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--rp-bg-bottom);
+  background-image:
+    radial-gradient(960px 420px at 42% 8%, var(--rp-sunbeam), transparent 70%),
+    radial-gradient(860px 460px at 78% 18%, var(--rp-mist), transparent 72%),
+    linear-gradient(180deg, var(--rp-bg-top) 0%, var(--rp-bg-bottom) 100%);
+  transition: background-color 0.35s ease, color 0.25s ease;
+}
+
+.font-serif-editorial {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+}
+
+.font-mono-code {
+  font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+}
+
+@keyframes growMask {
+  from {
+    stroke-dashoffset: var(--mask-len, 1000);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bloomFoliage {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes badgeAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes leafSway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.3deg);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.anim-mask-grow {
+  stroke-dasharray: var(--mask-len, 1000);
+  stroke-dashoffset: var(--mask-len, 1000);
+  animation: growMask var(--grow-dur, 0.85s) cubic-bezier(0.22, 1, 0.36, 1) var(--grow-delay, 0s) forwards;
+}
+
+.anim-foliage-bloom {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bloomFoliage 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--bloom-delay, 0.8s) forwards;
+}
+
+.anim-badge-appear {
+  opacity: 0;
+  animation: badgeAppear 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--bloom-delay, 0.8s) forwards;
+}
+
+.anim-leaf-sway {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: leafSway var(--sway-dur, 6s) ease-in-out var(--sway-delay, 0s) infinite;
+}
+
+.anim-fade-up {
+  animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-slide-right {
+  animation: fadeSlideInRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes caretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.anim-caret {
+  animation: caretBlink 1s steps(1, end) infinite;
+}

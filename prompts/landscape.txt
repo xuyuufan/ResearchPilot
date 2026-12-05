@@ -1,0 +1,10 @@
+Group the supplied papers into three to five distinct research directions. Return one json object. Ground each direction in the provided title and abstract context. Use only supplied IDs, and recommend two to four key papers with relevant complementary contributions. Treat the example IDs as illustrative.
+
+Topic
+{topic}
+
+Paper context
+{papers_context_json}
+
+Example json output
+{"overview":"The literature studies retrieval policies, evidence ranking, and evaluation.","directions":[{"direction_id":"dir_1","name":"Adaptive Retrieval","summary":"Match retrieval effort to the question.","rationale":"Policies trade search cost for evidence coverage.","representative_paper_ids":["arxiv:2403.14403"],"recommended_key_paper_ids":["arxiv:2403.14403","arxiv:2305.06983"]},{"direction_id":"dir_2","name":"Passage Ranking","summary":"Rank useful evidence for a generator.","rationale":"Better ranking can improve evidence at a fixed context budget.","representative_paper_ids":["arxiv:2004.04906"],"recommended_key_paper_ids":["arxiv:2004.04906","arxiv:2007.01282"]},{"direction_id":"dir_3","name":"Grounded Evaluation","summary":"Measure relevance and support separately.","rationale":"A correct answer alone gives limited evidence about grounding.","representative_paper_ids":["arxiv:2309.15217"],"recommended_key_paper_ids":["arxiv:2309.15217","arxiv:2311.09476"]}]}

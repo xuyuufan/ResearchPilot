@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+.env
+.codex/
+frontend/node_modules/
+frontend/dist/
+tests/*_red.log

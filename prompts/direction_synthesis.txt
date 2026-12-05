@@ -1,0 +1,10 @@
+Use the supplied analyses to synthesize this direction. Return one json object with methods, limitations, and open questions. Explain which findings have support from full text and which derive from abstracts. Carry forward only cited paper IDs, sections, and pages from the analyses. Paraphrase evidence and treat directions for future study as hypotheses.
+
+Direction
+{direction_name}
+
+Paper analyses
+{paper_analyses_json}
+
+Example json output
+{"cross_paper_methods":["Routing can be decided per question or during decoding."],"known_limitations":["A routing classifier trained on one query distribution may need calibration on another."],"open_questions":["How sensitive is routing to corrupted retrieval scores at equal budget?"],"evidence_refs":[{"paper_id":"arxiv:2403.14403","section":null,"page_numbers":[],"quote_or_claim":"Question complexity is used to choose a retrieval strategy."}]}

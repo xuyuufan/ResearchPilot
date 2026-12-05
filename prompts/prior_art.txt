@@ -1,0 +1,10 @@
+Assess preliminary overlap with the retrieved candidate papers and return one json object. Use only IDs present in candidate_papers_json. State what overlaps, what difference remains testable, and what the search cannot resolve. Use unknown if there is no supported comparison. Avoid absolute firstness and novelty claims.
+
+Idea
+{idea_json}
+
+Retrieved candidates
+{candidate_papers_json}
+
+Example json output
+{"overlap_level":"medium","closest_works":[{"paper_id":"arxiv:2310.11511","overlap_summary":"Both change retrieval decisions based on model signals.","key_difference":"The proposed check holds the generator frozen and calibrates the signal externally."}],"remaining_difference":"Compare a frozen external gate with the reflection-token policy at matched retrieval cost.","novelty_risk_rationale":"External calibration may already be used in work outside the retrieved candidates."}

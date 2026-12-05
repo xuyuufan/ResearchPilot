@@ -1,0 +1,1867 @@
+{
+  "schema_version": "1.0.0",
+  "exported_at": "2026-12-05T00:00:00Z",
+  "run_mode": "cached_demo",
+  "topic": "Retrieval-Augmented Generation",
+  "papers": [
+    {
+      "paper_id": "arxiv:2403.14403",
+      "title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+      "authors": [
+        "Soyeong Jeong",
+        "Jinheon Baek",
+        "Sukmin Cho",
+        "Sung Ju Hwang",
+        "Jong C. Park"
+      ],
+      "year": 2024,
+      "venue": "NAACL",
+      "abstract": "Adaptive-RAG trains a question-complexity classifier to choose among no retrieval, one-shot retrieval, and iterative retrieval. Labels are derived from route outcomes and dataset structure. The approach is evaluated for accuracy and efficiency on open-domain single-hop and multi-hop QA.",
+      "doi": "10.48550/arxiv.2403.14403",
+      "arxiv_id": "2403.14403",
+      "paper_url": "https://arxiv.org/abs/2403.14403",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2403.14403.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2403.14403.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "full_text"
+    },
+    {
+      "paper_id": "arxiv:2310.11511",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "authors": [
+        "Akari Asai",
+        "Zeqiu Wu",
+        "Yizhong Wang",
+        "Avirup Sil",
+        "Hannaneh Hajishirzi"
+      ],
+      "year": 2024,
+      "venue": "ICLR",
+      "abstract": "Self-RAG trains a language model to emit reflection tokens that request passages and critique generated segments. Decoding can adjust retrieval and critique behavior. The authors evaluate open-domain QA, reasoning, fact verification, and citations for long answers.",
+      "doi": "10.48550/arxiv.2310.11511",
+      "arxiv_id": "2310.11511",
+      "paper_url": "https://arxiv.org/abs/2310.11511",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2310.11511.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2310.11511.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "full_text"
+    },
+    {
+      "paper_id": "arxiv:2305.06983",
+      "title": "Active Retrieval Augmented Generation",
+      "authors": [
+        "Zhengbao Jiang",
+        "Frank F. Xu",
+        "Luyu Gao",
+        "Zhiqing Sun",
+        "Qian Liu",
+        "Jane Dwivedi-Yu",
+        "Yiming Yang",
+        "Jamie Callan",
+        "Graham Neubig"
+      ],
+      "year": 2023,
+      "venue": "EMNLP",
+      "abstract": "FLARE drafts upcoming text and uses uncertain predictions to trigger retrieval, then regenerates with the fetched evidence. The paper compares its active approach with one-shot and periodic retrieval on four knowledge-intensive generation tasks.",
+      "doi": "10.48550/arxiv.2305.06983",
+      "arxiv_id": "2305.06983",
+      "paper_url": "https://arxiv.org/abs/2305.06983",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2305.06983.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2305.06983.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "full_text"
+    },
+    {
+      "paper_id": "arxiv:2212.10509",
+      "title": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions",
+      "authors": [
+        "Harsh Trivedi",
+        "Niranjan Balasubramanian",
+        "Tushar Khot",
+        "Ashish Sabharwal"
+      ],
+      "year": 2023,
+      "venue": "ACL",
+      "abstract": "IRCoT alternates the next reasoning step with document retrieval for questions that need evidence from several sources. The abstract reports improved retrieval and question answering across multiple multi-hop benchmarks.",
+      "doi": "10.48550/arxiv.2212.10509",
+      "arxiv_id": "2212.10509",
+      "paper_url": "https://arxiv.org/abs/2212.10509",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2212.10509.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2212.10509.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "abstract_only"
+    },
+    {
+      "paper_id": "arxiv:2005.11401",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "authors": [
+        "Patrick Lewis",
+        "Ethan Perez",
+        "Aleksandra Piktus",
+        "Fabio Petroni",
+        "Vladimir Karpukhin",
+        "Naman Goyal",
+        "Heinrich Küttler",
+        "Mike Lewis",
+        "Wen-tau Yih",
+        "Tim Rocktäschel",
+        "Sebastian Riedel",
+        "Douwe Kiela"
+      ],
+      "year": 2020,
+      "venue": "NeurIPS",
+      "abstract": "The authors condition a sequence-to-sequence generator on dense retrieval from a Wikipedia index. They compare marginalizing retrieved passages for an entire sequence versus per token and evaluate knowledge-intensive QA and generation tasks.",
+      "doi": "10.48550/arxiv.2005.11401",
+      "arxiv_id": "2005.11401",
+      "paper_url": "https://arxiv.org/abs/2005.11401",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2005.11401.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2005.11401.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "abstract_only"
+    },
+    {
+      "paper_id": "arxiv:2004.04906",
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "authors": [
+        "Vladimir Karpukhin",
+        "Barlas Oğuz",
+        "Sewon Min",
+        "Patrick Lewis",
+        "Ledell Wu",
+        "Sergey Edunov",
+        "Danqi Chen",
+        "Wen-tau Yih"
+      ],
+      "year": 2020,
+      "venue": "EMNLP",
+      "abstract": "A dual encoder learns dense query and passage vectors for open-domain QA. The authors evaluate top-passage retrieval accuracy and end-to-end answering against a Lucene BM25 comparison.",
+      "doi": "10.48550/arxiv.2004.04906",
+      "arxiv_id": "2004.04906",
+      "paper_url": "https://arxiv.org/abs/2004.04906",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2004.04906.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2004.04906.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "abstract_only"
+    },
+    {
+      "paper_id": "arxiv:2007.01282",
+      "title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+      "authors": [
+        "Gautier Izacard",
+        "Edouard Grave"
+      ],
+      "year": 2021,
+      "venue": "EACL",
+      "abstract": "Fusion-in-Decoder encodes retrieved passages separately and lets a generative decoder aggregate evidence. The authors report results on Natural Questions and TriviaQA and examine the effect of retrieving more passages.",
+      "doi": "10.48550/arxiv.2007.01282",
+      "arxiv_id": "2007.01282",
+      "paper_url": "https://arxiv.org/abs/2007.01282",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2007.01282.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2007.01282.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "abstract_only"
+    },
+    {
+      "paper_id": "arxiv:2002.08909",
+      "title": "REALM: Retrieval-Augmented Language Model Pre-Training",
+      "authors": [
+        "Kelvin Guu",
+        "Kenton Lee",
+        "Zora Tung",
+        "Panupong Pasupat",
+        "Ming-Wei Chang"
+      ],
+      "year": 2020,
+      "venue": "ICML",
+      "abstract": "REALM pre-trains a retriever as a latent component of a masked language model. The same retrieval mechanism can supply documents during pre-training, fine-tuning, and inference on open-domain question answering.",
+      "doi": "10.48550/arxiv.2002.08909",
+      "arxiv_id": "2002.08909",
+      "paper_url": "https://arxiv.org/abs/2002.08909",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2002.08909.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2002.08909.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "abstract_only"
+    },
+    {
+      "paper_id": "arxiv:2112.04426",
+      "title": "Improving language models by retrieving from trillions of tokens",
+      "authors": [
+        "Sebastian Borgeaud",
+        "Arthur Mensch",
+        "Jordan Hoffmann",
+        "Trevor Cai",
+        "Eliza Rutherford",
+        "Katie Millican",
+        "George van den Driessche",
+        "Jean-Baptiste Lespiau",
+        "Bogdan Damoc",
+        "Aidan Clark",
+        "Diego de Las Casas",
+        "Aurelia Guy",
+        "Jacob Menick",
+        "Roman Ring",
+        "Tom Hennigan",
+        "Saffron Huang",
+        "Loren Maggiore",
+        "Chris Jones",
+        "Albin Cassirer",
+        "Andy Brock",
+        "Michela Paganini",
+        "Geoffrey Irving",
+        "Oriol Vinyals",
+        "Simon Osindero",
+        "Karen Simonyan",
+        "Jack W. Rae",
+        "Erich Elsen",
+        "Laurent Sifre"
+      ],
+      "year": 2022,
+      "venue": "ICML",
+      "abstract": "RETRO retrieves similar text chunks from a large corpus and feeds them into a transformer using chunkwise cross-attention. The paper studies language modeling and downstream QA with an external retrieval memory.",
+      "doi": "10.48550/arxiv.2112.04426",
+      "arxiv_id": "2112.04426",
+      "paper_url": "https://arxiv.org/abs/2112.04426",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2112.04426.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2112.04426.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "abstract_only"
+    },
+    {
+      "paper_id": "arxiv:2208.03299",
+      "title": "Atlas: Few-shot Learning with Retrieval Augmented Language Models",
+      "authors": [
+        "Gautier Izacard",
+        "Patrick Lewis",
+        "Maria Lomeli",
+        "Lucas Hosseini",
+        "Fabio Petroni",
+        "Timo Schick",
+        "Jane Dwivedi-Yu",
+        "Armand Joulin",
+        "Sebastian Riedel",
+        "Edouard Grave"
+      ],
+      "year": 2022,
+      "venue": "arXiv preprint",
+      "abstract": "Atlas combines document retrieval with a sequence generator to study few-shot learning on knowledge-intensive tasks. The paper examines useful pre-training objectives and the effect of changing the indexed corpus.",
+      "doi": "10.48550/arxiv.2208.03299",
+      "arxiv_id": "2208.03299",
+      "paper_url": "https://arxiv.org/abs/2208.03299",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2208.03299.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2208.03299.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "abstract_only"
+    },
+    {
+      "paper_id": "arxiv:2401.15884",
+      "title": "Corrective Retrieval Augmented Generation",
+      "authors": [
+        "Shi-Qi Yan",
+        "Jia-Chen Gu",
+        "Yun Zhu",
+        "Zhen-Hua Ling"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "abstract": "CRAG estimates the quality of retrieved documents and uses the estimate to select corrective actions. The method can use web search for additional evidence and refine selected passages before generation.",
+      "doi": "10.48550/arxiv.2401.15884",
+      "arxiv_id": "2401.15884",
+      "paper_url": "https://arxiv.org/abs/2401.15884",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2401.15884.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2401.15884.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "abstract_only"
+    },
+    {
+      "paper_id": "arxiv:2401.00396",
+      "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
+      "authors": [
+        "Cheng Niu",
+        "Yuanhao Wu",
+        "Juno Zhu",
+        "Siliang Xu",
+        "Kashun Shum",
+        "Randy Zhong",
+        "Juntong Song",
+        "Tong Zhang"
+      ],
+      "year": 2024,
+      "venue": "ACL",
+      "abstract": "RAGTruth provides manually annotated model outputs for studying hallucinations in retrieval-augmented generation. Its annotations locate unsupported content within responses and support detector training and evaluation.",
+      "doi": "10.48550/arxiv.2401.00396",
+      "arxiv_id": "2401.00396",
+      "paper_url": "https://arxiv.org/abs/2401.00396",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2401.00396.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2401.00396.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "abstract_only"
+    },
+    {
+      "paper_id": "arxiv:2301.12652",
+      "title": "REPLUG: Retrieval-Augmented Black-Box Language Models",
+      "authors": [
+        "Weijia Shi",
+        "Sewon Min",
+        "Michihiro Yasunaga",
+        "Minjoon Seo",
+        "Rich James",
+        "Mike Lewis",
+        "Luke Zettlemoyer",
+        "Wen-tau Yih"
+      ],
+      "year": 2023,
+      "venue": "arXiv preprint",
+      "abstract": "REPLUG presents retrieved documents as prefixes to a frozen black-box language model. Language-model likelihood can supervise the retriever without changing the model itself.",
+      "doi": "10.48550/arxiv.2301.12652",
+      "arxiv_id": "2301.12652",
+      "paper_url": "https://arxiv.org/abs/2301.12652",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2301.12652.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2301.12652.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "abstract_only"
+    },
+    {
+      "paper_id": "arxiv:1809.09600",
+      "title": "HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering",
+      "authors": [
+        "Zhilin Yang",
+        "Peng Qi",
+        "Saizheng Zhang",
+        "Yoshua Bengio",
+        "William W. Cohen",
+        "Ruslan Salakhutdinov",
+        "Christopher D. Manning"
+      ],
+      "year": 2018,
+      "venue": "EMNLP",
+      "abstract": "HotpotQA contains questions that combine facts from multiple Wikipedia passages. Supporting sentences are annotated, and a subset of questions requires comparing entities.",
+      "doi": "10.48550/arxiv.1809.09600",
+      "arxiv_id": "1809.09600",
+      "paper_url": "https://arxiv.org/abs/1809.09600",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/1809.09600.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/1809.09600.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "abstract_only"
+    },
+    {
+      "paper_id": "arxiv:2309.15217",
+      "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+      "authors": [
+        "Shahul Es",
+        "Jithin James",
+        "Luis Espinosa-Anke",
+        "Steven Schockaert"
+      ],
+      "year": 2024,
+      "venue": "EACL System Demonstrations",
+      "abstract": "Ragas proposes reference-free metrics to assess whether RAG context is relevant and whether the answer is responsive and supported by that context.",
+      "doi": "10.48550/arxiv.2309.15217",
+      "arxiv_id": "2309.15217",
+      "paper_url": "https://arxiv.org/abs/2309.15217",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2309.15217.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2309.15217.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "abstract_only"
+    },
+    {
+      "paper_id": "arxiv:2311.09476",
+      "title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+      "authors": [
+        "Jon Saad-Falcon",
+        "Omar Khattab",
+        "Christopher Potts",
+        "Matei Zaharia"
+      ],
+      "year": 2024,
+      "venue": "NAACL",
+      "abstract": "ARES trains task-specific judges with synthetic data for context relevance, answer faithfulness, and answer relevance. A small human-labeled set and prediction-powered inference help estimate aggregate evaluation scores.",
+      "doi": "10.48550/arxiv.2311.09476",
+      "arxiv_id": "2311.09476",
+      "paper_url": "https://arxiv.org/abs/2311.09476",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2311.09476.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2311.09476.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "abstract_only"
+    },
+    {
+      "paper_id": "arxiv:2401.15391",
+      "title": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+      "authors": [
+        "Yixuan Tang",
+        "Yi Yang"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "abstract": "MultiHop-RAG benchmarks retrieval and answering when several pieces of supporting evidence must be combined. It provides queries, reference answers, evidence links, and a corpus for controlled comparisons.",
+      "doi": "10.48550/arxiv.2401.15391",
+      "arxiv_id": "2401.15391",
+      "paper_url": "https://arxiv.org/abs/2401.15391",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2401.15391.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2401.15391.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "abstract_only"
+    },
+    {
+      "paper_id": "arxiv:2309.01431",
+      "title": "Benchmarking Large Language Models in Retrieval-Augmented Generation",
+      "authors": [
+        "Jiawei Chen",
+        "Hongyu Lin",
+        "Xianpei Han",
+        "Le Sun"
+      ],
+      "year": 2024,
+      "venue": "AAAI",
+      "abstract": "The RGB benchmark examines robustness to irrelevant documents, refusing unanswerable questions, combining evidence, and handling false information in retrieval-augmented generation.",
+      "doi": "10.48550/arxiv.2309.01431",
+      "arxiv_id": "2309.01431",
+      "paper_url": "https://arxiv.org/abs/2309.01431",
+      "is_open_access": true,
+      "pdf_url": "https://arxiv.org/pdf/2309.01431.pdf",
+      "pdf_candidates": [
+        {
+          "url": "https://arxiv.org/pdf/2309.01431.pdf",
+          "origin": "arxiv_pdf"
+        }
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "evidence_level": "abstract_only"
+    }
+  ],
+  "landscape": {
+    "topic": "Retrieval-Augmented Generation",
+    "normalized_query": {
+      "raw_topic": "Retrieval-Augmented Generation",
+      "canonical_topic": "Retrieval-Augmented Generation",
+      "search_queries": [
+        "retrieval-augmented generation",
+        "adaptive retrieval language models",
+        "retrieval grounding evaluation"
+      ],
+      "domain_keywords": [
+        "information retrieval",
+        "question answering",
+        "evidence grounding",
+        "language models"
+      ]
+    },
+    "overview": "Retrieval-augmented generation couples an index to a language model. The studies here cover adaptive retrieval, retrieval and generator architectures, evidence correction, and evaluation.",
+    "directions": [
+      {
+        "direction_id": "dir_1",
+        "name": "Adaptive Retrieval",
+        "summary": "Choose when, what, and how often to retrieve.",
+        "rationale": "Question-level routing and decoding-time triggers expose different experimental trade-offs.",
+        "representative_paper_ids": [
+          "arxiv:2403.14403",
+          "arxiv:2310.11511",
+          "arxiv:2305.06983",
+          "arxiv:2212.10509"
+        ],
+        "recommended_key_paper_ids": [
+          "arxiv:2403.14403",
+          "arxiv:2310.11511",
+          "arxiv:2305.06983",
+          "arxiv:2212.10509"
+        ]
+      },
+      {
+        "direction_id": "dir_2",
+        "name": "Retrieval and Generator Architectures",
+        "summary": "Connect dense retrieval to a sequence generator or an external model memory.",
+        "rationale": "A fixed retrieval backbone and generator provide controls for adaptive policies.",
+        "representative_paper_ids": [
+          "arxiv:2005.11401",
+          "arxiv:2004.04906",
+          "arxiv:2007.01282",
+          "arxiv:2112.04426"
+        ],
+        "recommended_key_paper_ids": [
+          "arxiv:2004.04906",
+          "arxiv:2007.01282",
+          "arxiv:2002.08909",
+          "arxiv:2208.03299"
+        ]
+      },
+      {
+        "direction_id": "dir_3",
+        "name": "Evidence Quality and Correction",
+        "summary": "Detect unreliable context and reduce unsupported answers.",
+        "rationale": "Noisy passages and reliance on retrieved evidence expose distinct failure modes.",
+        "representative_paper_ids": [
+          "arxiv:2401.15884",
+          "arxiv:2401.00396",
+          "arxiv:2301.12652"
+        ],
+        "recommended_key_paper_ids": [
+          "arxiv:2401.15884",
+          "arxiv:2401.00396",
+          "arxiv:2301.12652"
+        ]
+      },
+      {
+        "direction_id": "dir_4",
+        "name": "Evaluation and Benchmarks",
+        "summary": "Measure evidence retrieval, compositional answering, and faithfulness.",
+        "rationale": "Supporting-fact labels and judge-based evaluation test different aspects of system quality.",
+        "representative_paper_ids": [
+          "arxiv:1809.09600",
+          "arxiv:2309.15217",
+          "arxiv:2311.09476",
+          "arxiv:2401.15391"
+        ],
+        "recommended_key_paper_ids": [
+          "arxiv:1809.09600",
+          "arxiv:2311.09476",
+          "arxiv:2401.15391",
+          "arxiv:2309.01431"
+        ]
+      }
+    ],
+    "rag_retrieval_count": 18,
+    "warnings": [
+      "Paper abstracts in this cached session are source-based summaries. Bibliometric counts are unavailable for this fixture."
+    ]
+  },
+  "selected_direction_id": "dir_1",
+  "key_paper_ids": [
+    "arxiv:2403.14403",
+    "arxiv:2310.11511",
+    "arxiv:2305.06983",
+    "arxiv:2212.10509"
+  ],
+  "fulltext_results": {
+    "arxiv:2403.14403": {
+      "paper_id": "arxiv:2403.14403",
+      "status": "acquired",
+      "origin": "arxiv_pdf",
+      "evidence_level": "full_text",
+      "parsed_full_text": {
+        "paper_id": "arxiv:2403.14403",
+        "origin": "arxiv_pdf",
+        "page_count": 15,
+        "total_chars": 179,
+        "avg_chars_per_page": 11.933333333333334,
+        "pages": [
+          {
+            "page_number": 1,
+            "text": "most suitable strategy for (retrieval-augmented) LLMs",
+            "char_count": 53
+          },
+          {
+            "page_number": 4,
+            "text": "according to the complexity of queries",
+            "char_count": 38
+          },
+          {
+            "page_number": 9,
+            "text": "improving the classifier from the perspectives of its training datasets and architecture",
+            "char_count": 88
+          }
+        ],
+        "sections": [
+          {
+            "section_id": "arxiv:2403.14403::sec_1",
+            "paper_id": "arxiv:2403.14403",
+            "heading": "Abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "text": "most suitable strategy for (retrieval-augmented) LLMs",
+            "char_count": 53
+          },
+          {
+            "section_id": "arxiv:2403.14403::sec_2",
+            "paper_id": "arxiv:2403.14403",
+            "heading": "Adaptive-RAG: Adaptive Retrieval-Augmented Generation",
+            "page_start": 4,
+            "page_end": 4,
+            "text": "according to the complexity of queries",
+            "char_count": 38
+          },
+          {
+            "section_id": "arxiv:2403.14403::sec_3",
+            "paper_id": "arxiv:2403.14403",
+            "heading": "Limitations",
+            "page_start": 9,
+            "page_end": 9,
+            "text": "improving the classifier from the perspectives of its training datasets and architecture",
+            "char_count": 88
+          }
+        ],
+        "full_markdown": "## Abstract (PDF page 1)\n\nExcerpt: “most suitable strategy for (retrieval-augmented) LLMs”\n\n## Adaptive-RAG: Adaptive Retrieval-Augmented Generation (PDF page 4)\n\nExcerpt: “according to the complexity of queries”\n\n## Limitations (PDF page 9)\n\nExcerpt: “improving the classifier from the perspectives of its training datasets and architecture”"
+      },
+      "attempted_origins": [
+        "arxiv_pdf"
+      ]
+    },
+    "arxiv:2310.11511": {
+      "paper_id": "arxiv:2310.11511",
+      "status": "acquired",
+      "origin": "arxiv_pdf",
+      "evidence_level": "full_text",
+      "parsed_full_text": {
+        "paper_id": "arxiv:2310.11511",
+        "origin": "arxiv_pdf",
+        "page_count": 30,
+        "total_chars": 159,
+        "avg_chars_per_page": 5.3,
+        "pages": [
+          {
+            "page_number": 1,
+            "text": "adaptively retrieves passages on-demand",
+            "char_count": 39
+          },
+          {
+            "page_number": 3,
+            "text": "signal the need for retrieval or confirm the output’s relevance, support, or completeness",
+            "char_count": 89
+          },
+          {
+            "page_number": 4,
+            "text": "Decides when to retrieve with R",
+            "char_count": 31
+          }
+        ],
+        "sections": [
+          {
+            "section_id": "arxiv:2310.11511::sec_1",
+            "paper_id": "arxiv:2310.11511",
+            "heading": "Abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "text": "adaptively retrieves passages on-demand",
+            "char_count": 39
+          },
+          {
+            "section_id": "arxiv:2310.11511::sec_2",
+            "paper_id": "arxiv:2310.11511",
+            "heading": "Self-RAG: Learning to Retrieve, Generate and Critique",
+            "page_start": 3,
+            "page_end": 3,
+            "text": "signal the need for retrieval or confirm the output’s relevance, support, or completeness",
+            "char_count": 89
+          },
+          {
+            "section_id": "arxiv:2310.11511::sec_3",
+            "paper_id": "arxiv:2310.11511",
+            "heading": "Table 1: Four types of reflection tokens",
+            "page_start": 4,
+            "page_end": 4,
+            "text": "Decides when to retrieve with R",
+            "char_count": 31
+          }
+        ],
+        "full_markdown": "## Abstract (PDF page 1)\n\nExcerpt: “adaptively retrieves passages on-demand”\n\n## Self-RAG: Learning to Retrieve, Generate and Critique (PDF page 3)\n\nExcerpt: “signal the need for retrieval or confirm the output’s relevance, support, or completeness”\n\n## Table 1: Four types of reflection tokens (PDF page 4)\n\nExcerpt: “Decides when to retrieve with R”"
+      },
+      "attempted_origins": [
+        "arxiv_pdf"
+      ]
+    },
+    "arxiv:2305.06983": {
+      "paper_id": "arxiv:2305.06983",
+      "status": "acquired",
+      "origin": "arxiv_pdf",
+      "evidence_level": "full_text",
+      "parsed_full_text": {
+        "paper_id": "arxiv:2305.06983",
+        "origin": "arxiv_pdf",
+        "page_count": 24,
+        "total_chars": 170,
+        "avg_chars_per_page": 7.083333333333333,
+        "pages": [
+          {
+            "page_number": 1,
+            "text": "iteratively uses a prediction of the upcoming sentence to anticipate future content",
+            "char_count": 83
+          },
+          {
+            "page_number": 4,
+            "text": "we accept it without retrieving additional information",
+            "char_count": 54
+          },
+          {
+            "page_number": 9,
+            "text": "did not provide significant gains",
+            "char_count": 33
+          }
+        ],
+        "sections": [
+          {
+            "section_id": "arxiv:2305.06983::sec_1",
+            "paper_id": "arxiv:2305.06983",
+            "heading": "Abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "text": "iteratively uses a prediction of the upcoming sentence to anticipate future content",
+            "char_count": 83
+          },
+          {
+            "section_id": "arxiv:2305.06983::sec_2",
+            "paper_id": "arxiv:2305.06983",
+            "heading": "Confidence-based Active Retrieval",
+            "page_start": 4,
+            "page_end": 4,
+            "text": "we accept it without retrieving additional information",
+            "char_count": 54
+          },
+          {
+            "section_id": "arxiv:2305.06983::sec_3",
+            "paper_id": "arxiv:2305.06983",
+            "heading": "Limitations",
+            "page_start": 9,
+            "page_end": 9,
+            "text": "did not provide significant gains",
+            "char_count": 33
+          }
+        ],
+        "full_markdown": "## Abstract (PDF page 1)\n\nExcerpt: “iteratively uses a prediction of the upcoming sentence to anticipate future content”\n\n## Confidence-based Active Retrieval (PDF page 4)\n\nExcerpt: “we accept it without retrieving additional information”\n\n## Limitations (PDF page 9)\n\nExcerpt: “did not provide significant gains”"
+      },
+      "attempted_origins": [
+        "arxiv_pdf"
+      ]
+    },
+    "arxiv:2212.10509": {
+      "paper_id": "arxiv:2212.10509",
+      "status": "unavailable",
+      "origin": "none",
+      "evidence_level": "abstract_only",
+      "attempted_origins": [
+        "arxiv_pdf"
+      ],
+      "error": {
+        "code": "RP_FULLTEXT_UNAVAILABLE",
+        "message": "Full text unavailable — please upload the PDF for deeper analysis.",
+        "details": {
+          "simulated_in_demo": true
+        }
+      }
+    }
+  },
+  "direction_synthesis": {
+    "direction_id": "dir_1",
+    "direction_name": "Adaptive Retrieval",
+    "reading_mode": "mixed_fulltext_and_abstract",
+    "analyzed_paper_ids": [
+      "arxiv:2403.14403",
+      "arxiv:2310.11511",
+      "arxiv:2305.06983",
+      "arxiv:2212.10509"
+    ],
+    "full_text_paper_ids": [
+      "arxiv:2403.14403",
+      "arxiv:2310.11511",
+      "arxiv:2305.06983"
+    ],
+    "abstract_only_paper_ids": [
+      "arxiv:2212.10509"
+    ],
+    "paper_analyses": [
+      {
+        "paper_id": "arxiv:2403.14403",
+        "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+        "evidence_level": "full_text",
+        "core_problem": "A single retrieval strategy can waste search effort on simple inputs or underserve difficult questions.",
+        "method_summary": "A smaller language model classifies each question and routes it to one of three strategies.",
+        "experiments_and_datasets": [
+          "Open-domain QA including single-hop and multi-hop benchmarks",
+          "Answer accuracy and search cost across retrieval routes"
+        ],
+        "key_findings": [
+          "Training the route classifier makes the retrieval strategy responsive to estimated query complexity."
+        ],
+        "limitations": [
+          "Route supervision is a proxy for question difficulty and is sensitive to the data and classifier design."
+        ],
+        "open_questions": [
+          "How well does route confidence transfer when the candidate corpus or target domain changes?"
+        ],
+        "evidence_refs": [
+          {
+            "paper_id": "arxiv:2403.14403",
+            "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+            "evidence_level": "full_text",
+            "section": "Adaptive-RAG: Adaptive Retrieval-Augmented Generation",
+            "page_numbers": [
+              4
+            ],
+            "quote_or_claim": "Adaptive-RAG chooses between retrieval strategies using an estimate of question complexity."
+          },
+          {
+            "paper_id": "arxiv:2403.14403",
+            "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+            "evidence_level": "full_text",
+            "section": "Limitations",
+            "page_numbers": [
+              9
+            ],
+            "quote_or_claim": "The authors identify training labels and classifier architecture as areas for improvement."
+          }
+        ]
+      },
+      {
+        "paper_id": "arxiv:2310.11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "evidence_level": "full_text",
+        "core_problem": "A fixed passage count can add irrelevant evidence and leave generated claims unsupported.",
+        "method_summary": "Train retrieval and critique tokens alongside the language model and use them to control decoding.",
+        "experiments_and_datasets": [
+          "Open-domain QA, fact verification, reasoning, and long-form generation"
+        ],
+        "key_findings": [
+          "Retrieval, relevance, and support are represented as separate decisions."
+        ],
+        "limitations": [
+          "A frozen-generator deployment cannot use this mechanism directly without a model trained to emit the tokens."
+        ],
+        "open_questions": [
+          "Can a separate lightweight support check reproduce part of the benefit at matched search cost?"
+        ],
+        "evidence_refs": [
+          {
+            "paper_id": "arxiv:2310.11511",
+            "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+            "evidence_level": "full_text",
+            "section": "Self-RAG: Learning to Retrieve, Generate and Critique",
+            "page_numbers": [
+              3
+            ],
+            "quote_or_claim": "Reflection tokens represent retrieval and evidence assessment decisions."
+          }
+        ]
+      },
+      {
+        "paper_id": "arxiv:2305.06983",
+        "paper_title": "Active Retrieval Augmented Generation",
+        "evidence_level": "full_text",
+        "core_problem": "For long answers, the information needed at later steps can be missing from the first retrieval.",
+        "method_summary": "Generate a tentative sentence and retrieve again when token confidence falls below a threshold.",
+        "experiments_and_datasets": [
+          "2WikiMultihopQA, StrategyQA, ASQA, and WikiAsp"
+        ],
+        "key_findings": [
+          "The reported benefits vary across tasks and answer settings."
+        ],
+        "limitations": [
+          "The confidence trigger can behave differently under short output or hard-to-score long-form tasks."
+        ],
+        "open_questions": [
+          "Does combining document novelty with generation confidence avoid redundant search?"
+        ],
+        "evidence_refs": [
+          {
+            "paper_id": "arxiv:2305.06983",
+            "paper_title": "Active Retrieval Augmented Generation",
+            "evidence_level": "full_text",
+            "section": "Confidence-based Active Retrieval",
+            "page_numbers": [
+              4
+            ],
+            "quote_or_claim": "Direct FLARE can accept a confident draft without another retrieval call."
+          },
+          {
+            "paper_id": "arxiv:2305.06983",
+            "paper_title": "Active Retrieval Augmented Generation",
+            "evidence_level": "full_text",
+            "section": "Limitations",
+            "page_numbers": [
+              9
+            ],
+            "quote_or_claim": "The authors did not observe significant gains in their Wizard of Wikipedia and ELI5 experiments."
+          }
+        ]
+      },
+      {
+        "paper_id": "arxiv:2212.10509",
+        "paper_title": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions",
+        "evidence_level": "abstract_only",
+        "core_problem": "A single query can miss evidence required for later reasoning hops.",
+        "method_summary": "Alternate evidence retrieval and intermediate reasoning as described in the abstract.",
+        "experiments_and_datasets": [
+          "Multi-step QA benchmarks described in the abstract"
+        ],
+        "key_findings": [
+          "The abstract reports improvements in retrieval and answering."
+        ],
+        "limitations": [
+          "Detailed stopping rules and implementation controls require full-text inspection."
+        ],
+        "open_questions": [
+          "How much additional evidence does each hop add at a fixed query budget?"
+        ],
+        "evidence_refs": [
+          {
+            "paper_id": "arxiv:2212.10509",
+            "paper_title": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions",
+            "evidence_level": "abstract_only",
+            "section": null,
+            "page_numbers": [],
+            "quote_or_claim": "The abstract describes alternating intermediate reasoning steps with retrieval for multi-step questions."
+          }
+        ]
+      }
+    ],
+    "cross_paper_methods": [
+      "Route per question using a difficulty estimate.",
+      "Trigger retrieval during decoding using confidence or trained reflection signals.",
+      "Use the state of multi-step reasoning to form the next query."
+    ],
+    "known_limitations": [
+      "Confidence and difficulty are proxy measurements whose calibration can change by corpus or generator.",
+      "Active retrieval can add cost without measurable benefit on some tasks.",
+      "IRCoT is represented by its abstract in this session."
+    ],
+    "open_questions": [
+      "Which routing signal gives the best paired QA accuracy at the same retrieval budget?",
+      "Can evidence-aware stopping preserve multi-hop recall after removing redundant calls?",
+      "How much target-domain calibration is needed to reuse a router on a different corpus?"
+    ],
+    "evidence_refs": [
+      {
+        "paper_id": "arxiv:2403.14403",
+        "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+        "evidence_level": "full_text",
+        "section": "Adaptive-RAG: Adaptive Retrieval-Augmented Generation",
+        "page_numbers": [
+          4
+        ],
+        "quote_or_claim": "Adaptive-RAG chooses between retrieval strategies using an estimate of question complexity."
+      },
+      {
+        "paper_id": "arxiv:2403.14403",
+        "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+        "evidence_level": "full_text",
+        "section": "Limitations",
+        "page_numbers": [
+          9
+        ],
+        "quote_or_claim": "The authors identify training labels and classifier architecture as areas for improvement."
+      },
+      {
+        "paper_id": "arxiv:2310.11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "evidence_level": "full_text",
+        "section": "Self-RAG: Learning to Retrieve, Generate and Critique",
+        "page_numbers": [
+          3
+        ],
+        "quote_or_claim": "Reflection tokens represent retrieval and evidence assessment decisions."
+      },
+      {
+        "paper_id": "arxiv:2305.06983",
+        "paper_title": "Active Retrieval Augmented Generation",
+        "evidence_level": "full_text",
+        "section": "Confidence-based Active Retrieval",
+        "page_numbers": [
+          4
+        ],
+        "quote_or_claim": "Direct FLARE can accept a confident draft without another retrieval call."
+      },
+      {
+        "paper_id": "arxiv:2305.06983",
+        "paper_title": "Active Retrieval Augmented Generation",
+        "evidence_level": "full_text",
+        "section": "Limitations",
+        "page_numbers": [
+          9
+        ],
+        "quote_or_claim": "The authors did not observe significant gains in their Wizard of Wikipedia and ELI5 experiments."
+      },
+      {
+        "paper_id": "arxiv:2212.10509",
+        "paper_title": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions",
+        "evidence_level": "abstract_only",
+        "section": null,
+        "page_numbers": [],
+        "quote_or_claim": "The abstract describes alternating intermediate reasoning steps with retrieval for multi-step questions."
+      }
+    ],
+    "warnings": [
+      "Cached evidence uses brief excerpts with original PDF page numbers. The IRCoT download failure is a prepared demo scenario."
+    ]
+  },
+  "ideas": [
+    {
+      "idea_id": "idea_1",
+      "direction_id": "dir_1",
+      "dimension": "method_innovation",
+      "dimension_label": "Method Innovation",
+      "title": "Calibrated routing with an abstention margin",
+      "research_question": "Does a cost-aware confidence margin improve open-domain QA at the same mean retrieval budget?",
+      "research_gap": "A query-complexity label selects a route, but the confidence of that choice can be poorly calibrated for ambiguous queries.",
+      "hypothesis": "A held-out calibration map with an abstention margin improves answer F1 at matched mean retrieval calls.",
+      "proposed_approach": "Fit route confidence using development examples, send high-confidence questions to the predicted route, and send borderline cases to a fixed fallback chosen on development data.",
+      "why_it_might_work": "The margin concentrates extra retrieval on queries for which the cost of a wrong route is highest.",
+      "supporting_evidence": [
+        {
+          "paper_id": "arxiv:2403.14403",
+          "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+          "evidence_level": "full_text",
+          "section": "Adaptive-RAG: Adaptive Retrieval-Augmented Generation",
+          "page_numbers": [
+            4
+          ],
+          "quote_or_claim": "Adaptive-RAG chooses between retrieval strategies using an estimate of question complexity."
+        },
+        {
+          "paper_id": "arxiv:2403.14403",
+          "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+          "evidence_level": "full_text",
+          "section": "Limitations",
+          "page_numbers": [
+            9
+          ],
+          "quote_or_claim": "The authors identify training labels and classifier architecture as areas for improvement."
+        },
+        {
+          "paper_id": "arxiv:2310.11511",
+          "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+          "evidence_level": "full_text",
+          "section": "Self-RAG: Learning to Retrieve, Generate and Critique",
+          "page_numbers": [
+            3
+          ],
+          "quote_or_claim": "Reflection tokens represent retrieval and evidence assessment decisions."
+        }
+      ],
+      "scores": {
+        "novelty": "medium",
+        "feasibility": "high",
+        "evidence_strength": "medium",
+        "risk": "medium"
+      },
+      "prior_art": {
+        "idea_id": "idea_1",
+        "search_queries_used": [
+          "RankRAG context ranking retrieval augmented generation calibration 2407.02485"
+        ],
+        "overlap_level": "medium",
+        "closest_works": [
+          {
+            "paper_id": "arxiv:2407.02485",
+            "title": "RankRAG: Unifying Context Ranking with Retrieval-Augmented Generation in LLMs",
+            "authors": [
+              "Yue Yu",
+              "Wei Ping",
+              "Zihan Liu",
+              "Boxin Wang",
+              "Jiaxuan You",
+              "Chao Zhang",
+              "Mohammad Shoeybi",
+              "Bryan Catanzaro"
+            ],
+            "year": 2024,
+            "paper_url": "https://arxiv.org/abs/2407.02485",
+            "similarity_score": null,
+            "overlap_summary": "RankRAG jointly learns context ranking and answer generation.",
+            "key_difference": "The proposed margin calibrates when to route each question with a fixed generator and retriever."
+          }
+        ],
+        "remaining_difference": "Compare route calibration with fixed routing and separate improvements to passage ranking.",
+        "novelty_risk_rationale": "Selective prediction and adaptive QA may already use related calibration rules beyond this shortlist.",
+        "novelty_confidence_note": "Preliminary — further literature checking required.",
+        "warnings": [
+          "The cached shortlist is curated from the linked literature. Similarity scores are unavailable for this demonstration."
+        ]
+      }
+    },
+    {
+      "idea_id": "idea_2",
+      "direction_id": "dir_1",
+      "dimension": "robustness",
+      "dimension_label": "Robustness",
+      "title": "Support-aware retrieval gates under hard negatives",
+      "research_question": "Does a support gate reduce unsupported answers when retrieval surfaces plausible distractors?",
+      "research_gap": "A confidence trigger can fire or accept a draft without measuring whether a high-ranked passage supports it.",
+      "hypothesis": "Pairing confidence with a support check reduces unsupported answers at equal retrieval cost under controlled noise.",
+      "proposed_approach": "Inject a fixed number of topic-matched distractors into an evaluation index and compare confidence-only routing with a lightweight passage support check.",
+      "why_it_might_work": "Lexically plausible distractors can disagree with the draft even when generation confidence stays high.",
+      "supporting_evidence": [
+        {
+          "paper_id": "arxiv:2310.11511",
+          "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+          "evidence_level": "full_text",
+          "section": "Self-RAG: Learning to Retrieve, Generate and Critique",
+          "page_numbers": [
+            3
+          ],
+          "quote_or_claim": "Reflection tokens represent retrieval and evidence assessment decisions."
+        },
+        {
+          "paper_id": "arxiv:2305.06983",
+          "paper_title": "Active Retrieval Augmented Generation",
+          "evidence_level": "full_text",
+          "section": "Confidence-based Active Retrieval",
+          "page_numbers": [
+            4
+          ],
+          "quote_or_claim": "Direct FLARE can accept a confident draft without another retrieval call."
+        }
+      ],
+      "scores": {
+        "novelty": "medium",
+        "feasibility": "high",
+        "evidence_strength": "high",
+        "risk": "medium"
+      },
+      "prior_art": {
+        "idea_id": "idea_2",
+        "search_queries_used": [
+          "Power of Noise hard distractors retrieval augmented generation 2401.14887"
+        ],
+        "overlap_level": "medium",
+        "closest_works": [
+          {
+            "paper_id": "arxiv:2401.14887",
+            "title": "The Power of Noise: Redefining Retrieval for RAG Systems",
+            "authors": [
+              "Florin Cuconasu",
+              "Giovanni Trappolini",
+              "Federico Siciliano",
+              "Simone Filice",
+              "Cesare Campagnano",
+              "Yoelle Maarek",
+              "Nicola Tonellotto",
+              "Fabrizio Silvestri"
+            ],
+            "year": 2024,
+            "paper_url": "https://arxiv.org/abs/2401.14887",
+            "similarity_score": null,
+            "overlap_summary": "The paper perturbs retrieved documents and measures the effect of distractors on RAG accuracy.",
+            "key_difference": "The proposed experiment compares paired retrieval gates with the same distractors and search cost."
+          }
+        ],
+        "remaining_difference": "Estimate the incremental robustness of a support gate under separately reported noise conditions.",
+        "novelty_risk_rationale": "Existing rerankers and evidence-critique methods may already implement equivalent support decisions.",
+        "novelty_confidence_note": "Preliminary — further literature checking required.",
+        "warnings": [
+          "The cached shortlist is curated from the linked literature. Similarity scores are unavailable for this demonstration."
+        ]
+      }
+    },
+    {
+      "idea_id": "idea_3",
+      "direction_id": "dir_1",
+      "dimension": "efficiency",
+      "dimension_label": "Efficiency",
+      "title": "Stop iterative retrieval when evidence stops changing",
+      "research_question": "Can a document-novelty stopping rule save iterative retrieval calls while preserving supporting-fact recall?",
+      "research_gap": "Repeated searches may add near-duplicate documents even as the generator asks for more evidence.",
+      "hypothesis": "A novelty-and-confidence rule reduces retrieval calls per question while keeping supporting-fact recall within a prespecified margin.",
+      "proposed_approach": "Log document IDs at each hop and stop when new evidence contributes too little novelty and the answer confidence is stable.",
+      "why_it_might_work": "Evidence duplication provides a direct signal for redundant search without changing model weights.",
+      "supporting_evidence": [
+        {
+          "paper_id": "arxiv:2305.06983",
+          "paper_title": "Active Retrieval Augmented Generation",
+          "evidence_level": "full_text",
+          "section": "Confidence-based Active Retrieval",
+          "page_numbers": [
+            4
+          ],
+          "quote_or_claim": "Direct FLARE can accept a confident draft without another retrieval call."
+        },
+        {
+          "paper_id": "arxiv:2305.06983",
+          "paper_title": "Active Retrieval Augmented Generation",
+          "evidence_level": "full_text",
+          "section": "Limitations",
+          "page_numbers": [
+            9
+          ],
+          "quote_or_claim": "The authors did not observe significant gains in their Wizard of Wikipedia and ELI5 experiments."
+        },
+        {
+          "paper_id": "arxiv:2212.10509",
+          "paper_title": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions",
+          "evidence_level": "abstract_only",
+          "section": null,
+          "page_numbers": [],
+          "quote_or_claim": "The abstract describes alternating intermediate reasoning steps with retrieval for multi-step questions."
+        }
+      ],
+      "scores": {
+        "novelty": "medium",
+        "feasibility": "high",
+        "evidence_strength": "medium",
+        "risk": "medium"
+      },
+      "prior_art": {
+        "idea_id": "idea_3",
+        "search_queries_used": [
+          "EfficientRAG stopping iterative retrieval multi-hop question answering 2408.04259"
+        ],
+        "overlap_level": "high",
+        "closest_works": [
+          {
+            "paper_id": "arxiv:2408.04259",
+            "title": "EfficientRAG: Efficient Retriever for Multi-Hop Question Answering",
+            "authors": [
+              "Ziyuan Zhuang",
+              "Zhiyang Zhang",
+              "Sitao Cheng",
+              "Fangkai Yang",
+              "Jia Liu",
+              "Shujian Huang",
+              "Qingwei Lin",
+              "Saravan Rajmohan",
+              "Dongmei Zhang",
+              "Qi Zhang"
+            ],
+            "year": 2024,
+            "paper_url": "https://arxiv.org/abs/2408.04259",
+            "similarity_score": null,
+            "overlap_summary": "EfficientRAG also iterates retrieval and aims to reduce the cost of multi-hop evidence gathering.",
+            "key_difference": "The proposal isolates a training-free stopping rule over document IDs while holding the retriever fixed."
+          }
+        ],
+        "remaining_difference": "Test whether a simpler stopping rule adds measurable value under shared retrieval infrastructure.",
+        "novelty_risk_rationale": "The research objective overlaps substantially with efficient iterative retrieval. The comparison needs a matched-budget control.",
+        "novelty_confidence_note": "Preliminary — further literature checking required.",
+        "warnings": [
+          "The cached shortlist is curated from the linked literature. Similarity scores are unavailable for this demonstration."
+        ]
+      }
+    },
+    {
+      "idea_id": "idea_4",
+      "direction_id": "dir_1",
+      "dimension": "cross_domain",
+      "dimension_label": "Cross-Domain",
+      "title": "Transfer question routing to biomedical literature QA",
+      "research_question": "Does a small target-domain calibration set recover route quality when the corpus changes to biomedical abstracts?",
+      "research_gap": "Question complexity learned from open-domain QA may not track the evidence needs of questions about biomedical literature.",
+      "hypothesis": "Target-only calibration improves answer accuracy and citation coverage over a frozen source router at comparable search cost.",
+      "proposed_approach": "Train a router on open-domain QA, freeze the QA model, and compare zero-shot routing with calibration on held-out PubMedQA development items.",
+      "why_it_might_work": "Some confidence cues may transfer while their decision thresholds shift with domain vocabulary and corpus coverage.",
+      "supporting_evidence": [
+        {
+          "paper_id": "arxiv:2403.14403",
+          "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+          "evidence_level": "full_text",
+          "section": "Adaptive-RAG: Adaptive Retrieval-Augmented Generation",
+          "page_numbers": [
+            4
+          ],
+          "quote_or_claim": "Adaptive-RAG chooses between retrieval strategies using an estimate of question complexity."
+        },
+        {
+          "paper_id": "arxiv:2403.14403",
+          "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+          "evidence_level": "full_text",
+          "section": "Limitations",
+          "page_numbers": [
+            9
+          ],
+          "quote_or_claim": "The authors identify training labels and classifier architecture as areas for improvement."
+        },
+        {
+          "paper_id": "arxiv:2305.06983",
+          "paper_title": "Active Retrieval Augmented Generation",
+          "evidence_level": "full_text",
+          "section": "Limitations",
+          "page_numbers": [
+            9
+          ],
+          "quote_or_claim": "The authors did not observe significant gains in their Wizard of Wikipedia and ELI5 experiments."
+        }
+      ],
+      "scores": {
+        "novelty": "medium",
+        "feasibility": "medium",
+        "evidence_strength": "medium",
+        "risk": "high"
+      },
+      "prior_art": {
+        "idea_id": "idea_4",
+        "search_queries_used": [
+          "MedRAG benchmark retrieval augmented generation medicine 2402.13178"
+        ],
+        "overlap_level": "medium",
+        "closest_works": [
+          {
+            "paper_id": "arxiv:2402.13178",
+            "title": "Benchmarking Retrieval-Augmented Generation for Medicine",
+            "authors": [
+              "Guangzhi Xiong",
+              "Qiao Jin",
+              "Zhiyong Lu",
+              "Aidong Zhang"
+            ],
+            "year": 2024,
+            "paper_url": "https://arxiv.org/abs/2402.13178",
+            "similarity_score": null,
+            "overlap_summary": "MedRAG compares retrieval corpora, retrievers, and language models for medical QA.",
+            "key_difference": "The proposed study isolates router calibration across corpora under a shared generator and budget."
+          }
+        ],
+        "remaining_difference": "Measure cross-domain calibration with an untouched target test split and track routing cost alongside QA accuracy.",
+        "novelty_risk_rationale": "Corpus coverage and domain shift are confounded unless all router variants share the same target index.",
+        "novelty_confidence_note": "Preliminary — further literature checking required.",
+        "warnings": [
+          "The cached shortlist is curated from the linked literature. Similarity scores are unavailable for this demonstration."
+        ]
+      }
+    }
+  ],
+  "selected_idea_id": null,
+  "research_plans_by_idea_id": {
+    "idea_1": {
+      "idea_id": "idea_1",
+      "idea_title": "Calibrated routing with an abstention margin",
+      "research_question": "Does a cost-aware confidence margin improve open-domain QA at the same mean retrieval budget?",
+      "hypothesis": "A held-out calibration map with an abstention margin improves answer F1 at matched mean retrieval calls.",
+      "recommended_baselines": [
+        {
+          "name": "Adaptive-RAG complexity router",
+          "paper_id": "arxiv:2403.14403",
+          "rationale": "A published example of routing between no, single-step, and multi-step retrieval."
+        },
+        {
+          "name": "Fixed retrieval budget",
+          "paper_id": null,
+          "rationale": "Controls total search effort with the same retriever and generator."
+        }
+      ],
+      "datasets": [
+        {
+          "name": "HotpotQA",
+          "task_or_domain": "Open-domain multi-hop QA",
+          "reason": "Supporting-fact labels make it possible to measure retrieval alongside answer quality."
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Answer F1",
+          "target_property": "Answer token overlap",
+          "higher_is_better": true
+        },
+        {
+          "name": "Retrieval calls per query",
+          "target_property": "Search effort",
+          "higher_is_better": false
+        }
+      ],
+      "comparison_experiment": "Split development and held-out examples before tuning. Hold the generator, index, retriever, and context size fixed. Tune a fixed-k control and both routers to the same average call budget on development data, then report paired answer F1 and call counts on held-out queries.",
+      "ablations": [
+        {
+          "variant_name": "No calibration",
+          "component_modified": "Route probability calibration",
+          "expected_effect": "Errors concentrate on lower-confidence routes."
+        },
+        {
+          "variant_name": "No abstention margin",
+          "component_modified": "Fallback on borderline examples",
+          "expected_effect": "The gate sends more ambiguous inputs to a single route."
+        }
+      ],
+      "smoke_test": {
+        "objective": "Verify the data split, paired comparison, and evidence logs before a full run.",
+        "minimal_dataset_slice": "40 HotpotQA validation questions from a fixed development split, balanced by question type.",
+        "estimated_runtime": "20–40 minutes with precomputed passage retrieval",
+        "steps": [
+          "Log route scores and evidence for each query.",
+          "Compare fixed-k, plain routing, and calibrated routing.",
+          "Check that held-out records do not appear in calibration data."
+        ],
+        "success_signal": "Three variants produce outputs and cost logs for all 40 queries with separate calibration and evaluation records.",
+        "failure_signal": "A missing route record, overlapping splits, or unmatched retrieval budget makes the comparison unusable."
+      },
+      "failure_signals": [
+        "The paired F1 improvement disappears when variants are compared at the same retrieval budget.",
+        "A missing route record, overlapping splits, or unmatched retrieval budget makes the comparison unusable."
+      ],
+      "estimated_difficulty": "medium",
+      "difficulty_rationale": "The main work is calibration, split integrity, and auditing route costs.",
+      "code_availability": {
+        "status": "not_found",
+        "display_message": "No verified repository found",
+        "verified_repos": []
+      },
+      "supporting_evidence": [
+        {
+          "paper_id": "arxiv:2403.14403",
+          "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+          "evidence_level": "full_text",
+          "section": "Adaptive-RAG: Adaptive Retrieval-Augmented Generation",
+          "page_numbers": [
+            4
+          ],
+          "quote_or_claim": "Adaptive-RAG chooses between retrieval strategies using an estimate of question complexity."
+        },
+        {
+          "paper_id": "arxiv:2403.14403",
+          "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+          "evidence_level": "full_text",
+          "section": "Limitations",
+          "page_numbers": [
+            9
+          ],
+          "quote_or_claim": "The authors identify training labels and classifier architecture as areas for improvement."
+        },
+        {
+          "paper_id": "arxiv:2310.11511",
+          "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+          "evidence_level": "full_text",
+          "section": "Self-RAG: Learning to Retrieve, Generate and Critique",
+          "page_numbers": [
+            3
+          ],
+          "quote_or_claim": "Reflection tokens represent retrieval and evidence assessment decisions."
+        }
+      ],
+      "warnings": [
+        "This is a proposed experiment. Confirm reproduction settings against the linked papers before running it."
+      ]
+    },
+    "idea_2": {
+      "idea_id": "idea_2",
+      "idea_title": "Support-aware retrieval gates under hard negatives",
+      "research_question": "Does a support gate reduce unsupported answers when retrieval surfaces plausible distractors?",
+      "hypothesis": "Pairing confidence with a support check reduces unsupported answers at equal retrieval cost under controlled noise.",
+      "recommended_baselines": [
+        {
+          "name": "Direct FLARE confidence gate",
+          "paper_id": "arxiv:2305.06983",
+          "rationale": "It isolates the generation-confidence trigger."
+        },
+        {
+          "name": "Fixed retrieval budget",
+          "paper_id": null,
+          "rationale": "Controls total search effort with the same retriever and generator."
+        }
+      ],
+      "datasets": [
+        {
+          "name": "2WikiMultihopQA",
+          "task_or_domain": "Multi-hop QA",
+          "reason": "Questions and supporting evidence allow repeatable clean and corrupted retrieval conditions."
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Unsupported answer rate",
+          "target_property": "Fraction of answers with unsupported claims",
+          "higher_is_better": false
+        },
+        {
+          "name": "Retrieval calls per query",
+          "target_property": "Search effort",
+          "higher_is_better": false
+        }
+      ],
+      "comparison_experiment": "Keep the corpus, generator, and cap on search calls fixed. Run both gates on identical clean, easy-distractor, and hard-distractor passages. Use unchanged question order and blind a sample of support judgments before comparing variants.",
+      "ablations": [
+        {
+          "variant_name": "No support check",
+          "component_modified": "Evidence support score",
+          "expected_effect": "More unsupported answers are accepted under hard distractors."
+        },
+        {
+          "variant_name": "Shuffled support scores",
+          "component_modified": "Support ranking signal",
+          "expected_effect": "Noise robustness falls if the signal was doing useful work."
+        }
+      ],
+      "smoke_test": {
+        "objective": "Verify the data split, paired comparison, and evidence logs before a full run.",
+        "minimal_dataset_slice": "30 validation questions, each with a clean context and two predetermined distractor variants.",
+        "estimated_runtime": "30–60 minutes with cached retrieval and adjudication",
+        "steps": [
+          "Freeze distractors before running either gate.",
+          "Run both gates on each clean and perturbed context.",
+          "Audit support decisions for a blind sample of answers."
+        ],
+        "success_signal": "All 90 conditions produce a paired answer, evidence trace, and call count for both gates.",
+        "failure_signal": "A distractor exposes the reference answer or alters evidence differently across variants."
+      },
+      "failure_signals": [
+        "The support gate decreases accuracy or increases retrieval enough to erase its gains at equal cost.",
+        "A distractor exposes the reference answer or alters evidence differently across variants."
+      ],
+      "estimated_difficulty": "medium",
+      "difficulty_rationale": "The perturbation protocol and evidence labels require careful validation.",
+      "code_availability": {
+        "status": "not_found",
+        "display_message": "No verified repository found",
+        "verified_repos": []
+      },
+      "supporting_evidence": [
+        {
+          "paper_id": "arxiv:2310.11511",
+          "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+          "evidence_level": "full_text",
+          "section": "Self-RAG: Learning to Retrieve, Generate and Critique",
+          "page_numbers": [
+            3
+          ],
+          "quote_or_claim": "Reflection tokens represent retrieval and evidence assessment decisions."
+        },
+        {
+          "paper_id": "arxiv:2305.06983",
+          "paper_title": "Active Retrieval Augmented Generation",
+          "evidence_level": "full_text",
+          "section": "Confidence-based Active Retrieval",
+          "page_numbers": [
+            4
+          ],
+          "quote_or_claim": "Direct FLARE can accept a confident draft without another retrieval call."
+        }
+      ],
+      "warnings": [
+        "This is a proposed experiment. Confirm reproduction settings against the linked papers before running it."
+      ]
+    },
+    "idea_3": {
+      "idea_id": "idea_3",
+      "idea_title": "Stop iterative retrieval when evidence stops changing",
+      "research_question": "Can a document-novelty stopping rule save iterative retrieval calls while preserving supporting-fact recall?",
+      "hypothesis": "A novelty-and-confidence rule reduces retrieval calls per question while keeping supporting-fact recall within a prespecified margin.",
+      "recommended_baselines": [
+        {
+          "name": "IRCoT-style fixed hop limit",
+          "paper_id": "arxiv:2212.10509",
+          "rationale": "Provides an iterative control. Confirm detailed settings from the paper before reproduction."
+        },
+        {
+          "name": "Fixed retrieval budget",
+          "paper_id": null,
+          "rationale": "Controls total search effort with the same retriever and generator."
+        }
+      ],
+      "datasets": [
+        {
+          "name": "HotpotQA",
+          "task_or_domain": "Open-domain multi-hop QA",
+          "reason": "Sentence-level support labels can expose evidence lost when search stops early."
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Supporting-fact recall",
+          "target_property": "Coverage of the annotated evidence",
+          "higher_is_better": true
+        },
+        {
+          "name": "Retrieval calls per query",
+          "target_property": "Search effort",
+          "higher_is_better": false
+        }
+      ],
+      "comparison_experiment": "Use the same generator, evidence index, first query, and maximum of three retrieval calls. Compare fixed-hop, confidence-only, and novelty-aware stopping. Pre-register a two-percentage-point supporting-fact recall margin and report paired cost and recall estimates.",
+      "ablations": [
+        {
+          "variant_name": "Confidence only",
+          "component_modified": "Document novelty signal",
+          "expected_effect": "Repeated search is less likely to stop."
+        },
+        {
+          "variant_name": "Exact IDs only",
+          "component_modified": "Near-duplicate document matching",
+          "expected_effect": "The rule misses some redundant evidence."
+        }
+      ],
+      "smoke_test": {
+        "objective": "Verify the data split, paired comparison, and evidence logs before a full run.",
+        "minimal_dataset_slice": "50 development queries with an annotated supporting fact for each required hop.",
+        "estimated_runtime": "20–45 minutes with a prebuilt Wikipedia index",
+        "steps": [
+          "Record document IDs and each stopping decision.",
+          "Compare cost and support recall for all variants.",
+          "Inspect examples where the novelty rule stops before a supporting fact arrives."
+        ],
+        "success_signal": "Every variant emits complete hop logs and the novelty rule reduces redundant retrieval in the audit slice.",
+        "failure_signal": "Hop logs are incomplete or a decrease in support recall exceeds the predeclared margin."
+      },
+      "failure_signals": [
+        "Fewer calls coincide with missing second-hop evidence or a loss of answer F1.",
+        "Hop logs are incomplete or a decrease in support recall exceeds the predeclared margin."
+      ],
+      "estimated_difficulty": "medium",
+      "difficulty_rationale": "Most components can stay frozen, but the evidence and cost bookkeeping must match across variants.",
+      "code_availability": {
+        "status": "not_found",
+        "display_message": "No verified repository found",
+        "verified_repos": []
+      },
+      "supporting_evidence": [
+        {
+          "paper_id": "arxiv:2305.06983",
+          "paper_title": "Active Retrieval Augmented Generation",
+          "evidence_level": "full_text",
+          "section": "Confidence-based Active Retrieval",
+          "page_numbers": [
+            4
+          ],
+          "quote_or_claim": "Direct FLARE can accept a confident draft without another retrieval call."
+        },
+        {
+          "paper_id": "arxiv:2305.06983",
+          "paper_title": "Active Retrieval Augmented Generation",
+          "evidence_level": "full_text",
+          "section": "Limitations",
+          "page_numbers": [
+            9
+          ],
+          "quote_or_claim": "The authors did not observe significant gains in their Wizard of Wikipedia and ELI5 experiments."
+        },
+        {
+          "paper_id": "arxiv:2212.10509",
+          "paper_title": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions",
+          "evidence_level": "abstract_only",
+          "section": null,
+          "page_numbers": [],
+          "quote_or_claim": "The abstract describes alternating intermediate reasoning steps with retrieval for multi-step questions."
+        }
+      ],
+      "warnings": [
+        "This is a proposed experiment. Confirm reproduction settings against the linked papers before running it."
+      ]
+    },
+    "idea_4": {
+      "idea_id": "idea_4",
+      "idea_title": "Transfer question routing to biomedical literature QA",
+      "research_question": "Does a small target-domain calibration set recover route quality when the corpus changes to biomedical abstracts?",
+      "hypothesis": "Target-only calibration improves answer accuracy and citation coverage over a frozen source router at comparable search cost.",
+      "recommended_baselines": [
+        {
+          "name": "Frozen Adaptive-RAG router",
+          "paper_id": "arxiv:2403.14403",
+          "rationale": "Measures transfer from the source corpus without target-domain updating."
+        },
+        {
+          "name": "Fixed retrieval budget",
+          "paper_id": null,
+          "rationale": "Controls total search effort with the same retriever and generator."
+        }
+      ],
+      "datasets": [
+        {
+          "name": "PubMedQA",
+          "task_or_domain": "Question answering over biomedical abstracts",
+          "reason": "Provides a target-domain shift with labeled answers and evidence contexts."
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Answer accuracy",
+          "target_property": "Correctness of the labeled answer",
+          "higher_is_better": true
+        },
+        {
+          "name": "Retrieval calls per query",
+          "target_property": "Search effort",
+          "higher_is_better": false
+        }
+      ],
+      "comparison_experiment": "Keep the target index, retriever, and generator fixed across no routing, source-only routing, and target-calibrated routing. Choose thresholds using labeled target development items. Report target answer accuracy and retrieval cost on an untouched test split.",
+      "ablations": [
+        {
+          "variant_name": "Source-only calibration",
+          "component_modified": "Target-domain labels",
+          "expected_effect": "Performance drops if the domain-specific thresholds matter."
+        },
+        {
+          "variant_name": "Confidence-only features",
+          "component_modified": "Corpus-similarity features",
+          "expected_effect": "Citation coverage may fall for questions with domain-specific vocabulary."
+        }
+      ],
+      "smoke_test": {
+        "objective": "Verify the data split, paired comparison, and evidence logs before a full run.",
+        "minimal_dataset_slice": "30 labeled PubMedQA development items for calibration and 30 disjoint items for a dry run.",
+        "estimated_runtime": "30–60 minutes once the target index is available",
+        "steps": [
+          "Record source, calibration, and dry-run splits.",
+          "Build and freeze the target index for all three variants.",
+          "Compare answer accuracy, calls, and inclusion of the known evidence context."
+        ],
+        "success_signal": "All three variants emit 30 comparable predictions with route logs and auditable split separation.",
+        "failure_signal": "Target test labels affect thresholds or index coverage differs across variants."
+      },
+      "failure_signals": [
+        "Target calibration gains vanish with the same target index and matched average retrieval cost.",
+        "Target test labels affect thresholds or index coverage differs across variants."
+      ],
+      "estimated_difficulty": "high",
+      "difficulty_rationale": "Domain-specific corpus construction, split control, and careful transfer comparisons add setup time.",
+      "code_availability": {
+        "status": "not_found",
+        "display_message": "No verified repository found",
+        "verified_repos": []
+      },
+      "supporting_evidence": [
+        {
+          "paper_id": "arxiv:2403.14403",
+          "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+          "evidence_level": "full_text",
+          "section": "Adaptive-RAG: Adaptive Retrieval-Augmented Generation",
+          "page_numbers": [
+            4
+          ],
+          "quote_or_claim": "Adaptive-RAG chooses between retrieval strategies using an estimate of question complexity."
+        },
+        {
+          "paper_id": "arxiv:2403.14403",
+          "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+          "evidence_level": "full_text",
+          "section": "Limitations",
+          "page_numbers": [
+            9
+          ],
+          "quote_or_claim": "The authors identify training labels and classifier architecture as areas for improvement."
+        },
+        {
+          "paper_id": "arxiv:2305.06983",
+          "paper_title": "Active Retrieval Augmented Generation",
+          "evidence_level": "full_text",
+          "section": "Limitations",
+          "page_numbers": [
+            9
+          ],
+          "quote_or_claim": "The authors did not observe significant gains in their Wizard of Wikipedia and ELI5 experiments."
+        }
+      ],
+      "warnings": [
+        "This is a proposed experiment. Confirm reproduction settings against the linked papers before running it."
+      ]
+    }
+  }
+}

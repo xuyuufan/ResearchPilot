@@ -1,0 +1,7 @@
+Normalize the supplied topic into an English CS, AI, or ML literature search. Keep the scope and intent. Return one json object with one to three concise, distinct search queries and one to eight domain keywords.
+
+Topic
+{raw_topic}
+
+Example json output
+{"canonical_topic":"Retrieval-Augmented Generation","search_queries":["adaptive retrieval augmented generation","retrieval augmented generation evaluation"],"domain_keywords":["information retrieval","language models","grounded generation"]}

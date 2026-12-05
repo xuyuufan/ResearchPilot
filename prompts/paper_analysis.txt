@@ -1,0 +1,16 @@
+Analyze this one paper. Return one json object. Use only the supplied content and distinguish measured results from proposed questions. Paraphrase evidence. Use the actual section headings and page markers for full-text citations. For abstract or metadata evidence, leave section null and page_numbers empty. Metadata alone may support bibliographic context with unknown methods, experiments, and findings.
+
+Paper ID
+{paper_id}
+
+Title
+{paper_title}
+
+Evidence level
+{evidence_level}
+
+Paper content
+{paper_content}
+
+Example json output
+{"core_problem":"Retrieval frequency may be mismatched to question difficulty.","method_summary":"Use a classifier to choose a retrieval strategy.","experiments_and_datasets":["Compare routes on multi-hop question answering."],"key_findings":["The paper evaluates accuracy together with retrieval effort."],"limitations":["The supplied evidence does not establish robustness to shifts in query difficulty."],"open_questions":["Can calibration transfer to a different question distribution?"],"evidence_refs":[{"paper_id":"arxiv:2403.14403","section":null,"page_numbers":[],"quote_or_claim":"The approach selects a retrieval strategy according to question complexity."}]}
