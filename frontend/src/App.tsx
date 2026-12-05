@@ -64,6 +64,11 @@ export default function App() {
   const [retrievalKeysOpen, setRetrievalKeysOpen] = useState(false);
   const [liveProgress, setLiveProgress] = useState<LiveProgressState | null>(null);
 
+  // Start each stage at the top of the page instead of keeping the previous scroll position.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [viewStage]);
+
   const toggleTheme = () => {
     setTheme((prev) => {
       const next = prev === "paper" ? "midnight" : "paper";
