@@ -162,3 +162,27 @@ npm run build   # 先做 tsc --noEmit 类型检查，再生成 frontend/dist/
 - **当前 MVP 刻意边界**（交接后按需再扩展）：
   - 会话池 `SessionStore` 为单进程内存模型（上限 64 会话、1 小时 TTL、无用户账号体系与数据库持久化），若需多 Worker 部署或长期保存项目需后续引入数据库（如 SQLite / Postgres）。
   - 目前仅对 DeepSeek provider 注入 `thinking` 与 `reasoning_effort="max"` 参数。
+
+---
+
+## 7. Update Log
+
+Please add a short entry here every time you merge a change, and keep it in the same PR as the code. Add new entries at the bottom and do not edit other people's entries.
+
+### 2026-12-05 · DY · Demo polish (branch `fix/demo-polish`)
+
+While walking through the Cached Demo flow at projector resolutions (1280×720 and 1366×768), I found and fixed four issues that could affect the Wednesday demo:
+
+| Problem | Fix | Files |
+| :--- | :--- | :--- |
+| Every paper showed "0 citations", because the demo fixture has no citation data | Only show the citation count when it is greater than 0 | `components/EvidenceStage.tsx`, `components/AllPapersModal.tsx` |
+| Long branch names in the research tree were cut off (e.g. "Retrieval and Generato…") with no way to see the full name | Added an SVG `<title>` so the full name appears on hover | `components/tree/RealisticLivingTree.tsx` |
+| After moving to the next stage, the page kept the old scroll position, so the new page opened in the middle | Scroll to the top whenever `viewStage` changes | `App.tsx` |
+| Clicking "Live Mode" / "Cached Demo" or the reset button cleared all progress immediately, without asking | Show a confirmation dialog before switching mode or resetting, but only after Stage 1 | `App.tsx` |
+
+**Note for the UI redesign:** if you rewrite `App.tsx` or `HeaderBar.tsx`, please keep the last two behaviours (scroll to top on stage change, and confirm before clearing progress).
+
+**Known issues not fixed yet:**
+- On the plan page the header wraps into two rows at 1280 and 1366 px wide.
+- In Cached Demo mode without an LLM key, an uploaded PDF cannot be analysed; the only option is "Restore Cached Evidence & Continue Offline".
+- Live Mode has not been tested end-to-end with real API keys yet.

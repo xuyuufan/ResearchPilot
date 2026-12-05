@@ -338,6 +338,8 @@ export function RealisticLivingTree({
 
                   {/* Branch Crown Nameplate (outer SVG position isolated from inner CSS animation) */}
                   <g transform={`translate(${branch.badgeX}, ${branch.badgeY})`}>
+                    {/* Show the full direction name on hover, since long names are truncated below */}
+                    <title>{branch.direction.name}</title>
                     <g
                       className="anim-badge-appear"
                       style={{ "--bloom-delay": `${branch.bloomDelaySec + 0.15}s` } as React.CSSProperties}
