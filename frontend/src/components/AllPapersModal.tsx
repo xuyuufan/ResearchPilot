@@ -71,7 +71,7 @@ export function AllPapersModal({ papers, onClose }: Props) {
               <div className="text-xs text-[var(--rp-muted)]">
                 {paper.authors.slice(0, 5).join(", ")}
                 {paper.authors.length > 5 ? ", et al." : ""} · {paper.year ?? "n.d."} ·{" "}
-                {paper.citation_count} citations ·{" "}
+                {paper.citation_count > 0 && <>{paper.citation_count} citations · </>}
                 <span className="font-mono-code">{paper.paper_id}</span>
               </div>
 
