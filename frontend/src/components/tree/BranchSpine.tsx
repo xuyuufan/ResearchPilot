@@ -30,7 +30,7 @@ export function BranchSpine({
 
   return (
     <aside
-      className="w-full lg:w-[290px] lg:shrink-0 border-b lg:border-b-0 lg:border-r p-4 sm:p-5 space-y-4 backdrop-blur-md"
+      className="rp-branch-spine w-full md:w-[250px] md:shrink-0 border-b md:border-b-0 md:border-r p-4 sm:p-5 space-y-4 backdrop-blur-md"
       style={{
         backgroundColor: "var(--rp-spine-bg)",
         borderColor: "var(--rp-border)",
@@ -46,7 +46,7 @@ export function BranchSpine({
           color: "var(--rp-ink)",
         }}
       >
-        ← Back to Full Canopy
+        ← All directions
       </button>
 
       {/* Miniature Realistic Living Branch Card */}
@@ -59,18 +59,10 @@ export function BranchSpine({
       >
         <div className="flex items-start justify-between gap-2">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-widest text-[var(--rp-accent)]">
-              Active Branch
-            </div>
             <div className="font-serif-editorial text-base font-bold mt-0.5">
               {direction?.name ?? "Selected Direction"}
             </div>
           </div>
-          <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
-            <path d="M 8 32 Q 16 20 26 10" fill="none" stroke="var(--rp-accent)" strokeWidth="2.8" strokeLinecap="round" />
-            <path d="M 26 10 C 28 3 34 3 34 9 C 31 12 28 12 26 10 Z" fill="var(--rp-green-fg)" />
-            <path d="M 18 18 C 12 13 13 8 19 9 C 21 12 20 15 18 18 Z" fill="var(--rp-accent)" />
-          </svg>
         </div>
 
         {/* Living Vertical Stem Navigation */}
@@ -85,7 +77,7 @@ export function BranchSpine({
             }}
           >
             <div>
-              1. Key Papers ({fullCount}/{snapshot.key_paper_ids.length} Full)
+              Papers ({fullCount}/{snapshot.key_paper_ids.length} full text)
             </div>
             <div className="flex flex-wrap gap-1.5 mt-1.5">
               {snapshot.key_paper_ids.map((pid) => {
@@ -115,7 +107,7 @@ export function BranchSpine({
                 color: viewStage === 4 ? "var(--rp-accent)" : "var(--rp-ink)",
               }}
             >
-              2. Diverse Idea Shoots ({snapshot.ideas.length})
+                Ideas ({snapshot.ideas.length})
             </button>
 
             {snapshot.ideas.length > 0 && (
@@ -152,7 +144,7 @@ export function BranchSpine({
               color: viewStage === 5 ? "var(--rp-accent)" : "var(--rp-ink)",
             }}
           >
-            3. Research Plan & Smoke Test
+            Research plan
           </button>
         </div>
       </div>
@@ -167,7 +159,7 @@ export function BranchSpine({
           color: "var(--rp-muted)",
         }}
       >
-        Browse All {snapshot.paper_order.length} Retrieved Papers
+        All {snapshot.paper_order.length} papers
       </button>
     </aside>
   );

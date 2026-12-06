@@ -63,7 +63,7 @@ export function IdeationStage({ snapshot, busy, onSelectIdea }: Props) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="text-[11px] font-bold uppercase tracking-widest text-[var(--rp-accent)]">
-            Stage 4 · Evidence Synthesis, Diverse Ideas & Prior-Art Check
+            Evidence summary
           </div>
           <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold mt-0.5">
             {synthesis.direction_name}
@@ -97,7 +97,7 @@ export function IdeationStage({ snapshot, busy, onSelectIdea }: Props) {
       </div>
 
       {/* 3-Column Synthesis Summary */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+      <div className="rp-synthesis-grid grid grid-cols-1 md:grid-cols-3 gap-3.5">
         {[
           { title: "Existing Methods", items: synthesis.cross_paper_methods, empty: "No cross-paper methods (metadata-only)." },
           { title: "Known Limitations", items: synthesis.known_limitations, empty: "No limitations extracted." },
@@ -168,12 +168,8 @@ export function IdeationStage({ snapshot, busy, onSelectIdea }: Props) {
       {/* Idea Portfolio Header & Sort */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--rp-border)]">
         <div>
-          <h2 className="font-serif-editorial text-xl font-bold">
-            Diverse Idea Portfolio & Prior-Art Collision Check (Decision 2)
-          </h2>
-          <p className="text-xs text-[var(--rp-muted)]">
-            4 orthogonal dimensions grounded in your selected evidence. Pick one to cultivate an actionable research plan.
-          </p>
+          <h2 className="font-serif-editorial text-xl font-bold">Research directions to consider</h2>
+          <p className="text-xs text-[var(--rp-muted)]">Four approaches grounded in the selected papers.</p>
         </div>
 
         <select
@@ -223,7 +219,7 @@ export function IdeationStage({ snapshot, busy, onSelectIdea }: Props) {
       )}
 
       {/* 2x2 Idea Cards */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <div className="rp-ideas-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
         {sortedIdeas.map((idea) => {
           const hasPlan = Boolean(snapshot.research_plans_by_idea_id[idea.idea_id]);
           const pa = idea.prior_art;
@@ -243,27 +239,29 @@ export function IdeationStage({ snapshot, busy, onSelectIdea }: Props) {
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--rp-accent-soft)] text-[var(--rp-accent)] border border-[var(--rp-border-strong)]">
                   {idea.dimension_label}
                 </span>
-                <div className="flex flex-wrap gap-1.5">
-                  <RatingBadge label="Novelty" value={idea.scores.novelty} />
-                  <RatingBadge label="Feasibility" value={idea.scores.feasibility} />
-                  <RatingBadge label="Evidence" value={idea.scores.evidence_strength} />
-                  <RatingBadge label="Risk" value={idea.scores.risk} invertGood />
-                </div>
               </div>
 
               <h3 className="font-serif-editorial text-lg font-bold leading-snug">{idea.title}</h3>
 
               <div className="space-y-2 text-xs leading-relaxed">
                 <p><strong>Research Question:</strong> {idea.research_question}</p>
-                <p className="text-[var(--rp-muted)]">
-                  <strong className="text-[var(--rp-ink)]">Research Gap:</strong> {idea.research_gap}
-                </p>
-                <p><strong>Hypothesis:</strong> {idea.hypothesis}</p>
                 <p><strong>Proposed Approach:</strong> {idea.proposed_approach}</p>
-                <p className="text-[var(--rp-muted)]">
-                  <strong className="text-[var(--rp-ink)]">Why It Might Work:</strong> {idea.why_it_might_work}
-                </p>
               </div>
+
+              <details className="rp-idea-details text-xs">
+                <summary>Assessment and reasoning</summary>
+                <div className="flex flex-wrap gap-1.5 mt-3">
+                  <RatingBadge label="Novelty" value={idea.scores.novelty} />
+                  <RatingBadge label="Feasibility" value={idea.scores.feasibility} />
+                  <RatingBadge label="Evidence" value={idea.scores.evidence_strength} />
+                  <RatingBadge label="Risk" value={idea.scores.risk} invertGood />
+                </div>
+                <div className="space-y-2 mt-3 text-[var(--rp-muted)] leading-relaxed">
+                  <p><strong className="text-[var(--rp-ink)]">Research Gap:</strong> {idea.research_gap}</p>
+                  <p><strong className="text-[var(--rp-ink)]">Hypothesis:</strong> {idea.hypothesis}</p>
+                  <p><strong className="text-[var(--rp-ink)]">Why It Might Work:</strong> {idea.why_it_might_work}</p>
+                </div>
+              </details>
 
               <details className="text-xs">
                 <summary className="cursor-pointer font-semibold text-[var(--rp-accent)]">
@@ -275,19 +273,17 @@ export function IdeationStage({ snapshot, busy, onSelectIdea }: Props) {
               </details>
 
               {/* Prior-Art Collision Box */}
-              <div
-                className="p-3.5 rounded-xl border space-y-2 text-xs mt-auto"
+              <details
+                className="rp-idea-details p-3.5 rounded-xl border space-y-2 text-xs mt-auto"
                 style={{
                   backgroundColor: "var(--rp-surface-muted)",
                   borderColor: "var(--rp-border)",
                 }}
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--rp-muted)]">
-                    Prior-Art Collision Check
-                  </span>
+                <summary className="flex flex-wrap items-center justify-between gap-2 cursor-pointer">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--rp-muted)]">Prior-art check</span>
                   <OverlapBadge level={pa?.overlap_level ?? "unknown"} />
-                </div>
+                </summary>
 
                 {pa ? (
                   <>
@@ -354,7 +350,7 @@ export function IdeationStage({ snapshot, busy, onSelectIdea }: Props) {
                 ) : (
                   <p className="text-[var(--rp-amber-fg)]">Preliminary — further literature checking required.</p>
                 )}
-              </div>
+              </details>
 
               <button
                 type="button"

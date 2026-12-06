@@ -60,11 +60,11 @@ export function EvidenceStage({
   };
 
   return (
-    <div className="space-y-5 anim-slide-right">
+    <div className="rp-evidence-page space-y-5 anim-slide-right">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="text-[11px] font-bold uppercase tracking-widest text-[var(--rp-accent)]">
-            Stage 3 · Key Papers & Evidence Acquisition
+            Reading list
           </div>
           <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold mt-0.5">
             {direction?.name ?? "Selected Direction"} — Key Evidence
@@ -185,7 +185,7 @@ export function EvidenceStage({
           return (
             <div
               key={pid}
-              className="rounded-2xl p-4 sm:p-5 border space-y-3"
+              className="rp-paper-entry rounded-2xl p-4 sm:p-5 border space-y-3"
               style={{
                 backgroundColor: "var(--rp-surface)",
                 borderColor: isAcquired ? "var(--rp-border)" : "var(--rp-amber-bd)",
@@ -204,10 +204,8 @@ export function EvidenceStage({
                     )}
                   </h2>
                   <div className="text-xs text-[var(--rp-muted)]">
-                    {paper.authors.slice(0, 5).join(", ")}
-                    {paper.authors.length > 5 ? ", et al." : ""} · {paper.year ?? "n.d."} ·{" "}
-                    {paper.citation_count} citations ·{" "}
-                    <span className="font-mono-code">{paper.paper_id}</span>
+                    {paper.authors.slice(0, 3).join(", ")}
+                    {paper.authors.length > 3 ? ", et al." : ""} · {paper.year ?? "n.d."}
                   </div>
                 </div>
                 <EvidenceBadge level={paper.evidence_level} />
@@ -217,10 +215,7 @@ export function EvidenceStage({
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--rp-muted)]">
                     <span>
-                      Acquired via <strong className="text-[var(--rp-ink)]">{result.origin}</strong> ·{" "}
-                      {result.parsed_full_text.page_count} pages ·{" "}
-                      {result.parsed_full_text.total_chars.toLocaleString()} chars ·{" "}
-                      {result.parsed_full_text.sections.length} sections
+                      Full text available · {result.parsed_full_text.page_count} pages
                     </span>
                     {result.origin === "user_upload" && (
                       <button
@@ -238,7 +233,7 @@ export function EvidenceStage({
                   {paper.abstract && (
                     <details className="text-xs rounded-xl p-3 bg-[var(--rp-surface-muted)] border border-[var(--rp-border)]">
                       <summary className="cursor-pointer font-semibold text-[var(--rp-ink)]">
-                        Abstract & Parsed Sections ({result.parsed_full_text.sections.length})
+                        Read abstract and sections
                       </summary>
                       <p className="mt-2 leading-relaxed text-[var(--rp-muted)]">{paper.abstract}</p>
                       <ul className="mt-2 space-y-1 text-[var(--rp-ink)]">

@@ -35,7 +35,7 @@ export function PlanStage({
   };
 
   return (
-    <div className="space-y-5 anim-slide-right">
+    <div className="rp-plan-report space-y-5 anim-slide-right">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
@@ -69,7 +69,7 @@ export function PlanStage({
 
       {/* Title & Difficulty */}
       <div
-        className="rounded-2xl p-5 border space-y-3"
+        className="rp-plan-cover rounded-2xl p-5 border space-y-3"
         style={{
           backgroundColor: "var(--rp-surface)",
           borderColor: "var(--rp-border)",
@@ -79,7 +79,7 @@ export function PlanStage({
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-widest text-[var(--rp-accent)]">
-              Stage 5 · Actionable Research Plan
+              Research plan
             </div>
             <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold mt-0.5">
               {plan.idea_title}
@@ -103,7 +103,7 @@ export function PlanStage({
 
       {/* Highlighted Smoke Test Box */}
       <div
-        className="rounded-2xl p-5 border space-y-3"
+        className="rp-smoke-test rounded-2xl p-5 border space-y-3"
         style={{
           backgroundColor: "var(--rp-green-bg)",
           borderColor: "var(--rp-green-bd)",
@@ -114,7 +114,7 @@ export function PlanStage({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex items-center gap-2 font-bold text-base" style={{ color: "var(--rp-green-fg)" }}>
             <FlaskConical className="w-4 h-4" />
-            Smoke Test · Fast First-Validation Protocol
+            First test
           </div>
           <span
             className="px-3 py-1 rounded-full text-xs font-semibold border"
@@ -176,7 +176,7 @@ export function PlanStage({
       </div>
 
       {/* Baselines, Datasets, Metrics, Ablations */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+      <div className="rp-plan-sections grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
         <div
           className="rounded-2xl p-4 border space-y-2.5"
           style={{ backgroundColor: "var(--rp-surface)", borderColor: "var(--rp-border)" }}
