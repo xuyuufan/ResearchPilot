@@ -462,7 +462,7 @@ export default function App() {
       />
 
       {/* Global Error & Warning Strip */}
-      {(activeError || (snapshot && snapshot.warnings.length > 0)) && (
+      {(activeError || (snapshot && viewStage !== 1 && snapshot.warnings.length > 0)) && (
         <div className="max-w-[1380px] w-full mx-auto px-4 sm:px-6 pt-3 space-y-2">
           {activeError && (
             <div
@@ -493,19 +493,12 @@ export default function App() {
             </div>
           )}
 
-          {snapshot?.warnings.map((warn, idx) => (
-            <div
-              key={idx}
-              className="px-3.5 py-2 rounded-xl border text-xs"
-              style={{
-                backgroundColor: "var(--rp-amber-bg)",
-                borderColor: "var(--rp-amber-bd)",
-                color: "var(--rp-amber-fg)",
-              }}
-            >
-              {warn}
-            </div>
-          ))}
+          {viewStage !== 1 && snapshot && snapshot.warnings.length > 0 && (
+            <details className="rp-data-notes text-xs">
+              <summary>Data notes ({snapshot.warnings.length})</summary>
+              <ul>{snapshot.warnings.map((warn, idx) => <li key={idx}>{warn}</li>)}</ul>
+            </details>
+          )}
         </div>
       )}
 
@@ -533,7 +526,7 @@ export default function App() {
             llmConfigured={snapshot.api_health.llm_configured}
           />
         ) : (
-          <div className="max-w-[1400px] mx-auto flex flex-col lg:flex-row min-h-[calc(100vh-58px)]">
+          <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row min-h-[calc(100vh-70px)]">
             <BranchSpine
               snapshot={snapshot}
               viewStage={viewStage}

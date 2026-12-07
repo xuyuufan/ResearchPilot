@@ -17,8 +17,8 @@ interface Props {
   llmConfigured: boolean;
 }
 
-const LEAF_SHAPE = "M 0 0 C 5 -6.5 14 -7 20 0 C 14 7 5 6.5 0 0 Z";
-const LEAF_VEIN = "M 1.5 0 Q 10 -0.7 18.2 0";
+const LEAF_SHAPE = "M 0 0 L 4 -2 L 6 -5 L 9 -3.5 L 13 -7 L 16 -4 L 23 0 L 16 4 L 13 7 L 9 3.5 L 6 5 L 4 2 Z";
+const LEAF_VEIN = "M 1 0 Q 12 -0.8 22 0 M 8 -1 L 12 -4 M 12 1 L 16 4";
 
 export function RealisticLivingTree({
   landscape,
@@ -53,40 +53,40 @@ export function RealisticLivingTree({
   const isMidnight = theme === "midnight";
   const palette = isMidnight
     ? {
-        woodDark: "#24322B",
-        woodMid: "#3B5246",
-        woodLight: "#5D7A6B",
-        barkLine: "rgba(18, 28, 24, 0.65)",
-        barkHighlight: "rgba(167, 243, 208, 0.22)",
-        leafBack: "#0F4C3A",
-        leafMid: "#1B7A58",
-        leafFront: "#34D399",
-        leafVein: "rgba(6, 40, 30, 0.55)",
-        amberLeaf: "#FBBF24",
+        woodDark: "#7294c5",
+        woodMid: "#a8c1e4",
+        woodLight: "#d8e6f8",
+        barkLine: "rgba(7, 25, 55, 0.86)",
+        barkHighlight: "rgba(245, 250, 255, 0.82)",
+        leafBack: "#203e69",
+        leafMid: "#365b8c",
+        leafFront: "#7294c5",
+        leafVein: "rgba(232, 242, 255, 0.85)",
+        amberLeaf: "#dfad69",
         shadow: "rgba(0, 0, 0, 0.65)",
-        pillBg: "rgba(16, 29, 25, 0.90)",
-        pillActiveBg: "#34D399",
-        pillActiveText: "#052017",
-        pillText: "#ECFDF5",
-        pillBorder: "rgba(167, 243, 208, 0.28)",
+        pillBg: "rgba(20, 33, 56, 0.93)",
+        pillActiveBg: "#8BADFF",
+        pillActiveText: "#102147",
+        pillText: "#F4F7FF",
+        pillBorder: "rgba(181, 202, 242, 0.28)",
       }
     : {
-        woodDark: "#3F3024",
-        woodMid: "#624C39",
-        woodLight: "#876B52",
-        barkLine: "rgba(42, 30, 20, 0.52)",
-        barkHighlight: "rgba(235, 220, 198, 0.34)",
-        leafBack: "#184E37",
-        leafMid: "#2A7250",
-        leafFront: "#4C9A6D",
-        leafVein: "rgba(235, 250, 240, 0.42)",
-        amberLeaf: "#D97706",
-        shadow: "rgba(56, 44, 28, 0.18)",
-        pillBg: "rgba(255, 253, 248, 0.92)",
-        pillActiveBg: "#1B5E46",
+        woodDark: "#263b5a",
+        woodMid: "#466287",
+        woodLight: "#728faf",
+        barkLine: "rgba(10, 28, 52, 0.82)",
+        barkHighlight: "rgba(255, 255, 255, 0.7)",
+        leafBack: "#839fbe",
+        leafMid: "#a5bad2",
+        leafFront: "#c2d0df",
+        leafVein: "rgba(25, 50, 82, 0.78)",
+        amberLeaf: "#dfad69",
+        shadow: "rgba(35, 57, 91, 0.14)",
+        pillBg: "rgba(255, 255, 255, 0.94)",
+        pillActiveBg: "#214FBD",
         pillActiveText: "#FFFFFF",
-        pillText: "#1E1C18",
-        pillBorder: "rgba(120, 104, 82, 0.35)",
+        pillText: "#152034",
+        pillBorder: "rgba(28, 48, 78, 0.25)",
       };
 
   const activeDir = activeBranch?.direction;
@@ -95,28 +95,19 @@ export function RealisticLivingTree({
     .filter((p): p is Paper => Boolean(p));
 
   return (
-    <div className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-10 pt-3 anim-fade-up">
-      {/* Top Landscape Title Strip */}
+    <div className="rp-tree-stage max-w-[1380px] mx-auto px-4 sm:px-6 pb-10 pt-8 anim-fade-up">
+      {/* Editorial title and compact result count */}
       <div className="flex flex-wrap items-end justify-between gap-3 mb-3">
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-widest text-[var(--rp-accent)]">
-            Stage 2 · Living Literature Canopy
-          </div>
-          <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold mt-0.5">
+          <div className="text-[11px] font-bold uppercase tracking-widest text-[var(--rp-accent)]">Research directions</div>
+          <h1 className="font-serif-editorial text-3xl sm:text-5xl font-medium mt-2 tracking-tight">
             {landscape.normalized_query.canonical_topic}
           </h1>
           <p className="text-xs sm:text-sm text-[var(--rp-muted)] mt-1 max-w-3xl">
             {landscape.overview}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2 text-xs">
-          <span className="px-3 py-1 rounded-full bg-[var(--rp-surface)] border border-[var(--rp-border)]">
-            {Object.keys(papersById).length} Retrieved Papers
-          </span>
-          <span className="px-3 py-1 rounded-full bg-[var(--rp-surface)] border border-[var(--rp-border)]">
-            {landscape.directions.length} Sub-Directions
-          </span>
-        </div>
+        <p className="text-xs text-[var(--rp-muted)]">{Object.keys(papersById).length} papers / {landscape.directions.length} directions</p>
       </div>
 
       {/* Main Grid: Realistic Tree SVG (Left 8) + Hover Inspection Card (Right 4) */}
@@ -147,7 +138,7 @@ export function RealisticLivingTree({
                   dx="0"
                   dy="0"
                   stdDeviation="5"
-                  floodColor={isMidnight ? "#34D399" : "#D99B43"}
+                  floodColor={isMidnight ? "#8BADFF" : "#6B9DE5"}
                   floodOpacity={isMidnight ? "0.42" : "0.35"}
                 />
               </filter>
@@ -234,15 +225,15 @@ export function RealisticLivingTree({
               ))}
             </defs>
 
-            {/* Atmospheric Ground Shadow */}
-            <ellipse cx="490" cy="496" rx="235" ry="30" fill={`url(#groundShadow-${growthKey})`} />
+            {/* A faint botanical plate baseline anchors the specimen. */}
+            <path d="M 382 510 Q 490 516 598 510" fill="none" stroke={palette.woodLight} strokeWidth="0.8" opacity="0.55" />
 
             {/* Volumetric Trunk + Spreading Roots */}
             <g mask={`url(#trunkMask-${growthKey})`} filter={`url(#barkFilter-${growthKey})`}>
               {layout.roots.map((root, rIdx) => (
-                <path key={`root-${rIdx}`} d={root.woodPath} fill={`url(#woodGrad-${growthKey})`} />
+                <path key={`root-${rIdx}`} d={root.woodPath} fill={`url(#woodGrad-${growthKey})`} stroke={palette.barkLine} strokeWidth="0.65" />
               ))}
-              <path d={layout.trunkWoodPath} fill={`url(#woodGrad-${growthKey})`} />
+              <path d={layout.trunkWoodPath} fill={`url(#woodGrad-${growthKey})`} stroke={palette.barkLine} strokeWidth="1.3" />
               {layout.trunkBarkLines.map((line, bIdx) => (
                 <path
                   key={`tbark-${bIdx}`}
@@ -270,7 +261,7 @@ export function RealisticLivingTree({
                   onClick={() => onSelectDirection(branch.direction)}
                   className="cursor-pointer transition-opacity duration-300"
                   style={{
-                    opacity: dimOthers ? 0.32 : 1,
+                    opacity: dimOthers ? 0.56 : 1,
                     filter: isHovered ? `url(#sunlitGlow-${growthKey})` : "none",
                   }}
                 >
@@ -285,9 +276,9 @@ export function RealisticLivingTree({
 
                   {/* Volumetric Bough & Secondary Woody Twigs */}
                   <g mask={`url(#bmask-${growthKey}-${dirId})`}>
-                    <path d={branch.boughWoodPath} fill={`url(#woodGrad-${growthKey})`} />
+                    <path d={branch.boughWoodPath} fill={`url(#woodGrad-${growthKey})`} stroke={palette.barkLine} strokeWidth="1.2" />
                     {branch.twigs.map((twig, tIdx) => (
-                      <path key={`twig-${tIdx}`} d={twig.woodPath} fill={`url(#woodGrad-${growthKey})`} />
+                      <path key={`twig-${tIdx}`} d={twig.woodPath} fill={`url(#woodGrad-${growthKey})`} stroke={palette.barkLine} strokeWidth="0.8" />
                     ))}
                     {branch.barkLines.map((line, bIdx) => (
                       <path
@@ -328,7 +319,7 @@ export function RealisticLivingTree({
                               } as React.CSSProperties
                             }
                           >
-                            <path d={LEAF_SHAPE} fill={fill} opacity={leaf.layer === 0 ? 0.88 : 0.96} />
+                            <path d={LEAF_SHAPE} fill={fill} stroke={palette.barkLine} strokeWidth="0.8" opacity={leaf.layer === 0 ? 0.88 : 0.96} />
                             <path d={LEAF_VEIN} fill="none" stroke={palette.leafVein} strokeWidth="0.7" />
                           </g>
                         </g>
@@ -336,51 +327,38 @@ export function RealisticLivingTree({
                     })}
                   </g>
 
-                  {/* Branch Crown Nameplate (outer SVG position isolated from inner CSS animation) */}
-                  <g transform={`translate(${branch.badgeX}, ${branch.badgeY})`}>
-                    {/* Show the full direction name on hover, since long names are truncated below */}
-                    <title>{branch.direction.name}</title>
+                  {/* Botanical atlas callout: joint, leader line, number and direction. */}
+                  <g>
                     <g
                       className="anim-badge-appear"
                       style={{ "--bloom-delay": `${branch.bloomDelaySec + 0.15}s` } as React.CSSProperties}
                     >
-                      <rect
-                        x="-96"
-                        y="-20"
-                        width="192"
-                        height="38"
-                        rx="19"
-                        fill={isHovered ? palette.pillActiveBg : palette.pillBg}
-                        stroke={isHovered ? palette.pillActiveBg : palette.pillBorder}
-                        strokeWidth="1.4"
-                      />
+                      <circle cx={branch.tipX} cy={branch.tipY} r="4.5" fill={isHovered ? palette.pillActiveBg : palette.pillBg} stroke={palette.woodLight} strokeWidth="1.2" />
+                      <path d={`M ${branch.tipX} ${branch.tipY} L ${branch.badgeX} ${branch.badgeY + 9} L ${branch.badgeX + (branch.badgeAnchor === "right" ? -14 : 14)} ${branch.badgeY + 9}`} fill="none" stroke={palette.woodLight} strokeWidth="0.9" opacity="0.85" />
                       <text
-                        x="0"
-                        y="-3"
-                        textAnchor="middle"
-                        dominantBaseline="central"
-                        fontFamily="Inter, sans-serif"
-                        fontSize="12"
-                        fontWeight="700"
-                        fill={isHovered ? palette.pillActiveText : palette.pillText}
+                        x={branch.badgeX}
+                        y={branch.badgeY}
+                        textAnchor={branch.badgeAnchor === "right" ? "end" : "start"}
+                        fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                        fontSize="11"
+                        letterSpacing="0.5"
+                        fontWeight={isHovered ? "700" : "500"}
+                        fill={palette.pillText}
                       >
-                        {branch.direction.name.length > 24
-                          ? `${branch.direction.name.slice(0, 22)}…`
-                          : branch.direction.name}
+                        {`${String(branch.index + 1).padStart(2, "0")} / ${branch.direction.name.length > 20
+                          ? `${branch.direction.name.slice(0, 19)}…`
+                          : branch.direction.name}`}
                       </text>
                       <text
-                        x="0"
-                        y="11"
-                        textAnchor="middle"
-                        dominantBaseline="central"
-                        fontFamily="Inter, sans-serif"
-                        fontSize="9.5"
-                        fontWeight="600"
-                        fill={isHovered ? palette.pillActiveText : isMidnight ? "#93AFA4" : "#655D51"}
-                        opacity={isHovered ? 0.92 : 1}
+                        x={branch.badgeX}
+                        y={branch.badgeY + 23}
+                        textAnchor={branch.badgeAnchor === "right" ? "end" : "start"}
+                        fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                        fontSize="10"
+                        fill={isMidnight ? "#a9c1df" : "#53647b"}
                       >
                         {isPrepared
-                          ? `${branch.repCount} key papers · Offline Ready`
+                          ? `${branch.repCount} papers · offline ready`
                           : `${branch.repCount} papers`}
                       </text>
                     </g>
@@ -389,31 +367,7 @@ export function RealisticLivingTree({
               );
             })}
 
-            {/* Root Trunk Label */}
-            <g transform="translate(490, 514)">
-              <rect
-                x="-168"
-                y="-17"
-                width="336"
-                height="34"
-                rx="17"
-                fill={palette.pillBg}
-                stroke={palette.woodMid}
-                strokeWidth="1.6"
-              />
-              <text
-                x="0"
-                y="0"
-                textAnchor="middle"
-                dominantBaseline="central"
-                fontFamily="Georgia, serif"
-                fontSize="12.5"
-                fontWeight="700"
-                fill={palette.pillText}
-              >
-                Trunk: {landscape.topic.length > 32 ? `${landscape.topic.slice(0, 30)}…` : landscape.topic}
-              </text>
-            </g>
+            <text x="705" y="517" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="10" letterSpacing="1.1" fill={palette.woodLight}>FIG. 01 / RESEARCH CANOPY</text>
           </svg>
         </div>
 
@@ -421,7 +375,7 @@ export function RealisticLivingTree({
         <div className="lg:col-span-4 space-y-3">
           {activeDir && activeBranch && (
             <div
-              className="rounded-2xl p-5 border backdrop-blur-md space-y-3.5 transition-all"
+              className="rp-direction-detail p-5 border backdrop-blur-md space-y-3.5 transition-all"
               style={{
                 backgroundColor: "var(--rp-surface)",
                 borderColor: "var(--rp-border-strong)",
@@ -430,30 +384,21 @@ export function RealisticLivingTree({
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--rp-accent)]">
-                    {isCachedDemo && activeDir.direction_id === preparedDirectionId
-                      ? "Branch · Full Offline Demo Ready"
-                      : "Direction Branch Preview"}
-                  </div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--rp-accent)]">Selected direction</div>
                   <h2 className="font-serif-editorial text-xl font-bold mt-0.5">
                     {activeDir.name}
                   </h2>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--rp-accent-soft)] text-[var(--rp-accent)] border border-[var(--rp-border-strong)]">
-                  {activeBranch.repCount} Key Papers
-                </span>
+                <span className="text-xs text-[var(--rp-muted)]">{activeBranch.repCount} key papers</span>
               </div>
 
               <p className="text-sm leading-relaxed text-[var(--rp-ink)]">{activeDir.summary}</p>
 
-              <div className="p-3 rounded-xl bg-[var(--rp-surface-muted)] border border-[var(--rp-border)] text-xs text-[var(--rp-muted)] leading-relaxed">
-                <strong className="text-[var(--rp-ink)]">Why it matters: </strong>
-                {activeDir.rationale}
-              </div>
+              <p className="text-xs text-[var(--rp-muted)] leading-relaxed">{activeDir.rationale}</p>
 
               <div className="space-y-1.5">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--rp-muted)]">
-                  Representative Leaves
+                  Key papers
                 </div>
                 {activeRepPapers.map((paper) => (
                   <div key={paper.paper_id} className="flex items-center justify-between gap-2 text-xs">
@@ -481,7 +426,7 @@ export function RealisticLivingTree({
                   color: "var(--rp-accent-fg)",
                 }}
               >
-                Click Branch to Enter Deep Reading →
+                Read this direction →
               </button>
             </div>
           )}

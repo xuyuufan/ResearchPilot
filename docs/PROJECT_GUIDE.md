@@ -186,3 +186,7 @@ While walking through the Cached Demo flow at projector resolutions (1280×720 a
 - On the plan page the header wraps into two rows at 1280 and 1366 px wide.
 - In Cached Demo mode without an LLM key, an uploaded PDF cannot be analysed; the only option is "Restore Cached Evidence & Continue Offline".
 - Live Mode has not been tested end-to-end with real API keys yet.
+
+### 2026-12-07 · Demo polish on the redesigned UI
+
+Stage changes scroll to the top, and changing mode or resetting prompts for confirmation after Stage 1. The All Retrieved Papers dialog shows citation counts only when they are positive. The redesigned reading list shows author and year, and the research tree shows full branch names in the direction details.

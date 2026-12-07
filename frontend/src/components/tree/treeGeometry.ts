@@ -42,6 +42,8 @@ export interface DirectionBranchLayout {
   badgeX: number;
   badgeY: number;
   badgeAnchor: "left" | "center" | "right";
+  tipX: number;
+  tipY: number;
   growDelaySec: number;
   bloomDelaySec: number;
   hasMissingPdf: boolean;
@@ -234,7 +236,7 @@ function generateDynamicBranches(count: number): BranchGeometrySpec[] {
       const tnx = -tan.y;
       const tny = tan.x;
       const side = (tIdx % 2 === 0 ? 1 : -1) * sideSignBase;
-      const twigLen = (count <= 4 ? 76 : 64) - tIdx * 8;
+      const twigLen = (count <= 4 ? 84 : 68) - tIdx * 8;
       // Blend outward normal + forward tangent upward so twigs look organically pruned
       const dirX = clamp(tan.x * 0.55 + tnx * side * 0.78, -1, 1);
       const dirY = clamp(tan.y * 0.55 + tny * side * 0.65 - 0.22, -1, 0.35);
@@ -246,11 +248,11 @@ function generateDynamicBranches(count: number): BranchGeometrySpec[] {
       return {
         origin,
         end,
-        rStart: Math.max(3.4, (count <= 4 ? 5.8 : 5.0) - tIdx * 0.8),
+        rStart: Math.max(1.8, (count <= 4 ? 2.8 : 2.5) - tIdx * 0.35),
       };
     });
 
-    const scaleWeight = count <= 4 ? 13.5 : Math.max(10.5, 13.5 - (count - 4) * 0.65);
+    const scaleWeight = count <= 4 ? 6.5 : Math.max(4.5, 6.5 - (count - 4) * 0.4);
     const badgeX = clamp(p1.x + ux * 32, 108, 872);
     const badgeY = clamp(p1.y - 52 + Math.abs(u) * 14 + (count >= 5 && idx % 2 === 1 ? 26 : 0), 34, 242);
 
@@ -316,7 +318,7 @@ export function computeTreeLayout(
   ];
 
   const roots: TwigSegment[] = rootCurves.map((rc, i) => ({
-    woodPath: buildTaperedWoodPath(rc, i === 2 ? 7 : 8.5, 1.4, false),
+    woodPath: buildTaperedWoodPath(rc, i === 2 ? 3.5 : 4.2, 0.8, false),
     centerPath: toCenterSvgPath(rc),
     length: curveLength(rc),
     startWidth: 18,
@@ -330,7 +332,7 @@ export function computeTreeLayout(
 
     const twigs: TwigSegment[] = [];
     const foliageAnchors: Array<{ x: number; y: number; spread: number }> = [
-      { x: spec.p1.x, y: spec.p1.y, spread: directions.length > 5 ? 28 : 34 },
+      { x: spec.p1.x, y: spec.p1.y, spread: directions.length > 5 ? 22 : 26 },
     ];
 
     spec.twigs.forEach((tw) => {
@@ -348,12 +350,7 @@ export function computeTreeLayout(
         length: curveLength(twigCurve),
         startWidth: tw.rStart * 2.4,
       });
-      foliageAnchors.push({ x: tw.end.x, y: tw.end.y, spread: directions.length > 5 ? 24 : 28 });
-      foliageAnchors.push({
-        x: tw.origin.x + dx * 0.65,
-        y: tw.origin.y + dy * 0.65,
-        spread: directions.length > 5 ? 18 : 22,
-      });
+      foliageAnchors.push({ x: tw.end.x, y: tw.end.y, spread: directions.length > 5 ? 16 : 20 });
     });
 
     const repPapers = dir.representative_paper_ids
@@ -364,7 +361,7 @@ export function computeTreeLayout(
 
     const leaves: LeafNode[] = [];
     foliageAnchors.forEach((anchor, aIdx) => {
-      const clusterCount = aIdx === 0 ? 14 : 9;
+      const clusterCount = aIdx === 0 ? 3 : 2;
       for (let k = 0; k < clusterCount; k += 1) {
         const theta = rand() * Math.PI * 2;
         const dist = (0.2 + rand() * 0.85) * anchor.spread;
@@ -376,7 +373,7 @@ export function computeTreeLayout(
           x: lx,
           y: ly,
           angle: (theta * 180) / Math.PI + (rand() - 0.5) * 38,
-          scale: 0.72 + rand() * 0.58 + (layer === 0 ? 0.15 : 0),
+          scale: 1.05 + rand() * 0.42,
           layer,
           amberBud,
           swayDur: 4.8 + rand() * 2.6,
@@ -403,6 +400,8 @@ export function computeTreeLayout(
       badgeX: spec.badgeX,
       badgeY: spec.badgeY,
       badgeAnchor: spec.badgeAnchor,
+      tipX: spec.p1.x,
+      tipY: spec.p1.y,
       growDelaySec,
       bloomDelaySec,
       hasMissingPdf,
@@ -412,10 +411,10 @@ export function computeTreeLayout(
   });
 
   return {
-    trunkWoodPath: buildTaperedWoodPath(trunkCurve, 24, 15, true),
+    trunkWoodPath: buildTaperedWoodPath(trunkCurve, 13, 7, true),
     trunkCenterPath: toCenterSvgPath(trunkCurve),
     trunkLength: curveLength(trunkCurve),
-    trunkBarkLines: buildBarkLines(trunkCurve, 24, 15, [-0.46, -0.14, 0.22, 0.5]),
+    trunkBarkLines: buildBarkLines(trunkCurve, 13, 7, [-0.46, -0.14, 0.22, 0.5]),
     roots,
     branches,
   };
