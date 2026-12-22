@@ -1,3 +1,4 @@
+import { IdeaReview } from "./IdeaReview";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { SessionSnapshot } from "../types/api";
@@ -58,6 +59,8 @@ export function SeedStage({ snapshot, busy, onExplore }: Props) {
               </button>
             ))}
           </div>
+
+          <IdeaReview key={snapshot.session_id + snapshot.run_mode} snapshot={snapshot} busy={busy} />
 
           <p className="rp-mode-note">
             {snapshot.run_mode === "cached_demo"
