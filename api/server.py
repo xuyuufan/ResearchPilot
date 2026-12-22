@@ -15,7 +15,7 @@ from fastapi import Depends, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response, StreamingResponse
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, Field, StringConstraints
 from starlette.datastructures import Headers, MutableHeaders
 from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
@@ -29,6 +29,8 @@ from models.schemas import (
     ServiceError, SessionBundle, WorkflowStage,
 )
 from services.config import AppConfig, get_api_health, load_config
+from services.custom_idea_assessment import assess_custom_idea
+from services.paper_search import search_papers
 from services.exporter import export_research_plan_markdown, export_session_json
 from services.fulltext import abstract_or_metadata, acquire_full_text, ingest_uploaded_pdf
 from services.progress import progress_scope
@@ -81,6 +83,14 @@ class RetrievalKeys(_Body):
 
 class ResetSession(_Body):
     stage: StrictInt | None = None
+
+
+class DraftReview(_Body):
+    original: str = Field(min_length=1, max_length=3000)
+    keywords: str = Field(min_length=1, max_length=160)
+    constraints: list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]] = Field(
+        default_factory=list, max_length=10,
+    )
 
 
 class Explore(_Body):
@@ -429,6 +439,30 @@ def create_app(
             if stage is None or stage <= WorkflowStage.LANDSCAPE:
                 session.cached_demo = None
             return _snapshot(session, config)
+
+    @app.get("/api/idea-review/example")
+    def review_example():
+        path = Path(__file__).resolve().parents[1] / "evaluation/idea_assessment/case_b_live.json"
+        return {"review": json.loads(path.read_text(encoding="utf-8"))["review"],
+                "titles": {"arxiv:2403.14403": "Adaptive-RAG"}}
+
+    @app.post("/api/sessions/{session_id}/idea-review")
+    def review_draft(session_id: str, body: DraftReview):
+        if not body.original.strip() or not body.keywords.strip():
+            raise _http_error(400, "empty_draft", "Provide a question and search keywords.")
+        with store.access(session_id) as session:
+            if session.state["rp_run_mode"] != RunMode.LIVE:
+                raise _http_error(409, "live_required", "Switch to Live mode to review your own idea.")
+            effective = _effective_config(session, config)
+            if not get_api_health(effective).llm_configured:
+                raise _http_error(409, "missing_key", "Configure the server LLM key before reviewing.")
+            results, warnings = search_papers([body.keywords.strip()], 8, effective)
+            papers = {p.paper_id: p for p in results if (p.abstract or "").strip()}
+            if not papers:
+                raise _http_error(422, "missing_evidence", "No abstracts found. Try broader keywords.")
+            review = assess_custom_idea(body.original, body.constraints, papers, effective)
+            review["warnings"].extend(warnings)
+            return {"review": review, "titles": {pid: p.title for pid, p in papers.items()}}
 
     @app.post("/api/sessions/{session_id}/explore")
     def explore(session_id: str, body: Explore) -> SessionSnapshot:

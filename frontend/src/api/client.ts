@@ -38,7 +38,7 @@ async function parseErrorResponse(resp: Response): Promise<never> {
   throw new ApiError(resp.status, serviceError);
 }
 
-async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+export async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   const resp = await fetch(url, init);
   if (!resp.ok) {
     return parseErrorResponse(resp);
