@@ -97,3 +97,25 @@ ResearchPilot/
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
 ```
+
+
+## Development Milestones
+
+- **Project Proposal:** Defined the research ideation problem, project objectives and initial system design.
+- **Prototype Development:** Implemented literature retrieval, evidence grounding, research idea generation and experimental planning.
+- **Demo and Feedback:** Demonstrated the prototype and identified areas for improvement based on TA feedback.
+- **User Evaluation:** Conducted a comparative user study with DeepSeek V4 Flash and analyzed creativity support, research idea development and user autonomy.
+- **System Refinement:** Refined the interaction workflow to better support user-defined research ideas.
+- **Final Integration:** Integrated the system, evaluation materials, documentation and final report.
+
+## Task Allocation among Group Members
+
+| Member | Main Contributions |
+| --- | --- |
+| Dixin Deng | |
+| Yue Dai | Frontend code modifications, user study design, questionnaire development, data analysis, visualization, evaluation documentation and report writing. |
+| Sharon Huang | |
+| Yufan Xu | |
+
+All group members contributed to project discussions, system refinement and final report preparation. The development history is documented in the Git commit history.
+
