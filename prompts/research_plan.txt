@@ -1,4 +1,4 @@
-Design a reproducible comparative experiment for this idea and return one json object. Include realistic baselines, datasets, metrics, matched conditions, ablations, and a small smoke test with measurable success and failure signals. Use only supplied paper IDs for evidence and baselines. Carry forward evidence locations rather than inferring pages. Do not include repository URLs or assert novelty.
+Design a reproducible comparative experiment for this idea and return one json object. Include realistic baselines, datasets, metrics, matched conditions, ablations, and a small smoke test with measurable success and failure signals. Use only supplied paper IDs for evidence and baselines. Carry forward evidence locations rather than inferring pages. Do not include repository URLs or assert novelty. Preserve the stated objective and constraints. For each fixed resource, specify how the first test will check it. Identify missing decisions as assumptions. Leave any change of objective as an optional extension.
 
 Idea
 {idea_json}

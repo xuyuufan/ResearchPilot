@@ -1,4 +1,4 @@
-Assess preliminary overlap with the retrieved candidate papers and return one json object. Use only IDs present in candidate_papers_json. State what overlaps, what difference remains testable, and what the search cannot resolve. Use unknown if there is no supported comparison. Avoid absolute firstness and novelty claims.
+Assess preliminary overlap with the retrieved candidate papers and return one json object. Use only IDs present in candidate_papers_json. State what overlaps, what difference remains testable, and what the search cannot resolve. Use unknown if there is no supported comparison. Avoid absolute firstness and novelty claims. Distinguish common subject matter from a shared intervention. Name the specific mechanism in each abstract that supports the comparison. A title alone cannot establish methodological overlap. State which experiment could distinguish the proposals. Never infer absence of prior work from missing results.
 
 Idea
 {idea_json}

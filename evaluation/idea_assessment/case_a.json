@@ -1,0 +1,195 @@
+{
+  "mode": "cached",
+  "idea": {
+    "idea_id": "idea_1",
+    "direction_id": "dir_1",
+    "dimension": "method_innovation",
+    "dimension_label": "Method Innovation",
+    "title": "Calibrated routing with an abstention margin",
+    "research_question": "Does a cost-aware confidence margin improve open-domain QA at the same mean retrieval budget?",
+    "research_gap": "A query-complexity label selects a route, but the confidence of that choice can be poorly calibrated for ambiguous queries.",
+    "hypothesis": "A held-out calibration map with an abstention margin improves answer F1 at matched mean retrieval calls.",
+    "proposed_approach": "Fit route confidence using development examples, send high-confidence questions to the predicted route, and send borderline cases to a fixed fallback chosen on development data.",
+    "why_it_might_work": "The margin concentrates extra retrieval on queries for which the cost of a wrong route is highest.",
+    "supporting_evidence": [
+      {
+        "paper_id": "arxiv:2403.14403",
+        "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+        "evidence_level": "full_text",
+        "section": "Adaptive-RAG: Adaptive Retrieval-Augmented Generation",
+        "page_numbers": [
+          4
+        ],
+        "quote_or_claim": "Adaptive-RAG chooses between retrieval strategies using an estimate of question complexity."
+      },
+      {
+        "paper_id": "arxiv:2403.14403",
+        "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+        "evidence_level": "full_text",
+        "section": "Limitations",
+        "page_numbers": [
+          9
+        ],
+        "quote_or_claim": "The authors identify training labels and classifier architecture as areas for improvement."
+      },
+      {
+        "paper_id": "arxiv:2310.11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "evidence_level": "full_text",
+        "section": "Self-RAG: Learning to Retrieve, Generate and Critique",
+        "page_numbers": [
+          3
+        ],
+        "quote_or_claim": "Reflection tokens represent retrieval and evidence assessment decisions."
+      }
+    ],
+    "scores": {
+      "novelty": "medium",
+      "feasibility": "high",
+      "evidence_strength": "medium",
+      "risk": "medium"
+    },
+    "prior_art": {
+      "idea_id": "idea_1",
+      "search_queries_used": [
+        "RankRAG context ranking retrieval augmented generation calibration 2407.02485"
+      ],
+      "overlap_level": "medium",
+      "closest_works": [
+        {
+          "paper_id": "arxiv:2407.02485",
+          "title": "RankRAG: Unifying Context Ranking with Retrieval-Augmented Generation in LLMs",
+          "authors": [
+            "Yue Yu",
+            "Wei Ping",
+            "Zihan Liu",
+            "Boxin Wang",
+            "Jiaxuan You",
+            "Chao Zhang",
+            "Mohammad Shoeybi",
+            "Bryan Catanzaro"
+          ],
+          "year": 2024,
+          "paper_url": "https://arxiv.org/abs/2407.02485",
+          "similarity_score": null,
+          "overlap_summary": "RankRAG jointly learns context ranking and answer generation.",
+          "key_difference": "The proposed margin calibrates when to route each question with a fixed generator and retriever."
+        }
+      ],
+      "remaining_difference": "Compare route calibration with fixed routing and separate improvements to passage ranking.",
+      "novelty_risk_rationale": "Selective prediction and adaptive QA may already use related calibration rules beyond this shortlist.",
+      "novelty_confidence_note": "Preliminary \u2014 further literature checking required.",
+      "warnings": [
+        "The cached shortlist is curated from the linked literature. Similarity scores are unavailable for this demonstration."
+      ]
+    }
+  },
+  "plan": {
+    "idea_id": "idea_1",
+    "idea_title": "Calibrated routing with an abstention margin",
+    "research_question": "Does a cost-aware confidence margin improve open-domain QA at the same mean retrieval budget?",
+    "hypothesis": "A held-out calibration map with an abstention margin improves answer F1 at matched mean retrieval calls.",
+    "recommended_baselines": [
+      {
+        "name": "Adaptive-RAG complexity router",
+        "paper_id": "arxiv:2403.14403",
+        "rationale": "A published example of routing between no, single-step, and multi-step retrieval."
+      },
+      {
+        "name": "Fixed retrieval budget",
+        "paper_id": null,
+        "rationale": "Controls total search effort with the same retriever and generator."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "HotpotQA",
+        "task_or_domain": "Open-domain multi-hop QA",
+        "reason": "Supporting-fact labels make it possible to measure retrieval alongside answer quality."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Answer F1",
+        "target_property": "Answer token overlap",
+        "higher_is_better": true
+      },
+      {
+        "name": "Retrieval calls per query",
+        "target_property": "Search effort",
+        "higher_is_better": false
+      }
+    ],
+    "comparison_experiment": "Split development and held-out examples before tuning. Hold the generator, index, retriever, and context size fixed. Tune a fixed-k control and both routers to the same average call budget on development data, then report paired answer F1 and call counts on held-out queries.",
+    "ablations": [
+      {
+        "variant_name": "No calibration",
+        "component_modified": "Route probability calibration",
+        "expected_effect": "Errors concentrate on lower-confidence routes."
+      },
+      {
+        "variant_name": "No abstention margin",
+        "component_modified": "Fallback on borderline examples",
+        "expected_effect": "The gate sends more ambiguous inputs to a single route."
+      }
+    ],
+    "smoke_test": {
+      "objective": "Verify the data split, paired comparison, and evidence logs before a full run.",
+      "minimal_dataset_slice": "40 HotpotQA validation questions from a fixed development split, balanced by question type.",
+      "estimated_runtime": "20\u201340 minutes with precomputed passage retrieval",
+      "steps": [
+        "Log route scores and evidence for each query.",
+        "Compare fixed-k, plain routing, and calibrated routing.",
+        "Check that held-out records do not appear in calibration data."
+      ],
+      "success_signal": "Three variants produce outputs and cost logs for all 40 queries with separate calibration and evaluation records.",
+      "failure_signal": "A missing route record, overlapping splits, or unmatched retrieval budget makes the comparison unusable."
+    },
+    "failure_signals": [
+      "The paired F1 improvement disappears when variants are compared at the same retrieval budget.",
+      "A missing route record, overlapping splits, or unmatched retrieval budget makes the comparison unusable."
+    ],
+    "estimated_difficulty": "medium",
+    "difficulty_rationale": "The main work is calibration, split integrity, and auditing route costs.",
+    "code_availability": {
+      "status": "not_found",
+      "display_message": "No verified repository found",
+      "verified_repos": []
+    },
+    "supporting_evidence": [
+      {
+        "paper_id": "arxiv:2403.14403",
+        "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+        "evidence_level": "full_text",
+        "section": "Adaptive-RAG: Adaptive Retrieval-Augmented Generation",
+        "page_numbers": [
+          4
+        ],
+        "quote_or_claim": "Adaptive-RAG chooses between retrieval strategies using an estimate of question complexity."
+      },
+      {
+        "paper_id": "arxiv:2403.14403",
+        "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+        "evidence_level": "full_text",
+        "section": "Limitations",
+        "page_numbers": [
+          9
+        ],
+        "quote_or_claim": "The authors identify training labels and classifier architecture as areas for improvement."
+      },
+      {
+        "paper_id": "arxiv:2310.11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "evidence_level": "full_text",
+        "section": "Self-RAG: Learning to Retrieve, Generate and Critique",
+        "page_numbers": [
+          3
+        ],
+        "quote_or_claim": "Reflection tokens represent retrieval and evidence assessment decisions."
+      }
+    ],
+    "warnings": [
+      "This is a proposed experiment. Confirm reproduction settings against the linked papers before running it."
+    ]
+  }
+}

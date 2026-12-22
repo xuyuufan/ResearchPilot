@@ -1,4 +1,4 @@
-Generate exactly four actionable ideas for the selected direction and return one json object. Use method_innovation, robustness, efficiency, and cross_domain once each. Give the ideas distinct interventions, success criteria, and risks. Treat novelty as a preliminary score pending prior-art search. Carry forward only supplied evidence IDs, sections, and pages. Do not supply repository URLs.
+Generate exactly four actionable ideas for the selected direction and return one json object. Use method_innovation, robustness, efficiency, and cross_domain once each. Give the ideas distinct interventions, success criteria, and risks. Treat novelty as a preliminary score pending prior-art search. Carry forward only supplied evidence IDs, sections, and pages. Do not supply repository URLs. Compare the proposed interventions before responding. If two ideas differ only in wording or dataset, change one intervention or identify a concrete transfer challenge. Keep all four as alternatives for the student.
 
 Direction
 {direction_name}

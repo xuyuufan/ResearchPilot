@@ -1,0 +1,40 @@
+{
+  "mode": "live",
+  "evidence": "Cached summary, not verbatim paper text",
+  "review": {
+    "original": "Can a confidence threshold reduce retrieval calls while keeping answer F1 stable? Keep the generator and retriever fixed.",
+    "constraints": [
+      "Keep the generator fixed",
+      "Keep the retriever fixed",
+      "Track answer F1 and retrieval calls"
+    ],
+    "questions": [
+      "Is the confidence threshold applied to a score from the fixed generator, the fixed retriever, or another signal?",
+      "Does exceeding the threshold suppress the initial retrieval call, additional retrieval calls, or both?",
+      "What tolerance, dataset, and aggregation define “answer F1 stable” relative to the baseline?",
+      "Are retrieval calls counted per query, as a total, or for iterative retrieval separately?"
+    ],
+    "suggestions": [
+      "Consider fixing the threshold on a calibration split before evaluating answer F1 and retrieval calls on held-out data.",
+      "Consider reporting answer F1 and retrieval calls together, with calls defined per query and in total, while keeping the generator and retriever fixed.",
+      "Consider pre-specifying the F1 stability margin and retrieval-call counting rule before running the comparison."
+    ],
+    "comparisons": [
+      {
+        "paper_id": "arxiv:2403.14403",
+        "sentence_index": 0,
+        "comparison": "This sentence describes a trained question-complexity classifier choosing among no retrieval, one-shot retrieval, and iterative retrieval. Shared topic: adapting retrieval use; shared intervention: none established, because it does not describe a confidence threshold.",
+        "source_sentence": "Adaptive-RAG trains a question-complexity classifier to choose among no retrieval, one-shot retrieval, and iterative retrieval."
+      },
+      {
+        "paper_id": "arxiv:2403.14403",
+        "sentence_index": 2,
+        "comparison": "This sentence reports evaluation for accuracy and efficiency on QA. It does not state answer F1 or retrieval-call counts, so it supports only a general accuracy-versus-efficiency evaluation focus.",
+        "source_sentence": "The approach is evaluated for accuracy and efficiency on open-domain single-hop and multi-hop QA."
+      }
+    ],
+    "warnings": [],
+    "evidence_status": "needs_human_review"
+  },
+  "model": "deepseek-flash"
+}

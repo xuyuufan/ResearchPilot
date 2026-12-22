@@ -82,9 +82,9 @@ ResearchPilot/
 ├── frontend/                # Vite + React 19 + TypeScript + Tailwind CSS UI (ready for redesign)
 ├── models/schemas.py        # Locked enums, constants, and 27 Pydantic v2 data contracts
 ├── services/                # Pure-Python retrieval, RAG, PyMuPDF, DeepSeek streaming, prior-art, export
-├── prompts/                 # 7 JSON-enforced prompt templates
+├── prompts/                 # 8 prompt templates
 ├── examples/demo_topic.json # Complete offline SessionBundle golden fixture
-├── tests/                   # 115 offline tests (schemas, search, PDF, RAG, pipeline, API, SSE, loopholes)
+├── tests/                   # 122 offline tests (schemas, search, PDF, RAG, pipeline, API, SSE, loopholes)
 ├── docs/                    # PROJECT_GUIDE.md (UI handover), PRD.md, TECH_DESIGN.md, SPEC.md
 ├── .env.example             # Server environment template
 └── requirements.txt
@@ -97,3 +97,13 @@ ResearchPilot/
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
 ```
+
+## Development milestones
+
+1. **Exploration and planning.** The web app takes a topic through paper selection, four candidate ideas, prior-art comparison and an exportable experiment plan.
+2. **Interface and classroom demo.** We refined the interface and used the cached Adaptive Retrieval example to demonstrate the workflow.
+3. **Evidence checks and draft feedback.** We reviewed a cached proposal (Case A) and ran one live assessment of a constructed student draft against one preselected summary (Case B). The [assessment module and records](evaluation/idea_assessment/README.md) run separately from the web app. Seven additional offline tests cover draft preservation and evidence handling.
+
+## Team contributions
+
+- **Dixin Deng** — Refined the user interface and presented the validation and export workflow. Prepared Sections 2 and 5 of the report, including the comparison of the two cases and the discussion of how overlap labels might influence students' choices. Used Codex to help implement the standalone assessment module and its tests.
