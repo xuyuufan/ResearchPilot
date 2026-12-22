@@ -84,7 +84,7 @@ ResearchPilot/
 ├── services/                # Pure-Python retrieval, RAG, PyMuPDF, DeepSeek streaming, prior-art, export
 ├── prompts/                 # 8 prompt templates
 ├── examples/demo_topic.json # Complete offline SessionBundle golden fixture
-├── tests/                   # 122 offline tests (schemas, search, PDF, RAG, pipeline, API, SSE, loopholes)
+├── tests/                   # Offline tests (schemas, search, PDF, RAG, pipeline, API, SSE, loopholes)
 ├── docs/                    # PROJECT_GUIDE.md (UI handover), PRD.md, TECH_DESIGN.md, SPEC.md
 ├── .env.example             # Server environment template
 └── requirements.txt
@@ -98,12 +98,24 @@ ResearchPilot/
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-## Development milestones
+## Development Milestones
 
-1. **Exploration and planning.** The web app takes a topic through paper selection, four candidate ideas, prior-art comparison and an exportable experiment plan.
-2. **Interface and classroom demo.** We refined the interface and used the cached Adaptive Retrieval example to demonstrate the workflow.
-3. **Evidence checks and draft feedback.** We reviewed a cached proposal (Case A) and ran one live assessment of a constructed student draft against one preselected summary (Case B). The [assessment module and records](evaluation/idea_assessment/README.md) run separately from the web app. Seven additional offline tests cover draft preservation and evidence handling.
+- **Project Proposal:** Defined the research ideation problem, project objectives and initial system design.
+- **Prototype Development:** Implemented literature retrieval, evidence grounding, research idea generation and experimental planning.
+- **Demo and Feedback:** Demonstrated the prototype and identified areas for improvement based on TA feedback.
+- **Evidence checks and draft feedback:** We reviewed a cached Adaptive Retrieval proposal (Case A) and ran one live assessment of a constructed draft against one preselected summary (Case B). See the [assessment module and records](evaluation/idea_assessment/README.md) for reproduction instructions and limitations. Seven additional offline tests cover draft preservation and evidence handling.
+- **User Evaluation:** Conducted a comparative user study with DeepSeek V4 Flash and analyzed creativity support, research idea development and user autonomy.
+- **System Refinement:** Refined the interaction workflow to better support user-defined research ideas.
+- **Final Integration:** Integrated the system, evaluation materials, documentation and final report.
 
-## Team contributions
+## Task Allocation among Group Members
 
-- **Dixin Deng** — Refined the user interface and presented the validation and export workflow. Prepared Sections 2 and 5 of the report, including the comparison of the two cases and the discussion of how overlap labels might influence students' choices. Used Codex to help implement the standalone assessment module and its tests.
+| Member | Main Contributions |
+| --- | --- |
+| Dixin Deng | Refined the user interface and presented the validation and export workflow. Prepared Sections 2 and 5 of the report, including the comparison of the two cases and the discussion of how overlap labels might influence students' choices. Used Codex to help implement the standalone assessment module and its tests. |
+| Yue Dai | Frontend code modifications, user study design, questionnaire development, data analysis, visualization, evaluation documentation and report writing. |
+| Sharon Huang | |
+| Yufan Xu | |
+
+All group members contributed to project discussions, system refinement and final report preparation. The development history is documented in the Git commit history.
+
