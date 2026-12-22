@@ -1,0 +1,30 @@
+{
+  "mode": "offline scripted response",
+  "evidence": "Cached summary, not verbatim paper text",
+  "review": {
+    "original": "Can a confidence threshold reduce retrieval calls while keeping answer F1 stable? Keep the generator and retriever fixed.",
+    "constraints": [
+      "Keep the generator fixed",
+      "Keep the retriever fixed",
+      "Track answer F1 and retrieval calls"
+    ],
+    "questions": [
+      "How much F1 loss would you accept?"
+    ],
+    "suggestions": [
+      "Compare a threshold with fixed retrieval on identical questions."
+    ],
+    "comparisons": [
+      {
+        "paper_id": "arxiv:2403.14403",
+        "sentence_index": 0,
+        "comparison": "Both select retrieval routes. The draft asks about a threshold.",
+        "source_sentence": "Adaptive-RAG trains a question-complexity classifier to choose among no retrieval, one-shot retrieval, and iterative retrieval."
+      }
+    ],
+    "warnings": [
+      "Dropped a reference outside the supplied evidence."
+    ],
+    "evidence_status": "needs_human_review"
+  }
+}

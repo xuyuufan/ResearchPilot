@@ -82,9 +82,9 @@ ResearchPilot/
 ├── frontend/                # Vite + React 19 + TypeScript + Tailwind CSS UI (ready for redesign)
 ├── models/schemas.py        # Locked enums, constants, and 27 Pydantic v2 data contracts
 ├── services/                # Pure-Python retrieval, RAG, PyMuPDF, DeepSeek streaming, prior-art, export
-├── prompts/                 # 7 JSON-enforced prompt templates
+├── prompts/                 # 8 prompt templates
 ├── examples/demo_topic.json # Complete offline SessionBundle golden fixture
-├── tests/                   # 115 offline tests (schemas, search, PDF, RAG, pipeline, API, SSE, loopholes)
+├── tests/                   # Offline tests (schemas, search, PDF, RAG, pipeline, API, SSE, loopholes)
 ├── docs/                    # PROJECT_GUIDE.md (UI handover), PRD.md, TECH_DESIGN.md, SPEC.md
 ├── .env.example             # Server environment template
 └── requirements.txt
@@ -98,12 +98,12 @@ ResearchPilot/
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-
 ## Development Milestones
 
 - **Project Proposal:** Defined the research ideation problem, project objectives and initial system design.
 - **Prototype Development:** Implemented literature retrieval, evidence grounding, research idea generation and experimental planning.
 - **Demo and Feedback:** Demonstrated the prototype and identified areas for improvement based on TA feedback.
+- **Evidence checks and draft feedback:** We reviewed a cached Adaptive Retrieval proposal (Case A) and ran one live assessment of a constructed draft against one preselected summary (Case B). See the [assessment module and records](evaluation/idea_assessment/README.md) for reproduction instructions and limitations. Seven additional offline tests cover draft preservation and evidence handling.
 - **User Evaluation:** Conducted a comparative user study with DeepSeek V4 Flash and analyzed creativity support, research idea development and user autonomy.
 - **System Refinement:** Refined the interaction workflow to better support user-defined research ideas.
 - **Final Integration:** Integrated the system, evaluation materials, documentation and final report.
@@ -116,6 +116,8 @@ ResearchPilot/
 | Yue Dai | Frontend code modifications, user study design, questionnaire development, data analysis, visualization, evaluation documentation and report writing. |
 | Sharon Huang | |
 | Yufan Xu | |
+
+Dixin Deng used Codex to help implement the standalone assessment module and its tests.
 
 All group members contributed to project discussions, system refinement and final report preparation. The development history is documented in the Git commit history.
 

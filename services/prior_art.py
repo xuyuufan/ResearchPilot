@@ -52,8 +52,13 @@ def run_prior_art_check(
     seeds = list(existing_papers.values())
     candidates = {paper.paper_id: paper for paper in papers if paper.paper_id not in existing_papers
                   and not any(_same_paper(paper, seed) for seed in seeds)}
+    missing = [pid for pid, p in candidates.items() if not (p.abstract or "").strip()]
+    if missing:
+        warnings.append("Excluded candidates without abstracts: " + ", ".join(missing))
+        for pid in missing:
+            del candidates[pid]
     if not candidates:
-        return _unknown(idea, queries, [*warnings, "Secondary search returned no independent candidates."])
+        return _unknown(idea, queries, [*warnings, "Secondary search returned no independent candidates with abstracts."])
     index = VectorIndex.build(list(candidates), [f"{p.title}\n{p.abstract or ''}" for p in candidates.values()])
     ranked = index.query(f"{idea.title}\n{idea.research_question}\n{idea.proposed_approach}", PRIOR_ART_TOP_K)
     if getattr(index, "lexical_fallback", False):
