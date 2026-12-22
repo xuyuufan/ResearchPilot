@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { AlertTriangle } from "lucide-react";
 import {
   ApiError,
+  reviewDraft,
   clearRetrievalKeys,
   createSession,
   downloadPlanMarkdown,
@@ -27,6 +28,7 @@ import {
 } from "./api/client";
 import type {
   ResearchDirection,
+  ReviewDraft,
   RunMode,
   ServiceError,
   SessionSnapshot,
@@ -38,6 +40,7 @@ import { RealisticLivingTree } from "./components/tree/RealisticLivingTree";
 import { BranchSpine } from "./components/tree/BranchSpine";
 import { EvidenceStage } from "./components/EvidenceStage";
 import { IdeationStage } from "./components/IdeationStage";
+import type { DraftState } from "./components/IdeaEditor";
 import { PlanStage } from "./components/PlanStage";
 import { AllPapersModal } from "./components/AllPapersModal";
 import { RetrievalKeysModal } from "./components/RetrievalKeysModal";
@@ -51,7 +54,12 @@ export default function App() {
     () => (localStorage.getItem(THEME_KEY) === "midnight" ? "midnight" : "paper")
   );
   const [snapshot, setSnapshot] = useState<SessionSnapshot | null>(null);
-  const [viewStage, setViewStage] = useState<WorkflowStage>(1);
+  const [view, setViewStage] = useState<WorkflowStage | "draft" | "suggestions">(1);
+  const requestedStage = typeof view === "number" ? view : 4;
+  const viewStage = requestedStage === 4 && !snapshot?.direction_synthesis ? 3 : requestedStage;
+  // Keep unsent text in memory across stage changes, scoped to this research branch.
+  const [drafts, setDrafts] = useState<Record<string, DraftState>>({});
+  const draftKey = JSON.stringify([snapshot?.session_id, snapshot?.topic, snapshot?.selected_direction_id]);
   const [growthKey, setGrowthKey] = useState(1);
   const [busy, setBusy] = useState(false);
   const [activeError, setActiveError] = useState<ServiceError | null>(null);
@@ -67,7 +75,7 @@ export default function App() {
   // Start each stage at the top of the page instead of keeping the previous scroll position.
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [viewStage]);
+  }, [view]);
 
   const toggleTheme = () => {
     setTheme((prev) => {
@@ -124,6 +132,7 @@ export default function App() {
         if (err.status === 404 && err.serviceError.details?.reason === "session_not_found") {
           sessionStorage.removeItem(SESSION_KEY);
           const fresh = await createSession(snapshot?.run_mode);
+          setDrafts({});
           sessionStorage.setItem(SESSION_KEY, fresh.session_id);
           setSnapshot(fresh);
           setViewStage(fresh.current_stage);
@@ -271,6 +280,7 @@ export default function App() {
     if (!confirmDiscardProgress()) return;
     runAction(async (sid) => {
       const next = await setMode(sid, mode);
+      setDrafts({});
       setSnapshot(next);
       setViewStage(next.current_stage);
       setPreviewNotice(null);
@@ -282,6 +292,7 @@ export default function App() {
     if (!confirmDiscardProgress()) return;
     runAction(async (sid) => {
       const next = await resetSession(sid, null);
+      setDrafts({});
       setSnapshot(next);
       setViewStage(1);
       setPreviewNotice(null);
@@ -377,12 +388,23 @@ export default function App() {
   };
 
   const handleProceedIdeation = (allowConsent: boolean, forceLive: boolean) => {
+    // Returning from the same papers must not rerun analysis and reset saved plans.
+    if (snapshot?.direction_synthesis && !forceLive) {
+      setViewStage(4);
+      return;
+    }
     if (snapshot?.run_mode === "live" || forceLive) {
       return runStreamAction(
-        "Deep Analysis & 4 Orthogonal Ideas",
+        "Paper analysis and optional suggestions",
         "Reading papers & synthesizing cross-paper evidence",
         async (sid, onEvent) => {
-          const next = await runIdeateStream(sid, allowConsent, forceLive, onEvent);
+          const next = await runIdeateStream(sid, allowConsent, forceLive, (event) => {
+            // The combined analysis stream can reveal suggestions before the user chooses a path.
+            if (event.type === "thinking") return;
+            onEvent(event.type === "phase" && event.step === "check_prior_art"
+              ? { ...event, detail: null }
+              : event);
+          });
           setSnapshot(next);
           setViewStage(4);
         }
@@ -395,12 +417,25 @@ export default function App() {
     });
   };
 
+  const handleAssess = async (draft: ReviewDraft) => {
+    if (!snapshot || snapshot.run_mode !== "live" || !snapshot.direction_synthesis) {
+      throw new Error("Complete the paper analysis in Live Mode first.");
+    }
+    setBusy(true);
+    setActiveError(null);
+    try {
+      return await reviewDraft(snapshot.session_id, draft);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const handleSelectIdea = (ideaId: string, allowConsent: boolean) => {
     const existing = snapshot?.research_plans_by_idea_id[ideaId];
     if (snapshot?.run_mode === "live" && !existing) {
       const ideaObj = snapshot.ideas.find((item) => item.idea_id === ideaId);
       return runStreamAction(
-        ideaObj ? `Plan: ${ideaObj.dimension_label}` : "Designing Research Plan",
+        ideaObj?.source === "user_defined" ? "Drafting a plan for your idea" : "Drafting a research plan",
         "Designing baselines, ablations & smoke test",
         async (sid, onEvent) => {
           const next = await runPlanStream(sid, ideaId, allowConsent, onEvent);
@@ -446,6 +481,7 @@ export default function App() {
         onToggleTheme={toggleTheme}
         onOpenRetrievalKeys={() => setRetrievalKeysOpen(true)}
         onNavigateStage={(stage) => {
+          if (busy) return;
           setActiveError(null);
           setViewStage(stage);
         }}
@@ -530,9 +566,9 @@ export default function App() {
             <BranchSpine
               snapshot={snapshot}
               viewStage={viewStage}
-              onBackToCanopy={() => setViewStage(2)}
-              onNavigateStage={(stage) => setViewStage(stage)}
-              onSelectIdeaTab={handleSelectIdeaFromSpine}
+              onBackToCanopy={() => !busy && setViewStage(2)}
+              onNavigateStage={(stage) => !busy && setViewStage(stage)}
+              onSelectIdeaTab={(id) => !busy && handleSelectIdeaFromSpine(id)}
               onOpenAllPapers={() => setAllPapersOpen(true)}
             />
             <div className="flex-1 min-w-0 p-4 sm:p-7">
@@ -553,13 +589,23 @@ export default function App() {
                 <IdeationStage
                   snapshot={snapshot}
                   busy={busy}
+                  path={typeof view === "string" ? view : null}
+                  onChoosePath={(path) => setViewStage(path ?? 4)}
+                  draft={drafts[draftKey]}
+                  onDraftChange={(value) => setDrafts((prev) => ({ ...prev, [draftKey]: value }))}
+                  onAssess={handleAssess}
+                  onBack={() => setViewStage(3)}
                   onSelectIdea={handleSelectIdea}
                 />
               )}
               {viewStage === 5 && (
                 <PlanStage
+                  key={snapshot.selected_idea_id}
                   snapshot={snapshot}
-                  onBackToIdeas={() => setViewStage(4)}
+                  onBackToIdeas={() => {
+                    const selected = snapshot.ideas.find((idea) => idea.idea_id === snapshot.selected_idea_id);
+                    setViewStage(selected?.source === "user_defined" ? "draft" : "suggestions");
+                  }}
                   onExportJson={() => void downloadSessionJson(snapshot.session_id).catch(handleApiError)}
                   onExportMarkdown={() => {
                     if (snapshot.selected_idea_id) {

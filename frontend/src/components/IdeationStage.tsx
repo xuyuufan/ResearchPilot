@@ -1,13 +1,9 @@
-import { useMemo, useState } from "react";
-import { ArrowRight, ExternalLink, ShieldCheck } from "lucide-react";
-import type { IdeaCard, IdeaSortBy, RatingLevel, ReadingMode, SessionSnapshot } from "../types/api";
+import { useState } from "react";
+import { ExternalLink } from "lucide-react";
+import type { DirectionSynthesis, IdeaCard, IdeaSortBy, RatingLevel, ReadingMode } from "../types/api";
 import { EvidenceBadge, EvidenceRefsList, OverlapBadge, RatingBadge } from "./EvidenceBadge";
-
-interface Props {
-  snapshot: SessionSnapshot;
-  busy: boolean;
-  onSelectIdea: (ideaId: string, allowUploadedTextToLlm: boolean) => void;
-}
+import { IdeaEditor, type EditorProps } from "./IdeaEditor";
+import { PlanAction, type PlanProps } from "./PlanAction";
 
 const RATING_RANK: Record<RatingLevel, number> = { low: 1, medium: 2, high: 3 };
 
@@ -37,37 +33,59 @@ function sortIdeas(ideas: IdeaCard[], sortBy: IdeaSortBy): IdeaCard[] {
   return copy;
 }
 
-export function IdeationStage({ snapshot, busy, onSelectIdea }: Props) {
+type IdeaPath = "draft" | "suggestions" | null;
+
+export function IdeationStage({ path, onChoosePath, onBack, ...props }: EditorProps & {
+  path: IdeaPath;
+  onChoosePath: (path: IdeaPath) => void;
+  onBack: () => void;
+}) {
+  const { snapshot, busy, onSelectIdea } = props;
   const [sortBy, setSortBy] = useState<IdeaSortBy>("default");
-  const [consentChecked, setConsentChecked] = useState(false);
-
+  const [dismissed, setDismissed] = useState<string[]>([]);
   const synthesis = snapshot.direction_synthesis;
-  const sortedIdeas = useMemo(() => sortIdeas(snapshot.ideas, sortBy), [snapshot.ideas, sortBy]);
-
-  if (!synthesis || !snapshot.ideas.length) {
-    return (
-      <div className="p-6 rounded-2xl border bg-[var(--rp-surface)] border-[var(--rp-border)] text-sm text-[var(--rp-muted)]">
-        Complete Stage 3 evidence acquisition to view synthesis and ideas.
-      </div>
-    );
-  }
-
-  const needsLiveConsent =
-    snapshot.run_mode === "live" &&
-    snapshot.has_uploaded_evidence &&
-    snapshot.ideas.some((idea) => !snapshot.research_plans_by_idea_id[idea.idea_id]);
+  if (!synthesis) return null;
 
   return (
     <div className="space-y-6 anim-slide-right">
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <h1 className="font-serif-editorial">{synthesis.direction_name}</h1>
+        <button type="button" className="rp-idea-action" disabled={busy} onClick={onBack}>Back to papers</button>
+      </div>
+      <div className="space-y-3">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <h2 className="font-serif-editorial text-xl">How would you like to develop your idea?</h2>
+          {path && (
+            <button type="button" className="text-sm text-[var(--rp-accent)] underline cursor-pointer"
+              disabled={busy} onClick={() => onChoosePath(null)}>View evidence summary</button>
+          )}
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2" role="group" aria-label="Research idea options">
+          <button type="button" className="rp-idea-action" aria-pressed={path === "draft"}
+            disabled={busy} onClick={() => onChoosePath("draft")}>Draft my idea</button>
+          <button type="button" className="rp-idea-action" aria-pressed={path === "suggestions"}
+            disabled={busy} onClick={() => onChoosePath("suggestions")}>Explore AI suggestions</button>
+        </div>
+      </div>
+      {!path && <EvidenceSummary synthesis={synthesis} />}
+      {path === "draft" && <IdeaEditor {...props} />}
+      {path === "suggestions" && (
+        <Suggestions snapshot={snapshot} busy={busy} onSelectIdea={onSelectIdea}
+          sortBy={sortBy} setSortBy={setSortBy} dismissed={dismissed} setDismissed={setDismissed} />
+      )}
+    </div>
+  );
+}
+
+function EvidenceSummary({ synthesis }: { synthesis: DirectionSynthesis }) {
+  return (
+    <>
       {/* Header + Reading Mode Pills */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="text-[11px] font-bold uppercase tracking-widest text-[var(--rp-accent)]">
             Evidence summary
           </div>
-          <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold mt-0.5">
-            {synthesis.direction_name}
-          </h1>
         </div>
         <div className="flex flex-wrap gap-2 text-xs">
           <span className="px-3 py-1 rounded-full border font-semibold bg-[var(--rp-accent-soft)] text-[var(--rp-accent)] border-[var(--rp-border-strong)]">
@@ -164,15 +182,24 @@ export function IdeationStage({ snapshot, busy, onSelectIdea }: Props) {
           </div>
         </details>
       </div>
+    </>
+  );
+}
 
-      {/* Idea Portfolio Header & Sort */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--rp-border)]">
-        <div>
-          <h2 className="font-serif-editorial text-xl font-bold">Research directions to consider</h2>
-          <p className="text-xs text-[var(--rp-muted)]">Four approaches grounded in the selected papers.</p>
-        </div>
-
+function Suggestions({ snapshot, busy, onSelectIdea, sortBy, setSortBy, dismissed, setDismissed }: PlanProps & {
+  sortBy: IdeaSortBy;
+  setSortBy: (sort: IdeaSortBy) => void;
+  dismissed: string[];
+  setDismissed: (ids: string[]) => void;
+}) {
+  const sortedIdeas = sortIdeas(snapshot.ideas.filter((idea) => idea.source !== "user_defined"), sortBy);
+  if (!sortedIdeas.length) return <p>No AI suggestions are available for this analysis.</p>;
+  return (
+    <section className="border-y border-[var(--rp-border)] py-4" aria-label="AI suggestions">
+      <div className="flex flex-wrap items-center justify-between gap-3 py-4">
+        <p className="text-xs text-[var(--rp-muted)]">Use any ideas you like or skip them all. Ratings are preliminary estimates.</p>
         <select
+          aria-label="Sort AI suggestions by estimate"
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as IdeaSortBy)}
           className="px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer"
@@ -182,48 +209,24 @@ export function IdeationStage({ snapshot, busy, onSelectIdea }: Props) {
             color: "var(--rp-ink)",
           }}
         >
-          <option value="default">Sort: Default (4 Orthogonal Dimensions)</option>
-          <option value="novelty">Sort: Highest Novelty</option>
-          <option value="feasibility">Sort: Highest Feasibility</option>
-          <option value="evidence_strength">Sort: Strongest Evidence</option>
-          <option value="risk_asc">Sort: Lowest Risk First</option>
+          <option value="default">Original order</option>
+          <option value="novelty">Estimated novelty</option>
+          <option value="feasibility">Estimated feasibility</option>
+          <option value="evidence_strength">Estimated evidence strength</option>
+          <option value="risk_asc">Estimated risk (lowest first)</option>
         </select>
       </div>
 
-      {needsLiveConsent && (
-        <label
-          className="flex items-start gap-2.5 p-3.5 rounded-xl border text-xs cursor-pointer"
-          style={{
-            backgroundColor: "var(--rp-surface)",
-            borderColor: "var(--rp-border-strong)",
-          }}
-        >
-          <input
-            type="checkbox"
-            checked={consentChecked}
-            onChange={(e) => setConsentChecked(e.target.checked)}
-            className="mt-0.5"
-          />
-          <span>
-            <strong className="inline-flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-[var(--rp-accent)]" />
-              Live Stage 5 Consent (L-22):
-            </strong>{" "}
-            Allow sending upload-derived analysis/text to{" "}
-            <code className="font-mono-code">
-              {snapshot.api_health.llm_provider}/{snapshot.api_health.llm_model}
-            </code>{" "}
-            when generating a new research plan.
-          </span>
-        </label>
+      {dismissed.length > 0 && (
+        <button type="button" className="rp-idea-action mb-3" onClick={() => setDismissed([])}>
+          Restore dismissed suggestions ({dismissed.length})
+        </button>
       )}
-
-      {/* 2x2 Idea Cards */}
       <div className="rp-ideas-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
         {sortedIdeas.map((idea) => {
+          if (dismissed.includes(idea.idea_id)) return null;
           const hasPlan = Boolean(snapshot.research_plans_by_idea_id[idea.idea_id]);
           const pa = idea.prior_art;
-          const blockNewLive = needsLiveConsent && !hasPlan && !consentChecked;
 
           return (
             <div
@@ -239,6 +242,7 @@ export function IdeationStage({ snapshot, busy, onSelectIdea }: Props) {
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--rp-accent-soft)] text-[var(--rp-accent)] border border-[var(--rp-border-strong)]">
                   {idea.dimension_label}
                 </span>
+                <span className="rp-origin">AI-generated</span>
               </div>
 
               <h3 className="font-serif-editorial text-lg font-bold leading-snug">{idea.title}</h3>
@@ -249,12 +253,12 @@ export function IdeationStage({ snapshot, busy, onSelectIdea }: Props) {
               </div>
 
               <details className="rp-idea-details text-xs">
-                <summary>Assessment and reasoning</summary>
+                <summary>AI estimates and reasoning</summary>
                 <div className="flex flex-wrap gap-1.5 mt-3">
                   <RatingBadge label="Novelty" value={idea.scores.novelty} />
                   <RatingBadge label="Feasibility" value={idea.scores.feasibility} />
                   <RatingBadge label="Evidence" value={idea.scores.evidence_strength} />
-                  <RatingBadge label="Risk" value={idea.scores.risk} invertGood />
+                  <RatingBadge label="Risk" value={idea.scores.risk} />
                 </div>
                 <div className="space-y-2 mt-3 text-[var(--rp-muted)] leading-relaxed">
                   <p><strong className="text-[var(--rp-ink)]">Research Gap:</strong> {idea.research_gap}</p>
@@ -282,11 +286,12 @@ export function IdeationStage({ snapshot, busy, onSelectIdea }: Props) {
               >
                 <summary className="flex flex-wrap items-center justify-between gap-2 cursor-pointer">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--rp-muted)]">Prior-art check</span>
-                  <OverlapBadge level={pa?.overlap_level ?? "unknown"} />
+                  Compare methods
                 </summary>
 
                 {pa ? (
                   <>
+                    <OverlapBadge level={pa.overlap_level} />
                     <p><strong>Remaining Difference:</strong> {pa.remaining_difference}</p>
                     <p className="text-[var(--rp-muted)]">{pa.novelty_risk_rationale}</p>
 
@@ -352,20 +357,17 @@ export function IdeationStage({ snapshot, busy, onSelectIdea }: Props) {
                 )}
               </details>
 
-              <button
-                type="button"
-                disabled={busy || blockNewLive}
-                onClick={() => onSelectIdea(idea.idea_id, consentChecked)}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold cursor-pointer transition-opacity hover:opacity-90 disabled:opacity-50"
-                style={{ backgroundColor: "var(--rp-accent)", color: "var(--rp-accent-fg)" }}
-              >
-                {hasPlan ? "View Generated Research Plan" : "Generate Research Plan for This Idea"}
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button type="button" className="rp-idea-action" disabled={busy}
+                  onClick={() => setDismissed([...dismissed, idea.idea_id])}>
+                  Dismiss suggestion
+                </button>
+                <PlanAction snapshot={snapshot} busy={busy} onSelectIdea={onSelectIdea} idea={idea} />
+              </div>
             </div>
           );
         })}
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,9 +1,13 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from api import server
 from models.schemas import Paper
 from services.config import AppConfig
 from services.custom_idea_assessment import assess_custom_idea, Review
+from test_api import offline_asgi
+
+pytestmark = pytest.mark.usefixtures("offline_asgi")
 
 
 def session(client, mode):

@@ -44,7 +44,8 @@ export function EvidenceStage({
   ).length;
   const missingCount = snapshot.key_paper_ids.length - fullCount;
   const isCached = snapshot.run_mode === "cached_demo";
-  const needsConsent = snapshot.has_uploaded_evidence && (!isCached || !snapshot.cached_evidence_matches);
+  const analyzed = Boolean(snapshot.direction_synthesis);
+  const needsConsent = !analyzed && snapshot.has_uploaded_evidence && (!isCached || !snapshot.cached_evidence_matches);
 
   const handleTogglePaper = (pid: string) => {
     setDraftKeyIds((prev) =>
@@ -343,6 +344,10 @@ export function EvidenceStage({
           </button>
         </div>
 
+        <p className="text-sm">
+          After reviewing the analysis, you can draft your own idea or explore AI suggestions.
+        </p>
+
         {needsConsent && (
           <label
             className="flex items-start gap-2.5 p-3 rounded-xl border text-xs cursor-pointer"
@@ -366,12 +371,12 @@ export function EvidenceStage({
               <code className="font-mono-code">
                 {snapshot.api_health.llm_provider}/{snapshot.api_health.llm_model}
               </code>{" "}
-              for Stage 4 analysis. Raw PDF bytes and filenames are never sent or exported.
+              for paper analysis and idea generation. Raw PDF bytes and filenames are never sent or exported.
             </span>
           </label>
         )}
 
-        {isCached && !snapshot.cached_evidence_matches ? (
+        {!analyzed && isCached && !snapshot.cached_evidence_matches ? (
           <div className="flex flex-wrap gap-2.5">
             <button
               type="button"
@@ -407,7 +412,7 @@ export function EvidenceStage({
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-opacity hover:opacity-90 disabled:opacity-50"
               style={{ backgroundColor: "var(--rp-accent)", color: "var(--rp-accent-fg)" }}
             >
-              {busy ? "Analyzing & Generating 4 Ideas…" : "Continue to Deep Analysis & 4 Ideas"}
+              {analyzed ? "Return to research ideas" : busy ? "Analyzing papers…" : isCached ? "Open example analysis" : "Analyze papers and continue"}
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

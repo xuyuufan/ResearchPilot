@@ -47,49 +47,14 @@ export function EvidenceBadge({ level }: { level: EvidenceLevel }) {
 }
 
 export function OverlapBadge({ level }: { level: OverlapLevel }) {
-  const styles: Record<OverlapLevel, { bg: string; fg: string; bd: string; label: string }> = {
-    low: { bg: "var(--rp-green-bg)", fg: "var(--rp-green-fg)", bd: "var(--rp-green-bd)", label: "Prior-art overlap: Low" },
-    medium: { bg: "var(--rp-amber-bg)", fg: "var(--rp-amber-fg)", bd: "var(--rp-amber-bd)", label: "Prior-art overlap: Medium" },
-    high: { bg: "var(--rp-red-bg)", fg: "var(--rp-red-fg)", bd: "var(--rp-red-bd)", label: "Prior-art overlap: High" },
-    unknown: { bg: "var(--rp-surface-muted)", fg: "var(--rp-muted)", bd: "var(--rp-border)", label: "Prior-art overlap: Unknown" },
-  };
-  const s = styles[level];
-  return (
-    <span
-      className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border"
-      style={{ backgroundColor: s.bg, color: s.fg, borderColor: s.bd }}
-    >
-      {s.label}
-    </span>
-  );
+  return <span className="rp-origin">Preliminary overlap: {level}</span>;
 }
 
-export function RatingBadge({
-  label,
-  value,
-  invertGood = false,
-}: {
+export function RatingBadge({ label, value }: {
   label: string;
   value: RatingLevel | DifficultyLevel;
-  invertGood?: boolean;
 }) {
-  const isGood = invertGood ? value === "low" : value === "high";
-  const isWarn = value === "medium";
-  const isBad = invertGood ? value === "high" : false;
-
-  const style = isGood
-    ? { backgroundColor: "var(--rp-green-bg)", color: "var(--rp-green-fg)", borderColor: "var(--rp-green-bd)" }
-    : isBad
-    ? { backgroundColor: "var(--rp-red-bg)", color: "var(--rp-red-fg)", borderColor: "var(--rp-red-bd)" }
-    : isWarn
-    ? { backgroundColor: "var(--rp-amber-bg)", color: "var(--rp-amber-fg)", borderColor: "var(--rp-amber-bd)" }
-    : { backgroundColor: "var(--rp-surface-muted)", color: "var(--rp-muted)", borderColor: "var(--rp-border)" };
-
-  return (
-    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border" style={style}>
-      {label}: {value.charAt(0).toUpperCase() + value.slice(1)}
-    </span>
-  );
+  return <span className="rp-origin">{label}: {value}</span>;
 }
 
 export function EvidenceRefsList({

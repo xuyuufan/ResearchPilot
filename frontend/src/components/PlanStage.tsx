@@ -16,7 +16,7 @@ export function PlanStage({
   onExportJson,
   onExportMarkdown,
 }: Props) {
-  const [checkedSteps, setCheckedSteps] = useState<Record<number, boolean>>({ 0: true });
+  const [checkedSteps, setCheckedSteps] = useState<Record<number, boolean>>({});
 
   const plan = snapshot.selected_idea_id
     ? snapshot.research_plans_by_idea_id[snapshot.selected_idea_id]
@@ -30,6 +30,7 @@ export function PlanStage({
     );
   }
 
+  const idea = snapshot.ideas.find((item) => item.idea_id === plan.idea_id);
   const toggleStep = (idx: number) => {
     setCheckedSteps((prev) => ({ ...prev, [idx]: !prev[idx] }));
   };
@@ -43,7 +44,7 @@ export function PlanStage({
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer bg-[var(--rp-surface)] border-[var(--rp-border)]"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          Back to Idea Portfolio
+          Back to ideas and draft
         </button>
 
         <div className="flex flex-wrap gap-2 text-xs">
@@ -79,14 +80,22 @@ export function PlanStage({
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-widest text-[var(--rp-accent)]">
-              Research plan
+              {snapshot.run_mode === "cached_demo" ? "Example plan" : "Suggested plan"} &middot; {idea?.source === "user_defined" ? "User-defined" : "AI-generated"} idea
             </div>
             <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold mt-0.5">
               {plan.idea_title}
             </h1>
           </div>
-          <RatingBadge label="Difficulty" value={plan.estimated_difficulty} invertGood />
+          <RatingBadge label="Estimated difficulty" value={plan.estimated_difficulty} />
         </div>
+        {idea?.source === "user_defined" && (
+          <div className="text-sm whitespace-pre-wrap [overflow-wrap:anywhere]">
+            <strong>Your submitted idea</strong>
+            <p>{idea.original_idea.description}</p>
+            {idea.original_idea.constraints && <p>Constraints: {idea.original_idea.constraints}</p>}
+          </div>
+        )}
+        <p className="text-sm">Review the proposed steps against your question. No experiments have been run here.</p>
         <p className="text-xs text-[var(--rp-muted)]">{plan.difficulty_rationale}</p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs">
@@ -181,7 +190,7 @@ export function PlanStage({
           className="rounded-2xl p-4 border space-y-2.5"
           style={{ backgroundColor: "var(--rp-surface)", borderColor: "var(--rp-border)" }}
         >
-          <h2 className="font-serif-editorial text-base font-bold">Recommended Baselines</h2>
+          <h2 className="font-serif-editorial text-base font-bold">Possible baselines</h2>
           <ul className="space-y-2">
             {plan.recommended_baselines.map((b, idx) => (
               <li key={idx} className="leading-relaxed">

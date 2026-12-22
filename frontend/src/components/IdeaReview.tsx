@@ -1,24 +1,13 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
-import { requestJson } from "../api/client";
-import type { SessionSnapshot } from "../types/api";
-
-type Result = {
-  titles: Record<string, string>;
-  review: {
-    original: string;
-    constraints: string[];
-    questions: string[];
-    suggestions: string[];
-    warnings: string[];
-    comparisons: { paper_id: string; source_sentence: string; comparison: string }[];
-  };
-};
+import { requestJson, reviewDraft } from "../api/client";
+import type { ReviewResult, SessionSnapshot } from "../types/api";
+import { ReviewFeedback } from "./ReviewFeedback";
 
 export function IdeaReview({ snapshot, busy }: { snapshot: SessionSnapshot; busy: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const demo = snapshot.run_mode === "cached_demo";
-  const [result, setResult] = useState<Result>();
+  const [result, setResult] = useState<ReviewResult>();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [draft, setDraft] = useState({ original: "", keywords: "", constraints: "" });
@@ -28,16 +17,9 @@ export function IdeaReview({ snapshot, busy }: { snapshot: SessionSnapshot; busy
     setLoading(true);
     setError("");
     try {
-      const constraints = draft.constraints.split("\n").map(line => line.trim()).filter(Boolean);
-      if (!demo && (constraints.length > 10 || constraints.some(line => line.length > 300))) {
-        throw new Error("Use up to 10 constraints, each under 301 characters.");
-      }
       setResult(await (demo
-        ? requestJson<Result>("/api/idea-review/example")
-        : requestJson<Result>(`/api/sessions/${encodeURIComponent(snapshot.session_id)}/idea-review`, {
-            method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ ...draft, constraints }),
-          })));
+        ? requestJson<ReviewResult>("/api/idea-review/example")
+        : reviewDraft(snapshot.session_id, draft)));
       dialog.current?.scrollTo(0, 0);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not load feedback. Please try again.");
@@ -47,7 +29,7 @@ export function IdeaReview({ snapshot, busy }: { snapshot: SessionSnapshot; busy
   }
 
   return <>
-    <button type="button" className="mt-7 inline-flex items-center gap-2 font-medium text-blue-800 hover:underline"
+    <button type="button" className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/50 px-5 py-2 font-medium text-white hover:bg-white/10 cursor-pointer"
       disabled={busy} onClick={() => {
         dialog.current?.showModal();
         if (demo && !result && !loading) void run();
@@ -94,19 +76,7 @@ export function IdeaReview({ snapshot, busy }: { snapshot: SessionSnapshot; busy
             {review.constraints.length > 0 && <h4 className="mt-3 font-semibold">Constraints</h4>}
             {review.constraints.map((c,i) => <p key={i}>{c}</p>)}
           </div>
-          {([["Questions to consider", review.questions], ["Optional changes", review.suggestions]] as const).map(([title,items]) =>
-            <section key={title}><h3 className="text-lg font-semibold">{title}</h3>
-              <ul className="list-disc pl-5 space-y-2">{items.map((item,i) => <li key={i}>{item}</li>)}</ul>
-            </section>)}
-          <section><h3 className="text-lg font-semibold">Check the evidence</h3>
-            <p>Compare each suggestion with the source before drawing conclusions.</p>
-            {review.warnings.map((w,i) => <p className="text-amber-800" key={i}>{w}</p>)}
-            {review.comparisons.map((c,i) => <div key={i} className="mt-4 border-l-2 border-blue-300 pl-4 space-y-2">
-              <strong>{result.titles[c.paper_id]} · {c.paper_id}</strong>
-              <blockquote className="italic text-slate-600">{c.source_sentence}</blockquote>
-              <p>{c.comparison}</p>
-            </div>)}
-          </section>
+          <ReviewFeedback result={result} />
           {!demo && <button className="rp-primary-action" onClick={() => setResult(undefined)}>Edit my draft</button>}
         </>}
       </div>

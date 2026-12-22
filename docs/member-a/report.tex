@@ -1,0 +1,47 @@
+% Copy each block into the corresponding part of the group report.
+% Keep the existing Section 2 between the two numbered sections.
+% The figure uses \usepackage{graphicx} in the preamble.
+% Put interaction-workflow.pdf beside the main .tex file.
+% If your template already has the headings, replace them or copy only the prose.
+
+\section*{Abstract}
+Turning a broad interest into a research question requires choices about what to vary, what to measure and which constraints to keep. ResearchPilot helps students explore these choices through a literature map, evidence summaries, alternative ideas and optional experiment plans. We compared ResearchPilot with a baseline language model using five complete pairs of questionnaire responses. On a five-point scale, participants rated creativity support higher with ResearchPilot (4.67 versus 3.93) but reported less autonomy (3.40 versus 4.80). Mean ratings for idea development were identical (4.40). These self-reports suggest that seeing more possibilities can coexist with feeling less control. We therefore revised the interface to let users draft a question before viewing suggestions. The pilot did not evaluate this revision.
+
+% End of abstract.
+
+\section{Introduction and Project Aims}
+
+\subsection{Motivation and Problem Definition}
+A student interested in retrieval-augmented generation might ask whether a question-answering system can retrieve less often. Suppose a model suggests stopping the search once successive queries return the same documents. This sounds testable, yet it leaves one decision implicit. Does the student want to avoid the first retrieval call or reduce the number of subsequent calls? A stopping rule based on repeated documents can only address the latter. The distinction changes which information the system can use and what the experiment should count.
+
+A detailed proposal can make such decisions easy to overlook. Once a tool supplies a method, a dataset and a metric, the student may start refining the proposed experiment before deciding whether it answers the question that motivated the project.
+
+\subsection{Target Users and Creative Activity}
+ResearchPilot targets computer science and AI students and early-stage researchers who have a topic but are still deciding what to investigate. The creative work involves finding alternative explanations, connecting observations across papers and narrowing a question under practical constraints. For example, a student might keep the generator and retriever fixed to isolate the effect of a routing decision. Explaining that choice is part of developing the idea.
+
+\subsection{Research Aim and Contributions}
+We ask how a tool can broaden the set of possibilities students consider while preserving their control over the final question. ResearchPilot connects a navigable map of research directions to the papers behind each direction. It lets students compare candidate questions with prior work and decide whether to pursue an experiment. We also examine perceived creativity support, idea development and autonomy separately, since a tool may help students discover alternatives while making them feel less free to reject them.
+
+% Keep the group's Background and Related Work here.
+
+\section{System Design}
+
+\subsection{Design Principles}
+We designed the interface around three decisions users make during ideation. Which branch is worth exploring? How much does the available evidence support a claim? Which parts of a proposal should survive revision? The Living Research Tree keeps neighbouring directions visible while users inspect a branch. Evidence labels distinguish full text, abstracts and metadata so that readers can judge how much detail was available for a comparison.
+
+\subsection{Human--AI Interaction Workflow}
+Users enter a topic, choose a branch and inspect its key papers (Figure~\ref{fig:rp-interaction}). They can change the selection, upload a missing PDF or continue with limited evidence. At this point they can write a question before requesting analysis. Analysis still produces four suggestions alongside a synthesis of methods, limitations and open questions. The revised interface keeps the cards collapsed until users choose to compare them.
+
+Each card separates the proposed intervention from its supporting references. In the earlier interface illustrated in Section~5, a coloured overlap label appeared before the explanation. The revision places the estimate inside the comparison alongside the remaining difference. Users can inspect the distinction before deciding how much weight to give the estimate.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{interaction-workflow.pdf}
+  \caption{ResearchPilot interaction workflow. Users can stop with a local draft. The dashed route requires the custom assessment service.}
+  \label{fig:rp-interaction}
+\end{figure}
+
+\subsection{User Agency and Creative Freedom}
+The editor accepts a title, a question and optional constraints without requiring a category. Users can revise their text, restore the first saved version and return to the papers. Source labels distinguish user drafts from generated suggestions. Planning requires a separate confirmation, and users can cancel or return from a proposed plan.
+
+Local drafting works in the cached demo. We tested the live feedback interface with simulated server responses. Users can dismiss feedback, and editing a draft removes the previous assessment from view. End-to-end assessment and planning for user-defined ideas still require integration with the live service. Whether these changes improve perceived autonomy remains an open question.

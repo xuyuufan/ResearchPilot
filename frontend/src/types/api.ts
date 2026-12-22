@@ -208,7 +208,42 @@ export interface IdeaScores {
   risk: RatingLevel;
 }
 
+export interface ReviewDraft {
+  original: string;
+  keywords: string;
+  constraints: string;
+}
+
+export interface ReviewResult {
+  titles: Record<string, string>;
+  review: {
+    original: string;
+    constraints: string[];
+    questions: string[];
+    suggestions: string[];
+    warnings: string[];
+    evidence_status: "needs_human_review" | "unknown";
+    comparisons: {
+      paper_id: string;
+      sentence_index: number;
+      source_sentence: string;
+      comparison: string;
+    }[];
+  };
+}
+
+// Only a server-registered idea can be planned. A ReviewResult has no idea ID.
+export interface CustomIdea {
+  source: "user_defined";
+  idea_id: string;
+  direction_id: string;
+  title: string;
+  original_idea: { title: string; description: string; constraints: string };
+}
+
 export interface IdeaCard {
+  // Cached sessions predate source labels.
+  source?: "ai_generated";
   idea_id: string;
   direction_id: string;
   dimension: InnovationDimension;
@@ -318,7 +353,7 @@ export interface SessionSnapshot {
   key_paper_ids: string[];
   fulltext_results: Record<string, FullTextAcquisitionResult>;
   direction_synthesis: DirectionSynthesis | null;
-  ideas: IdeaCard[];
+  ideas: (IdeaCard | CustomIdea)[];
   selected_idea_id: string | null;
   research_plans_by_idea_id: Record<string, ResearchPlan>;
   warnings: string[];
