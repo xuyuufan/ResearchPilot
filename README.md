@@ -112,10 +112,12 @@ ResearchPilot/
 
 | Member | Main Contributions |
 | --- | --- |
-| Dixin Deng | Refined the user interface and presented the validation and export workflow. Prepared Sections 2 and 5 of the report, including the comparison of the two cases and the discussion of how overlap labels might influence students' choices. Used Codex to help implement the standalone assessment module and its tests. |
+| Dixin Deng | UI design and refinement, development of a standalone research idea assessment module, prompt engineering, prior-art and evidence verification, automated testing, literature review, case study design and analysis, and report writing. |
 | Yue Dai | Frontend code modifications, user study design, questionnaire development, data analysis, visualization, evaluation documentation and report writing. |
 | Sharon Huang | |
 | Yufan Xu | |
+
+Dixin Deng used Codex to help implement the standalone assessment module and its tests.
 
 All group members contributed to project discussions, system refinement and final report preparation. The development history is documented in the Git commit history.
 
