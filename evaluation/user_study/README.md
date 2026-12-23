@@ -27,7 +27,7 @@ Item C9 was reverse-scored when calculating user autonomy. Higher scores indicat
 | `dimension_summary.csv` | Dimension-level descriptive statistics |
 | `item_summary.csv` | Item-level descriptive statistics |
 | `paired_differences.csv` | Individual paired differences |
-| `dimension_comparison.pdf` / `.png` | Comparison across the five evaluation dimensions |
+| `dimension_comparison.pdf`| Comparison across the five evaluation dimensions |
 | `item_differences.pdf` | Item-level paired differences |
 | `paired_changes.pdf` | Individual changes in creativity support and user autonomy |
 
