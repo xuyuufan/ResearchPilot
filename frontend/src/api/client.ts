@@ -418,11 +418,13 @@ export async function runPlanStream(
   sessionId: string,
   ideaId: string,
   allowUploadedTextToLlm: boolean,
-  onEvent: (event: StreamEvent) => void
+  onEvent: (event: StreamEvent) => void,
+  checkPriorArt = false
 ): Promise<SessionSnapshot> {
   return streamPostJson<SessionSnapshot>(
     `/api/sessions/${encodeURIComponent(sessionId)}/plan/stream`,
     {
+      ...(checkPriorArt ? { check_prior_art: true } : {}),
       idea_id: ideaId,
       allow_uploaded_text_to_llm: Boolean(allowUploadedTextToLlm),
     },

@@ -448,7 +448,7 @@ export default function App() {
       setSnapshot(next);
     });
 
-  const handleSelectIdea = (ideaId: string, allowConsent: boolean) => {
+  const handleSelectIdea = (ideaId: string, allowConsent: boolean, checkPriorArt = false) => {
     const existing = snapshot?.research_plans_by_idea_id[ideaId];
     if (snapshot?.run_mode === "live" && !existing) {
       const ideaObj = snapshot.ideas.find((item) => item.idea_id === ideaId);
@@ -456,7 +456,7 @@ export default function App() {
         ideaObj?.source === "user_defined" ? "Drafting a plan for your idea" : "Drafting a research plan",
         "Designing baselines, ablations & smoke test",
         async (sid, onEvent) => {
-          const next = await runPlanStream(sid, ideaId, allowConsent, onEvent);
+          const next = await runPlanStream(sid, ideaId, allowConsent, onEvent, checkPriorArt);
           setSnapshot(next);
           setViewStage(5);
         }

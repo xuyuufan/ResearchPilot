@@ -29,6 +29,7 @@ from models.schemas import (
     ResearchDirection, ResearchLandscape, ResearchPilotError, ResearchPlan, RunMode,
     ServiceError, SessionBundle, WorkflowStage,
 )
+from services.prior_art import run_prior_art_check
 from services.config import AppConfig, get_api_health, load_config
 from services.custom_idea_assessment import assess_custom_idea
 from services.paper_search import search_papers
@@ -117,6 +118,7 @@ class Ideate(_Body):
 
 
 class Plan(_Body):
+    check_prior_art: StrictBool = False
     idea_id: str
     allow_uploaded_text_to_llm: StrictBool = False
 
@@ -697,10 +699,16 @@ def create_app(
                     request_config = _request_llm_config(
                         _effective_config(session, config), state, body.allow_uploaded_text_to_llm,
                     )
+                    if body.check_prior_art and idea.source == "user_defined" and idea.prior_art is None:
+                        seeds = {pid: state["rp_papers_by_id"][pid] for pid in synthesis.analyzed_paper_ids
+                                 if pid in state["rp_papers_by_id"]}
+                        assessment = run_prior_art_check(idea, seeds, request_config)
+                        idea = idea.model_copy(update={"prior_art": assessment})
                     result = run_stage5_generate_plan(
                         idea, synthesis, state["rp_papers_by_id"], state["rp_fulltext_results"], request_config,
                     )
             state.update(
+                rp_ideas=[idea if item.idea_id == idea.idea_id else item for item in state["rp_ideas"]],
                 rp_selected_idea_id=body.idea_id, rp_current_stage=WorkflowStage.RESEARCH_PLAN,
                 rp_research_plans_by_idea_id={**state["rp_research_plans_by_idea_id"], body.idea_id: result},
             )

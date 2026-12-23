@@ -39,6 +39,15 @@ def export_research_plan_markdown(bundle: SessionBundle, idea_id: str) -> str:
     ]
     if idea and idea.source == "user_defined" and idea.original_idea["constraints"]:
         lines.extend(["## Original constraints", "", idea.original_idea["constraints"], ""])
+    if idea and idea.source == "user_defined" and idea.prior_art:
+        check = idea.prior_art
+        lines.extend(["## Prior-art comparison", "", f"Overlap: {check.overlap_level.value}",
+                      check.novelty_confidence_note, "", check.novelty_risk_rationale,
+                      check.remaining_difference, ""])
+        for work in check.closest_works:
+            lines.append(f"- {work.title} ({work.paper_id}) — {work.overlap_summary} / {work.key_difference}")
+        lines.extend(f"- {warning}" for warning in check.warnings)
+        lines.append("")
     lines.extend(["## Hypothesis", "", plan.hypothesis, "", "## Recommended baselines", ""])
     for baseline in plan.recommended_baselines:
         reference = f" ({baseline.paper_id})" if baseline.paper_id else ""

@@ -155,3 +155,40 @@ def test_generated_plan_keeps_the_exact_user_question(monkeypatch):
     )
     assert plan.research_question == original["description"]
     assert plan.hypothesis == "A proposed testable hypothesis"
+
+
+@pytest.mark.parametrize("enabled", [False, True])
+def test_custom_prior_art_is_opt_in_and_saved_once(monkeypatch, enabled):
+    store = SessionStore()
+    calls = []
+
+    def check(idea, papers, config):
+        calls.append(idea.idea_id)
+        assert set(papers) == set(demo.direction_synthesis.analyzed_paper_ids)
+        return demo.ideas[0].prior_art.model_copy(update={"idea_id": idea.idea_id})
+
+    def generate(idea, *_):
+        assert (idea.prior_art is not None) == enabled
+        return demo.research_plans_by_idea_id["idea_1"].model_copy(update={
+            "idea_id": idea.idea_id, "idea_title": idea.title, "research_question": idea.research_question,
+        })
+
+    monkeypatch.setattr(server, "run_prior_art_check", check)
+    monkeypatch.setattr(server, "run_stage5_generate_plan", generate)
+    with TestClient(server.create_app(config=AppConfig(llm_api_key="test-key"), store=store)) as client:
+        url, demo = _session(client, store)
+        original = {"title": "Budget", "description": "Reduce calls?", "constraints": "Fixed retriever"}
+        sid = client.post(f"{url}/ideas/custom", json=original).json()["selected_idea_id"]
+        assert not calls
+        body = {"idea_id": sid, "check_prior_art": enabled}
+        assert client.post(f"{url}/plan", json={**body, "check_prior_art": "true"}).status_code == 422
+        for _ in range(2):
+            response = client.post(f"{url}/plan", json=body)
+            assert response.status_code == 200, response.text
+        assert calls == ([sid] if enabled else [])
+        bundle = SessionBundle.model_validate_json(client.get(f"{url}/export/json").content)
+        own = next(i for i in bundle.ideas if i.idea_id == sid)
+        assert own.original_idea == original
+        assert (own.prior_art is not None) == enabled
+        md = client.get(f"{url}/export/markdown", params={"idea_id": sid}).text
+        assert ("## Prior-art comparison" in md) == enabled

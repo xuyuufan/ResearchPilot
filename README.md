@@ -24,6 +24,14 @@ This feature was introduced in response to user evaluation findings to better su
 
 Select Review my own idea on the home screen to access this feature. Cached Demo Mode provides a recorded example, while Live Mode supports the assessment of new research ideas.
 
+### Planning from a confirmed draft
+
+In Live mode, confirm a draft in Stage 4 and choose whether to generate a plan. **Check prior art before planning** is off by default. Enabling it sends the title and question (up to 300 characters per query) to literature search providers. The model receives the idea including constraints and shortlisted abstracts for comparison. The check can add latency and model usage. If you skip it, the plan still uses your confirmed idea and the selected evidence.
+
+Both planning endpoints accept the optional boolean `check_prior_art`. A saved plan is reused without another search. The Stage 5 view and Markdown export show the comparison when requested. An unknown overlap does not establish novelty. The home-page reviewer remains separate.
+
+See the [Implementation section](docs/member-b/report.tex) and [architecture diagram](docs/member-b/architecture.pdf).
+
 ## Quick Start
 
 ### 1. Backend Setup (Python 3.12+)
@@ -123,7 +131,9 @@ ResearchPilot/
 | Dixin Deng | UI design and refinement, development of a standalone research idea assessment module, prompt engineering, prior-art and evidence verification, automated testing, literature review, case study design and analysis, and report writing. |
 | Yue Dai | Frontend code modifications and UI maintenance, user study design, questionnaire development, data analysis, visualization, evaluation documentation, README maintenance and report writing.|
 | Sharon Huang | |
-| Yufan Xu | |
+| Yufan Xu | Initial ResearchPilot MVP (FastAPI, SSE progress, retrieval configuration and React interface), integration of the draft review module, optional prior-art checks for user-defined plans, export and regression tests, architecture diagram and Implementation section. |
+
+Yufan Xu used ChatGPT and Codex to assist with code review, integration, implementation, test design, the architecture diagram and drafting the Implementation section.
 
 Dixin Deng used Codex to help implement the standalone assessment module and its tests.
 
