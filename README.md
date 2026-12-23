@@ -121,7 +121,7 @@ ResearchPilot/
 | Member | Main Contributions |
 | --- | --- |
 | Dixin Deng | UI design and refinement, development of a standalone research idea assessment module, prompt engineering, prior-art and evidence verification, automated testing, literature review, case study design and analysis, and report writing. |
-| Yue Dai | Frontend code modifications, user study design, questionnaire development, data analysis, visualization, evaluation documentation and report writing. |
+| Yue Dai | Frontend code modifications and UI maintenance, user study design, questionnaire development, data analysis, visualization, evaluation documentation, README maintenance and report writing.|
 | Sharon Huang | |
 | Yufan Xu | |
 
