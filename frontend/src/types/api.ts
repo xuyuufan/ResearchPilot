@@ -237,6 +237,7 @@ export interface ReviewResult {
 // Only a server-registered idea can be planned. A ReviewResult has no idea ID.
 export interface CustomIdea {
   source: "user_defined";
+  prior_art?: PriorArtAssessment | null;
   idea_id: string;
   direction_id: string;
   title: string;
