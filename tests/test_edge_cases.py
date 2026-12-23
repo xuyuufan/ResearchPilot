@@ -232,10 +232,13 @@ def test_loophole_06_json_retries_and_provider_extensions(monkeypatch, provider)
     config = AppConfig(llm_api_key="test-key", llm_provider=provider)
     assert llm_client.call_llm_json("Return json", "Try", Output, thinking=True, config=config).answer == 7
     assert len(sent) == 3
-    for request in sent:
+    for index, request in enumerate(sent):
         assert request["response_format"] == {"type": "json_object"}
         assert request["max_tokens"] == s.LLM_MAX_TOKENS_THINKING
-        if provider == "deepseek":
+        if provider == "deepseek" and index == 2:
+            assert request["extra_body"]["thinking"]["type"] == "disabled"
+            assert "reasoning_effort" not in request
+        elif provider == "deepseek":
             assert request["extra_body"]["thinking"]["type"] == "enabled"
             assert request["reasoning_effort"] == "max"
         else:
@@ -612,7 +615,11 @@ def test_loophole_24_streaming_llm_emits_thinking_and_writing(monkeypatch, inval
     assert [request["stream"] for request in calls] == [True, True, True]
     assert "finish_reason=length" in calls[1]["messages"][1]["content"]
     assert "Previous response was invalid" in calls[2]["messages"][1]["content"]
-    assert all(request["extra_body"] == {"thinking": {"type": "enabled"}} for request in calls)
+    assert calls[0]["extra_body"] == {"thinking": {"type": "enabled"}}
+    for retry in calls[1:]:
+        assert retry["extra_body"] == {"thinking": {"type": "disabled"}}
+        assert "reasoning_effort" not in retry
+        assert retry["max_tokens"] == calls[0]["max_tokens"]
 
     ordinary = llm_client.call_llm_json("Return json", "Try", Output, thinking=False, config=config)
     assert ordinary.answer == "ordinary response"
