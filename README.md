@@ -133,7 +133,7 @@ ResearchPilot/
 | Sharon Huang | |
 | Yufan Xu | Initial ResearchPilot MVP (FastAPI, SSE progress, retrieval configuration and React interface), integration of the draft review module, optional prior-art checks for user-defined plans, export and regression tests, architecture diagram and Implementation section. |
 
-Yufan Xu used ChatGPT and Codex to assist with code review, integration, implementation, test design, the architecture diagram and drafting the Implementation section.
+Yufan Xu used Gemini, ChatGPT and Codex to assist with code review, integration, test design, the architecture diagram and drafting the Implementation section.
 
 Dixin Deng used Codex to help implement the standalone assessment module and its tests.
 
