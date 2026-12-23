@@ -4,7 +4,8 @@ export function ReviewFeedback({ result }: { result: ReviewResult }) {
   const { review, titles } = result;
   return (
     <div className="space-y-4 text-sm leading-relaxed [overflow-wrap:anywhere]">
-      {([["Questions to consider", review.questions], ["Optional changes", review.suggestions]] as const)
+      {([["Questions to consider", review.questions], ["Optional changes", review.suggestions],
+        ["Feasibility to check", review.feasibility ?? []], ["Risks to check", review.risks ?? []]] as const)
         .map(([title, items]) => items.length > 0 && (
           <section key={title}>
             <h3 className="font-semibold mb-1">{title}</h3>

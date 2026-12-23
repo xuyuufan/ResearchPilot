@@ -77,7 +77,10 @@ export function IdeaReview({ snapshot, busy }: { snapshot: SessionSnapshot; busy
             {review.constraints.map((c,i) => <p key={i}>{c}</p>)}
           </div>
           <ReviewFeedback result={result} />
-          {!demo && <button className="rp-primary-action" onClick={() => setResult(undefined)}>Edit my draft</button>}
+          {!demo && <>
+            <p className="rounded-xl bg-blue-50 p-4">Choose which suggestions are useful, revise your question in your own words, then enter your revised topic in the main search field. The next search will generate new research directions.</p>
+            <button className="rp-primary-action" onClick={() => setResult(undefined)}>Edit my draft</button>
+          </>}
         </>}
       </div>
     </dialog>

@@ -40,7 +40,7 @@ export function IdeationStage({ path, onChoosePath, onBack, ...props }: EditorPr
   onChoosePath: (path: IdeaPath) => void;
   onBack: () => void;
 }) {
-  const { snapshot, busy, onSelectIdea } = props;
+  const { snapshot, busy, onSelectIdea, onConfirmIdea } = props;
   const [sortBy, setSortBy] = useState<IdeaSortBy>("default");
   const [dismissed, setDismissed] = useState<string[]>([]);
   const synthesis = snapshot.direction_synthesis;
@@ -70,7 +70,7 @@ export function IdeationStage({ path, onChoosePath, onBack, ...props }: EditorPr
       {!path && <EvidenceSummary synthesis={synthesis} />}
       {path === "draft" && <IdeaEditor {...props} />}
       {path === "suggestions" && (
-        <Suggestions snapshot={snapshot} busy={busy} onSelectIdea={onSelectIdea}
+        <Suggestions snapshot={snapshot} busy={busy} onSelectIdea={onSelectIdea} onConfirmIdea={onConfirmIdea}
           sortBy={sortBy} setSortBy={setSortBy} dismissed={dismissed} setDismissed={setDismissed} />
       )}
     </div>
@@ -186,7 +186,7 @@ function EvidenceSummary({ synthesis }: { synthesis: DirectionSynthesis }) {
   );
 }
 
-function Suggestions({ snapshot, busy, onSelectIdea, sortBy, setSortBy, dismissed, setDismissed }: PlanProps & {
+function Suggestions({ snapshot, busy, onSelectIdea, onConfirmIdea, sortBy, setSortBy, dismissed, setDismissed }: PlanProps & {
   sortBy: IdeaSortBy;
   setSortBy: (sort: IdeaSortBy) => void;
   dismissed: string[];
@@ -362,7 +362,8 @@ function Suggestions({ snapshot, busy, onSelectIdea, sortBy, setSortBy, dismisse
                   onClick={() => setDismissed([...dismissed, idea.idea_id])}>
                   Dismiss suggestion
                 </button>
-                <PlanAction snapshot={snapshot} busy={busy} onSelectIdea={onSelectIdea} idea={idea} />
+                <PlanAction snapshot={snapshot} busy={busy} onConfirmIdea={onConfirmIdea}
+                  onSelectIdea={onSelectIdea} idea={idea} />
               </div>
             </div>
           );

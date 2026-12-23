@@ -221,6 +221,8 @@ export interface ReviewResult {
     constraints: string[];
     questions: string[];
     suggestions: string[];
+    feasibility?: string[];
+    risks?: string[];
     warnings: string[];
     evidence_status: "needs_human_review" | "unknown";
     comparisons: {
@@ -239,6 +241,7 @@ export interface CustomIdea {
   direction_id: string;
   title: string;
   original_idea: { title: string; description: string; constraints: string };
+  research_question: string;
 }
 
 export interface IdeaCard {

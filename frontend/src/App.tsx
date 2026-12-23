@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { AlertTriangle } from "lucide-react";
 import {
   ApiError,
+  confirmCustomIdea,
+  confirmIdea,
   reviewDraft,
   clearRetrievalKeys,
   createSession,
@@ -430,6 +432,22 @@ export default function App() {
     }
   };
 
+  const handleConfirmIdea = (ideaId: string) => runAction(async (sid) => {
+    const next = await confirmIdea(sid, ideaId);
+    setSnapshot(next);
+  });
+
+  const handleConfirmCustomIdea = (draft: { title: string; description: string; constraints: string }) =>
+    runAction(async (sid) => {
+      const next = await confirmCustomIdea(sid, draft);
+      const confirmed = next.ideas.find((idea) => idea.source === "user_defined" &&
+        idea.idea_id === next.selected_idea_id && idea.original_idea.title === draft.title &&
+        idea.original_idea.description === draft.description &&
+        idea.original_idea.constraints === draft.constraints);
+      if (!confirmed) throw new Error("The confirmed idea did not match your draft. Your text is unchanged.");
+      setSnapshot(next);
+    });
+
   const handleSelectIdea = (ideaId: string, allowConsent: boolean) => {
     const existing = snapshot?.research_plans_by_idea_id[ideaId];
     if (snapshot?.run_mode === "live" && !existing) {
@@ -594,6 +612,8 @@ export default function App() {
                   draft={drafts[draftKey]}
                   onDraftChange={(value) => setDrafts((prev) => ({ ...prev, [draftKey]: value }))}
                   onAssess={handleAssess}
+                  onConfirmIdea={handleConfirmIdea}
+                  onConfirmDraft={handleConfirmCustomIdea}
                   onBack={() => setViewStage(3)}
                   onSelectIdea={handleSelectIdea}
                 />

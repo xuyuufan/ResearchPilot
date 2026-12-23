@@ -10,6 +10,7 @@ from queue import Empty, Queue
 from threading import Thread
 from time import monotonic
 from typing import Annotated, Literal
+from uuid import uuid4
 
 from fastapi import Depends, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -118,6 +119,16 @@ class Ideate(_Body):
 class Plan(_Body):
     idea_id: str
     allow_uploaded_text_to_llm: StrictBool = False
+
+
+class ConfirmIdea(_Body):
+    idea_id: str
+
+
+class CustomIdeaInput(_Body):
+    title: str = Field(default="", max_length=160)
+    description: str = Field(min_length=1, max_length=3000)
+    constraints: str = Field(default="", max_length=3000)
 
 
 class HealthResponse(BaseModel):
@@ -625,6 +636,45 @@ def create_app(
     @app.post("/api/sessions/{session_id}/ideate/stream", response_class=StreamingResponse)
     async def ideate_stream(session_id: str, body: Ideate = Ideate()) -> StreamingResponse:
         return _stream_response(lambda: ideate(session_id, body))
+
+    @app.post("/api/sessions/{session_id}/ideas/confirm")
+    def confirm_idea(session_id: str, body: ConfirmIdea) -> SessionSnapshot:
+        with store.access(session_id) as session:
+            state = session.state
+            if state["rp_direction_synthesis"] is None:
+                raise _http_error(409, "stage_not_ready", "Analyze the selected papers before confirming an idea.")
+            if not any(idea.idea_id == body.idea_id for idea in state["rp_ideas"]):
+                raise _http_error(400, "unknown_idea", "The idea is not in this session.")
+            state["rp_selected_idea_id"] = body.idea_id
+            state["rp_current_stage"] = WorkflowStage.IDEATION
+            return _snapshot(session, config)
+
+    @app.post("/api/sessions/{session_id}/ideas/custom")
+    def confirm_custom_idea(session_id: str, body: CustomIdeaInput) -> SessionSnapshot:
+        if not body.description.strip():
+            raise _http_error(400, "blank_idea", "Enter your research question before confirming it.")
+        with store.access(session_id) as session:
+            state = session.state
+            synthesis = state["rp_direction_synthesis"]
+            if synthesis is None or state["rp_selected_direction_id"] != synthesis.direction_id:
+                raise _http_error(409, "stage_not_ready", "Analyze the selected papers before confirming an idea.")
+            if state["rp_run_mode"] is not RunMode.LIVE:
+                raise _http_error(409, "live_required", "Switch to Live Mode to plan a user-defined idea.")
+            original = {"title": body.title, "description": body.description, "constraints": body.constraints}
+            existing = next((idea for idea in state["rp_ideas"] if idea.source == "user_defined"
+                             and idea.original_idea == original), None)
+            idea = existing or IdeaCard(
+                idea_id=f"custom_{uuid4().hex}", direction_id=synthesis.direction_id,
+                dimension="user_defined", dimension_label="User-defined", source="user_defined",
+                original_idea=original, title=body.title.strip() or body.description.strip().splitlines()[0][:80],
+                research_question=body.description, research_gap="", hypothesis="",
+                proposed_approach="", why_it_might_work="", supporting_evidence=[], scores=None,
+            )
+            if existing is None:
+                state["rp_ideas"] = [*state["rp_ideas"], idea]
+            state["rp_selected_idea_id"] = idea.idea_id
+            state["rp_current_stage"] = WorkflowStage.IDEATION
+            return _snapshot(session, config)
 
     @app.post("/api/sessions/{session_id}/plan")
     def plan(session_id: str, body: Plan) -> SessionSnapshot:

@@ -79,6 +79,25 @@ export async function reviewDraft(sessionId: string, draft: ReviewDraft): Promis
   return result;
 }
 
+export async function confirmIdea(sessionId: string, ideaId: string): Promise<SessionSnapshot> {
+  return requestJson<SessionSnapshot>(`/api/sessions/${encodeURIComponent(sessionId)}/ideas/confirm`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ idea_id: ideaId }),
+  });
+}
+
+export async function confirmCustomIdea(
+  sessionId: string,
+  idea: { title: string; description: string; constraints: string }
+): Promise<SessionSnapshot> {
+  return requestJson<SessionSnapshot>(`/api/sessions/${encodeURIComponent(sessionId)}/ideas/custom`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(idea),
+  });
+}
+
 export async function createSession(runMode?: RunMode): Promise<SessionSnapshot> {
   return requestJson<SessionSnapshot>("/api/sessions", {
     method: "POST",

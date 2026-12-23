@@ -11,7 +11,7 @@ const draft = {
 
 async function open(page: Page, { live = false, uploads = false, before = false, home = false } = {}) {
   const calls: { path: string; body: Record<string, unknown> }[] = [];
-  const snapshot = {
+  let snapshot: any = {
     ...demo, session_id: "test", run_mode: live ? "live" : "cached_demo",
     current_stage: home ? 1 : 4, cached_evidence_matches: true,
     papers_by_id: Object.fromEntries(demo.papers.map((p) => [p.paper_id, p])),
@@ -44,11 +44,24 @@ async function open(page: Page, { live = false, uploads = false, before = false,
     if (path === "/api/sessions/test/idea-review") {
       return route.fulfill({ json: { review, titles: { paper1: "A new search result" } } });
     }
+    if (path.endsWith("/ideas/confirm")) {
+      snapshot = { ...snapshot, selected_idea_id: String(body.idea_id) };
+      return route.fulfill({ json: snapshot });
+    }
+    if (path.endsWith("/ideas/custom")) {
+      snapshot = { ...snapshot, selected_idea_id: "custom-1", ideas: [...snapshot.ideas, {
+        source: "user_defined", idea_id: "custom-1", direction_id: demo.selected_direction_id,
+        title: String(body.title), research_question: String(body.description),
+        original_idea: { title: body.title, description: body.description, constraints: body.constraints },
+      }] };
+      return route.fulfill({ json: snapshot });
+    }
     if (path.endsWith("/plan") || path.endsWith("/plan/stream")) {
       const id = body.idea_id;
       const result = {
         ...snapshot, current_stage: 5, selected_idea_id: id,
-        research_plans_by_idea_id: { [id]: { ...demo.research_plans_by_idea_id.idea_1, idea_id: id, idea_title: demo.ideas[0].title } },
+        research_plans_by_idea_id: { [id]: { ...demo.research_plans_by_idea_id.idea_1,
+          idea_id: id, idea_title: snapshot.ideas.find((item) => item.idea_id === id)?.title ?? demo.ideas[0].title } },
       };
       return live ? route.fulfill({ contentType: "text/event-stream", body: "event: done\ndata: " + JSON.stringify(result) + "\n\n" })
         : route.fulfill({ json: result });
@@ -154,9 +167,13 @@ test("cached suggestions are optional and only an explicit confirmation opens an
   await expect(page.getByText(/Preliminary overlap/).first()).toBeHidden();
   await page.getByText("Compare methods").first().click();
   await expect(page.getByText(/Preliminary overlap/).first()).toBeVisible();
-  await button(page, "Consider a plan").first().click();
+  await button(page, "Choose this idea").first().click();
   await button(page, "Cancel").click();
   expect(calls.map((call) => call.path)).toEqual(["/api/sessions/test/ideate"]);
+  await button(page, "Choose this idea").first().click();
+  await expect(page.getByText(demo.ideas[0].research_question, { exact: true }).last()).toBeVisible();
+  await button(page, "Confirm this idea").click();
+  expect(calls.map((call) => call.path)).toEqual(["/api/sessions/test/ideate", "/api/sessions/test/ideas/confirm"]);
   await button(page, "Consider a plan").first().click();
   await button(page, "Open example plan").click();
   await expect(page.getByText("Example plan · AI-generated idea")).toBeVisible();
@@ -164,7 +181,7 @@ test("cached suggestions are optional and only an explicit confirmation opens an
   await button(page, "Back to ideas and draft").click();
   await expect(page.getByText(demo.ideas[0].title, { exact: true })).toBeVisible();
   await expect(description(page)).toHaveCount(0);
-  expect(calls[1].body.idea_id).toBe("idea_1");
+  expect(calls[2].body.idea_id).toBe("idea_1");
 });
 
 test("live draft uses the review endpoint, stays separate from plans and survives switching", async ({ page }) => {
@@ -202,17 +219,41 @@ test("live draft uses the review endpoint, stays separate from plans and survive
 test("plan generation needs its own upload consent and explicit confirmation", async ({ page }) => {
   const calls = await open(page, { live: true, uploads: true });
   await button(page, "Explore AI suggestions").click();
+  await button(page, "Choose this idea").first().click();
+  await button(page, "Confirm this idea").click();
   await button(page, "Consider a plan").first().click();
   await expect(button(page, "Generate plan")).toBeDisabled();
   await page.getByLabel(/for this plan/).check();
   await button(page, "Cancel").click();
-  expect(calls).toHaveLength(0);
+  expect(calls).toEqual([{ path: "/api/sessions/test/ideas/confirm", body: { idea_id: "idea_1" } }]);
   await button(page, "Consider a plan").first().click();
   await expect(button(page, "Generate plan")).toBeDisabled();
   await page.getByLabel(/for this plan/).check();
   await button(page, "Generate plan").click();
   await expect(page.getByText("Suggested plan · AI-generated idea")).toBeVisible();
-  expect(calls).toEqual([{ path: "/api/sessions/test/plan/stream", body: { idea_id: "idea_1", allow_uploaded_text_to_llm: true } }]);
+  expect(calls).toEqual([
+    { path: "/api/sessions/test/ideas/confirm", body: { idea_id: "idea_1" } },
+    { path: "/api/sessions/test/plan/stream", body: { idea_id: "idea_1", allow_uploaded_text_to_llm: true } },
+  ]);
+});
+
+test("a confirmed user draft keeps its exact wording and may remain without a plan", async ({ page }) => {
+  const calls = await open(page, { live: true });
+  await button(page, "Draft my idea").click();
+  await write(page);
+  await button(page, "Choose this idea").click();
+  await expect(page.getByText(draft.description, { exact: true }).last()).toBeVisible();
+  await button(page, "Confirm this idea").click();
+  await expect(page.getByText("This idea is confirmed. No plan has been generated.")).toBeVisible();
+  expect(calls).toEqual([{ path: "/api/sessions/test/ideas/custom", body: draft }]);
+  await button(page, "Consider a plan").click();
+  await button(page, "Cancel").click();
+  expect(calls).toHaveLength(1);
+  await button(page, "Consider a plan").click();
+  await button(page, "Generate plan").click();
+  await expect(page.getByText("Suggested plan · User-defined idea")).toBeVisible();
+  await expect(page.getByText("Your submitted idea")).toBeVisible();
+  expect(calls[1].body).toEqual({ idea_id: "custom-1", allow_uploaded_text_to_llm: false });
 });
 
 test("missing evidence leaves a downloadable draft on mobile", async ({ page }) => {

@@ -19,6 +19,7 @@ export interface EditorProps extends PlanProps {
   draft?: DraftState;
   onDraftChange: (value: DraftState) => void;
   onAssess: (draft: ReviewDraft) => Promise<ReviewResult>;
+  onConfirmDraft: (idea: { title: string; description: string; constraints: string }) => Promise<void> | void;
 }
 
 function sameDraft(a: LocalDraft, b: LocalDraft) {
@@ -37,10 +38,11 @@ function downloadDraft(input: LocalDraft) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function IdeaEditor({ draft, onDraftChange, onAssess, ...planProps }: EditorProps) {
+export function IdeaEditor({ draft, onDraftChange, onAssess, onConfirmDraft, ...planProps }: EditorProps) {
   const { snapshot, busy } = planProps;
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const live = snapshot.run_mode === "live";
   const current = draft?.current ?? {
     title: "", original: "", constraints: "",
@@ -59,6 +61,7 @@ export function IdeaEditor({ draft, onDraftChange, onAssess, ...planProps }: Edi
 
   function edit(value: LocalDraft) {
     setError("");
+    setConfirming(false);
     onDraftChange({ ...draft, current: value });
   }
 
@@ -151,6 +154,9 @@ export function IdeaEditor({ draft, onDraftChange, onAssess, ...planProps }: Edi
             <p>Requesting feedback starts a new abstract search using your keywords.
               The model receives your question, constraints and the retrieved abstracts.
               This review does not use your selected papers or uploaded PDFs.</p>
+            {draft?.feedback && !feedback && (
+              <p>Previous feedback belongs to an earlier draft. Request feedback again to assess this version.</p>
+            )}
             {feedback ? (
               <>
                 <div className="flex flex-wrap gap-2">
@@ -168,8 +174,32 @@ export function IdeaEditor({ draft, onDraftChange, onAssess, ...planProps }: Edi
           </>
         )}
         {error && <p role="alert" className="text-[var(--rp-red-fg)]">{error}</p>}
-        {registered && live ? <PlanAction {...planProps} idea={registered} /> : (
-          <p className="text-xs text-[var(--rp-muted)]">Drafts are separate from session exports. Experiment plans are available for session ideas only.</p>
+      </div>
+      <div className="border-t border-[var(--rp-border)] pt-4 space-y-3 text-sm leading-relaxed">
+        <h3 className="font-semibold">Your decision</h3>
+        {!live ? (
+          <p>Keep or download your draft. Confirming it for a research plan requires Live Mode.</p>
+        ) : registered && snapshot.selected_idea_id === registered.idea_id ? (
+          <PlanAction {...planProps} idea={registered} />
+        ) : confirming ? (
+          <div className="space-y-3" role="group" aria-label="Confirm research idea">
+            <strong>Is this the idea you want to explore?</strong>
+            <p className="whitespace-pre-wrap">{current.original}</p>
+            {current.constraints && <p className="whitespace-pre-wrap">Constraints: {current.constraints}</p>}
+            <p className="text-xs">Confirming this exact version will save it in this session. It will not generate a plan.</p>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className="rp-idea-action" disabled={busy}
+                onClick={() => setConfirming(false)}>Cancel</button>
+              <button type="button" className="rp-idea-action rp-confirm" disabled={busy}
+                onClick={() => { save(); void onConfirmDraft({ title: current.title,
+                  description: current.original, constraints: current.constraints }); }}>
+                Confirm this idea
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button type="button" className="rp-idea-action" disabled={busy || !hasText}
+            onClick={() => setConfirming(true)}>Choose this idea</button>
         )}
       </div>
     </section>

@@ -118,6 +118,7 @@ class _PortfolioRaw(_Raw):
 
 
 class _PlanRaw(_Raw):
+    hypothesis: str | None = None
     recommended_baselines: list[BaselineSpec] = Field(min_length=1)
     datasets: list[DatasetSpec] = Field(min_length=1)
     metrics: list[MetricSpec] = Field(min_length=1)
@@ -497,11 +498,13 @@ def run_stage5_generate_plan(
     inherited.extend(ref for analysis in synthesis.paper_analyses for ref in analysis.evidence_refs)
     refs = _ground_refs(raw.supporting_evidence, effective, sections, warnings, inherited_refs=inherited)
     emit_progress("phase", step="verify_repositories", message="Verifying code repositories", detail=None)
+    hypothesis = (raw.hypothesis or "The user has not specified a testable hypothesis yet") \
+        if idea.source == "user_defined" else idea.hypothesis
     return ResearchPlan(
-        idea_id=idea.idea_id, idea_title=idea.title, research_question=idea.research_question, hypothesis=idea.hypothesis,
+        idea_id=idea.idea_id, idea_title=idea.title, research_question=idea.research_question, hypothesis=hypothesis,
         recommended_baselines=baselines, supporting_evidence=refs, warnings=warnings,
         code_availability=verify_repositories(list(effective.values()), fulltext_results, config),
-        **raw.model_dump(exclude={"recommended_baselines", "supporting_evidence"}),
+        **raw.model_dump(exclude={"hypothesis", "recommended_baselines", "supporting_evidence"}),
     )
 
 

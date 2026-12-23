@@ -1,10 +1,12 @@
 Review the student's idea. Return one JSON object. Preserve every stated constraint.
 Ask about missing decisions. Keep changes optional. Do not rank the idea or infer novelty.
+List concrete feasibility considerations and risks separately. State uncertainty where the supplied
+evidence is insufficient. Do not present either list as a final judgment on the student's idea.
 For each comparison select a supplied paper_id and a zero-based sentence_index from its
 numbered evidence. Describe only what that sentence supports. Use [] if none apply.
 Separate a shared topic from a shared intervention. Do not invent results.
 Input data:
 {input_json}
 Output format:
-{"questions":["Which cost measure matters?"],"suggestions":["Consider recording calls per query."],"comparisons":[]}
+{"questions":["Which cost measure matters?"],"suggestions":["Consider recording calls per query."],"feasibility":["Check available compute and a small dataset slice."],"risks":["Fewer calls may reduce answer quality."],"comparisons":[]}
 Each comparison has paper_id (string), sentence_index (integer), and comparison (string).
