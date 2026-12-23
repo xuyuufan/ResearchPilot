@@ -60,6 +60,10 @@ async function open(page: Page, { live = false, uploads = false, before = false,
       const id = body.idea_id;
       const result = {
         ...snapshot, current_stage: 5, selected_idea_id: id,
+        ideas: snapshot.ideas.map((item) => item.idea_id === id && body.check_prior_art
+          ? { ...item, prior_art: { ...demo.ideas[0].prior_art, idea_id: id, overlap_level: "unknown",
+              warnings: ["No independent abstracts found."] } }
+          : item),
         research_plans_by_idea_id: { [id]: { ...demo.research_plans_by_idea_id.idea_1,
           idea_id: id, idea_title: snapshot.ideas.find((item) => item.idea_id === id)?.title ?? demo.ideas[0].title } },
       };
@@ -235,6 +239,27 @@ test("plan generation needs its own upload consent and explicit confirmation", a
     { path: "/api/sessions/test/ideas/confirm", body: { idea_id: "idea_1" } },
     { path: "/api/sessions/test/plan/stream", body: { idea_id: "idea_1", allow_uploaded_text_to_llm: true } },
   ]);
+});
+
+test("prior-art search requires explicit consent and shows the returned assessment", async ({ page }) => {
+  const calls = await open(page, { live: true });
+  await button(page, "Draft my idea").click();
+  await write(page);
+  await button(page, "Choose this idea").click();
+  await button(page, "Confirm this idea").click();
+  await button(page, "Consider a plan").click();
+  const check = page.getByRole("checkbox", { name: /Check prior art before planning/ });
+  await expect(check).not.toBeChecked();
+  await check.check();
+  await button(page, "Cancel").click();
+  await button(page, "Consider a plan").click();
+  await expect(check).not.toBeChecked();
+  await check.check();
+  await button(page, "Generate plan").click();
+  await expect(page.getByText("Prior-art overlap: unknown")).toBeVisible();
+  await expect(page.getByText("No independent abstracts found.")).toBeVisible();
+  expect(calls[1]).toEqual({ path: "/api/sessions/test/plan/stream",
+    body: { idea_id: "custom-1", allow_uploaded_text_to_llm: false, check_prior_art: true } });
 });
 
 test("a confirmed user draft keeps its exact wording and may remain without a plan", async ({ page }) => {
