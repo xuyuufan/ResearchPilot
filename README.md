@@ -16,6 +16,14 @@
 
 ---
 
+## User-Defined Research Idea Assessment
+
+Users can now submit their own research questions, specify research constraints and receive feedback based on relevant literature. The system preserves the original research idea while providing questions, optional suggestions and evidence-based comparisons. Users can freely revise their ideas and request further feedback.
+
+This feature was introduced in response to user evaluation findings to better support user autonomy.
+
+Select Review my own idea on the home screen to access this feature. Cached Demo Mode provides a recorded example, while Live Mode supports the assessment of new research ideas.
+
 ## Quick Start
 
 ### 1. Backend Setup (Python 3.12+)
