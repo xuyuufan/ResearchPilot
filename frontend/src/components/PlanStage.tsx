@@ -95,6 +95,18 @@ export function PlanStage({
             {idea.original_idea.constraints && <p>Constraints: {idea.original_idea.constraints}</p>}
           </div>
         )}
+        {idea?.source === "user_defined" && idea.prior_art && (
+          <section className="space-y-2 text-sm">
+            <h3>Prior-art overlap: {idea.prior_art.overlap_level}</h3>
+            <p>{idea.prior_art.novelty_confidence_note}</p>
+            <p>{idea.prior_art.novelty_risk_rationale}</p>
+            <p>{idea.prior_art.remaining_difference}</p>
+            {idea.prior_art.closest_works.map(work => (
+              <p key={work.paper_id}>{work.title} ({work.paper_id}) — {work.overlap_summary} / {work.key_difference}</p>
+            ))}
+            {idea.prior_art.warnings.map((warning, i) => <p key={i}>{warning}</p>)}
+          </section>
+        )}
         <p className="text-sm">Review the proposed steps against your question. No experiments have been run here.</p>
         <p className="text-xs text-[var(--rp-muted)]">{plan.difficulty_rationale}</p>
 

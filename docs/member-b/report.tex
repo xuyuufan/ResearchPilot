@@ -1,0 +1,30 @@
+% Requires graphicx and hyperref. Place architecture.pdf beside main.tex.
+\section{Implementation}
+\label{sec:rp-implementation}
+
+\subsection{Architecture and project scope}
+We implemented ResearchPilot as a proof of concept for students developing a research question from published work. The central implementation decision was to keep the student's question, the model's suggestions and the evidence behind them separate. For example, a student can ask whether a retrieval system can make fewer calls while keeping its generator fixed. The model may suggest changing the generator, but that suggestion cannot overwrite the confirmed question or its constraints.
+
+The React and TypeScript client presents the research workflow. A Python FastAPI server handles requests, validates data with Pydantic and maintains session state in memory. Long operations stream progress through Server-Sent Events. Both the streaming and ordinary planning endpoints call the same planning function, so they apply the same consent and session checks. Each plan is stored under its idea identifier. Reopening it retrieves the saved result without requesting another generation. A session is temporary, so users need to export work they wish to retain.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{architecture.pdf}
+\caption{ResearchPilot components. The server owns the confirmed idea and plan. The browser retains editable drafts. The cached example bypasses live retrieval and generation.}
+\label{fig:rp-architecture}
+\end{figure}
+
+\subsection{Retrieval and evidence preparation}
+We integrated the APIs of \href{https://openalex.org/}{OpenAlex}, \href{https://arxiv.org/}{arXiv} and, optionally, \href{https://www.semanticscholar.org/}{Semantic Scholar}. We use their records to construct a set of candidate papers and connect research directions to identifiable sources. For semantic ranking, FastEmbed runs the pretrained \href{https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2}{all-MiniLM-L6-v2} encoder. The retrieval layer supports FAISS and NumPy. We developed the workflow and evidence checks around these existing components without training a new encoder or language model.
+
+Once a student selects a direction, the system concentrates full-text acquisition on two to four key papers. PyMuPDF extracts text from available PDFs. If retrieval fails, students can upload a PDF or proceed with the available abstract or metadata. Before using uploaded text in model requests, the backend checks consent. The workflow records the available evidence level and selects passages for analysis. When processing model outputs, it checks references against the supplied papers and available sections. These checks can detect an unavailable reference but cannot establish whether a sentence supports the model's interpretation.
+
+\subsection{From a draft to a confirmed idea}
+The generation service uses structured prompts and a configurable language model, including DeepSeek. The standard route requests four alternatives covering method innovation, robustness, efficiency and cross-domain transfer. Each alternative undergoes a secondary literature search. The comparison service excludes seed papers and candidates without abstracts, ranks the remaining candidates and discards references whose identifiers cannot be traced to the ranked set. If no verifiable comparison remains, the overlap assessment is unknown. A sparse search therefore provides no basis for claiming novelty.
+
+Students can also enter their own idea. The optional home-page reviewer searches with separate keywords and returns questions, suggestions and comparisons linked to abstract sentences. Reviewing a draft does not register it for planning. In Stage 4, explicit confirmation stores the original title, question and constraints alongside the generated alternatives. Confirming identical text again reuses its identifier. Revising the text creates a separate record so that an earlier plan cannot silently become the plan for a different question.
+
+For a new user-defined plan, students may opt into a prior-art search. The option defaults to off because it sends the title and question to external search providers. When selected, the server checks the idea against independent papers before requesting a plan. The assessment and plan enter session state together after generation succeeds. This keeps an unsuccessful planning attempt from leaving a partially updated idea.
+
+\subsection{Outputs and reproducibility}
+The planning service preserves the confirmed question and requests baselines, datasets, metrics, ablations and a small feasibility test. These are proposed experiments. ResearchPilot does not execute them. The Markdown export presents a single plan, including original constraints and any requested comparison for a user-defined idea. The JSON export retains the session structure for inspection. Cached Demo mode replays prepared evidence and plans for a fixed topic. New user-defined plans require Live mode, which prevents a recorded result from being presented as an assessment of an unrelated draft.

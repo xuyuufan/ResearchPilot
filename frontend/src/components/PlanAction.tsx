@@ -5,13 +5,14 @@ export interface PlanProps {
   snapshot: SessionSnapshot;
   busy: boolean;
   onConfirmIdea: (ideaId: string) => Promise<void> | void;
-  onSelectIdea: (ideaId: string, allowUploadedTextToLlm: boolean) => void;
+  onSelectIdea: (ideaId: string, allowUploadedTextToLlm: boolean, checkPriorArt?: boolean) => void;
 }
 
 export function PlanAction({ snapshot, busy, onConfirmIdea, onSelectIdea, idea }: PlanProps & {
   idea: SessionSnapshot["ideas"][number];
 }) {
   const [step, setStep] = useState<"idle" | "idea" | "plan">("idle");
+  const [checkPriorArt, setCheckPriorArt] = useState(false);
   const [consent, setConsent] = useState(false);
   const selected = snapshot.selected_idea_id === idea.idea_id;
   const existing = snapshot.research_plans_by_idea_id[idea.idea_id];
@@ -58,6 +59,13 @@ export function PlanAction({ snapshot, busy, onConfirmIdea, onSelectIdea, idea }
       <p className="whitespace-pre-wrap">{question}</p>
       {constraints && <p className="whitespace-pre-wrap">Constraints: {constraints}</p>}
       <p className="text-xs">You can keep this idea without generating a plan.</p>
+      {!cached && idea.source === "user_defined" && (
+        <label className="block text-sm">
+          <input type="checkbox" checked={checkPriorArt}
+            onChange={(e) => setCheckPriorArt(e.target.checked)} /> Check prior art before planning.
+          This sends your title and question to literature search providers and may use an extra model call.
+        </label>
+      )}
       {needsConsent && (
         <label className="flex items-start gap-2 text-xs leading-relaxed">
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
@@ -68,9 +76,10 @@ export function PlanAction({ snapshot, busy, onConfirmIdea, onSelectIdea, idea }
         <button type="button" disabled={busy} className="rp-idea-action" onClick={() => {
           setStep("idle");
           setConsent(false);
+          setCheckPriorArt(false);
         }}>Cancel</button>
         <button type="button" disabled={busy || (needsConsent && !consent)} className="rp-idea-action rp-confirm"
-          onClick={() => onSelectIdea(idea.idea_id, consent)}>
+          onClick={() => onSelectIdea(idea.idea_id, consent, checkPriorArt)}>
           {cached ? "Open example plan" : "Generate plan"}
         </button>
       </div>
