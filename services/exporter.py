@@ -31,10 +31,15 @@ def export_session_json(bundle: SessionBundle) -> str:
 
 def export_research_plan_markdown(bundle: SessionBundle, idea_id: str) -> str:
     plan = bundle.research_plans_by_idea_id[idea_id]
+    idea = next((item for item in bundle.ideas if item.idea_id == idea_id), None)
     lines = [
-        f"# {plan.idea_title}", "", "## Research question", "", plan.research_question,
-        "", "## Hypothesis", "", plan.hypothesis, "", "## Recommended baselines", "",
+        f"# {plan.idea_title}", "", "Suggested plan. No experiments have been run.",
+        "", "## Idea source", "", "User-defined" if idea and idea.source == "user_defined" else "AI-generated",
+        "", "## Research question", "", plan.research_question, "",
     ]
+    if idea and idea.source == "user_defined" and idea.original_idea["constraints"]:
+        lines.extend(["## Original constraints", "", idea.original_idea["constraints"], ""])
+    lines.extend(["## Hypothesis", "", plan.hypothesis, "", "## Recommended baselines", ""])
     for baseline in plan.recommended_baselines:
         reference = f" ({baseline.paper_id})" if baseline.paper_id else ""
         lines.append(f"- **{baseline.name}**{reference} — {baseline.rationale}")

@@ -1,9 +1,13 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from api import server
 from models.schemas import Paper
 from services.config import AppConfig
 from services.custom_idea_assessment import assess_custom_idea, Review
+from test_api import offline_asgi
+
+pytestmark = pytest.mark.usefixtures("offline_asgi")
 
 
 def session(client, mode):
@@ -29,7 +33,8 @@ def test_review_with_abstract(monkeypatch):
         return [Paper(paper_id="oa:W98", title="Example", abstract="A sentence.")], []
 
     def generate(*args, **kwargs):
-        return Review(questions=["When?"], suggestions=["Check costs."], comparisons=[
+        return Review(questions=["When?"], suggestions=["Check costs."],
+                      feasibility=["Try a small dataset first."], risks=["Answer quality may fall."], comparisons=[
             dict(paper_id="oa:W98", sentence_index=0, comparison="Check this"),
         ])
 
@@ -42,6 +47,8 @@ def test_review_with_abstract(monkeypatch):
         review = response.json()["review"]
         assert review["original"] == draft["original"]
         assert review["constraints"] == draft["constraints"]
+        assert review["feasibility"] == ["Try a small dataset first."]
+        assert review["risks"] == ["Answer quality may fall."]
         assert review["comparisons"][0]["source_sentence"] == "A sentence."
         monkeypatch.setattr(server, "search_papers", lambda *args: ([], []))
         assert client.post(url, json=draft).status_code == 422

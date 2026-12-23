@@ -1,6 +1,8 @@
 import type {
   DirectionSelectResponse,
   HealthResponse,
+  ReviewDraft,
+  ReviewResult,
   RunMode,
   ServiceError,
   SessionSnapshot,
@@ -48,6 +50,52 @@ export async function requestJson<T>(url: string, init?: RequestInit): Promise<T
 
 export async function getHealth(): Promise<HealthResponse> {
   return requestJson<HealthResponse>("/api/health");
+}
+
+export async function reviewDraft(sessionId: string, draft: ReviewDraft): Promise<ReviewResult> {
+  const { original, keywords } = draft;
+  const constraints = draft.constraints.split("\n").map(line => line.trim()).filter(Boolean);
+  if (!original.trim() || !keywords.trim()) {
+    throw new Error("Provide a research question and search keywords.");
+  }
+  if (constraints.length > 10 || constraints.some(line => line.length > 300)) {
+    throw new Error("Use up to 10 constraints, each at most 300 characters.");
+  }
+  const result = await requestJson<ReviewResult>(`/api/sessions/${encodeURIComponent(sessionId)}/idea-review`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ original, keywords: keywords.trim(), constraints }),
+  });
+  const review = result.review;
+  if (review?.original !== original || !Array.isArray(review.constraints) ||
+      review.constraints.length !== constraints.length ||
+      constraints.some((line, i) => line !== review.constraints[i])) {
+    throw new Error("Feedback did not match this draft. Your text is unchanged.");
+  }
+  if (!result.titles || !Array.isArray(review.questions) || !Array.isArray(review.suggestions) ||
+      !Array.isArray(review.warnings) || !Array.isArray(review.comparisons)) {
+    throw new Error("Incomplete feedback. Your draft is unchanged.");
+  }
+  return result;
+}
+
+export async function confirmIdea(sessionId: string, ideaId: string): Promise<SessionSnapshot> {
+  return requestJson<SessionSnapshot>(`/api/sessions/${encodeURIComponent(sessionId)}/ideas/confirm`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ idea_id: ideaId }),
+  });
+}
+
+export async function confirmCustomIdea(
+  sessionId: string,
+  idea: { title: string; description: string; constraints: string }
+): Promise<SessionSnapshot> {
+  return requestJson<SessionSnapshot>(`/api/sessions/${encodeURIComponent(sessionId)}/ideas/custom`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(idea),
+  });
 }
 
 export async function createSession(runMode?: RunMode): Promise<SessionSnapshot> {

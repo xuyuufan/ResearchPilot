@@ -37,7 +37,7 @@ def test_empty():
 
 
 def test_title_alone(monkeypatch):
-    draft = json.loads((Path(__file__).parents[1] / "examples/demo_topic.json").read_text())["ideas"][0]
+    draft = json.loads((Path(__file__).parents[1] / "examples/demo_topic.json").read_text(encoding="utf-8"))["ideas"][0]
     candidate = Paper(paper_id="oa:W99", title="Perfect match", abstract=" ")
     monkeypatch.setattr(prior_art, "search_papers", lambda *args: ([candidate], []))
     result = prior_art.run_prior_art_check(IdeaCard.model_validate(draft), {}, None)

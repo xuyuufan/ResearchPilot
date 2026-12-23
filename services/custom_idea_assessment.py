@@ -18,6 +18,8 @@ class Review(BaseModel):
     model_config = ConfigDict(extra="forbid")
     questions: list[str]
     suggestions: list[str]
+    feasibility: list[str] = Field(default_factory=list)
+    risks: list[str] = Field(default_factory=list)
     comparisons: list[Comparison]
 
 
@@ -48,5 +50,6 @@ def assess_custom_idea(original, constraints, papers, config, *, generate=call_l
     if not links:
         warnings.append("Insufficient evidence for a comparison.")
     return dict(original=original, constraints=list(constraints), questions=review.questions,
-                suggestions=review.suggestions, comparisons=links, warnings=warnings,
+                suggestions=review.suggestions, feasibility=review.feasibility, risks=review.risks,
+                comparisons=links, warnings=warnings,
                 evidence_status="needs_human_review" if links else "unknown")

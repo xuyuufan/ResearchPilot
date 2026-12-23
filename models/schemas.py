@@ -344,8 +344,10 @@ class IdeaCard(BaseModel):
     model_config = ConfigDict(extra="forbid")
     idea_id: str  # e.g. "idea_1"
     direction_id: str
-    dimension: InnovationDimension
+    dimension: InnovationDimension | Literal["user_defined"]
     dimension_label: str  # e.g. "Method Innovation", "Robustness", "Efficiency", "Cross-Domain"
+    source: Literal["ai_generated", "user_defined"] = "ai_generated"
+    original_idea: dict[str, str] | None = None
     title: str
     research_question: str
     research_gap: str
@@ -353,8 +355,20 @@ class IdeaCard(BaseModel):
     proposed_approach: str
     why_it_might_work: str
     supporting_evidence: list[EvidenceRef] = Field(default_factory=list)
-    scores: IdeaScores
+    scores: IdeaScores | None = None
     prior_art: PriorArtAssessment | None = None
+
+    @model_validator(mode="after")
+    def valid_source(self) -> "IdeaCard":
+        if self.source == "user_defined":
+            if (self.dimension != "user_defined" or self.original_idea is None
+                    or set(self.original_idea) != {"title", "description", "constraints"}):
+                raise ValueError("a user-defined idea must preserve its original text")
+            if self.research_question != self.original_idea["description"]:
+                raise ValueError("a user-defined research question must match its original text")
+        elif self.original_idea is not None or self.scores is None:
+            raise ValueError("an AI-generated idea needs scores and no original user text")
+        return self
 
 
 class BaselineSpec(BaseModel):

@@ -23,7 +23,7 @@ export function BranchSpine({
   const fullCount = snapshot.key_paper_ids.filter(
     (pid) => snapshot.fulltext_results[pid]?.status === "acquired"
   ).length;
-  const hasIdeation = snapshot.direction_synthesis !== null && snapshot.ideas.length > 0;
+  const plannedIdeas = snapshot.ideas.filter((idea) => snapshot.research_plans_by_idea_id[idea.idea_id]);
   const hasPlan =
     snapshot.selected_idea_id !== null &&
     Boolean(snapshot.research_plans_by_idea_id[snapshot.selected_idea_id]);
@@ -99,7 +99,7 @@ export function BranchSpine({
           <div>
             <button
               type="button"
-              disabled={!hasIdeation}
+              disabled={!snapshot.direction_synthesis}
               onClick={() => onNavigateStage(4)}
               className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
               style={{
@@ -107,12 +107,12 @@ export function BranchSpine({
                 color: viewStage === 4 ? "var(--rp-accent)" : "var(--rp-ink)",
               }}
             >
-                Ideas ({snapshot.ideas.length})
+              Research ideas
             </button>
 
-            {snapshot.ideas.length > 0 && (
+            {plannedIdeas.length > 0 && (
               <div className="pl-3 mt-1 space-y-1 border-l" style={{ borderColor: "var(--rp-border)" }}>
-                {snapshot.ideas.map((idea) => {
+                {plannedIdeas.map((idea) => {
                   const isActiveIdea = snapshot.selected_idea_id === idea.idea_id && viewStage === 5;
                   return (
                     <button
@@ -126,7 +126,7 @@ export function BranchSpine({
                       }}
                       title={idea.title}
                     >
-                      ↳ {idea.dimension_label}: {idea.title}
+                      ↳ {idea.source === "user_defined" ? "User-defined" : "AI-generated"} · {idea.title}
                     </button>
                   );
                 })}
