@@ -109,6 +109,10 @@ def call_llm_json(
     issue = ""
     try:
         for _ in range(LLM_MAX_RETRIES + 1):
+            # Reserve the remaining attempts' token budget for the JSON itself.
+            if issue == "finish_reason=length" and "reasoning_effort" in request:
+                request.pop("reasoning_effort")
+                request["extra_body"] = {"thinking": {"type": "disabled"}}
             corrected = f"{user_prompt}\n\nPrevious response was invalid ({issue}). Return corrected json." \
                 if issue else user_prompt
             response = client.chat.completions.create(
